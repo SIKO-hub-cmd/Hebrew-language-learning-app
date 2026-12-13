@@ -52,6 +52,35 @@
   const ITEM_BY_ID = Object.fromEntries(ALL_ITEMS.map((it) => [it.id, it]));
   const unitById = (id) => UNITS.find((u) => u.id === id);
 
+  // ── Course language ──────────────────────────────────────────
+  // The English text is kept; setLanguage(pack) swaps meanings, notes and names in place (null = English),
+  // so everything built on the units (plans, exercises) follows without being rebuilt.
+  const ORIG = {
+    levels: LEVELS.map((l) => l.name),
+    goals: GOALS.map((g) => [g.title, g.blurb]),
+    paces: PACES.map((p) => p.name),
+    units: UNITS.map((u) => [u.title, u.blurb, u.items.map((it) => [it.en, it.note])])
+  };
+  // Hebrew quoted inside English text. A translation refers to it as {1}, {2}… so the Hebrew is never retyped.
+  const HE_RUN = /[\u05D0-\u05EA\u0591-\u05C7\u05F0-\u05F4]+(?: [\u05D0-\u05EA\u0591-\u05C7\u05F0-\u05F4]+)*/g;
+  const heRuns = (s) => String(s || '').match(HE_RUN) || [];
+  const fill = (text, orig) => { const runs = heRuns(orig); return text.replace(/\{(\d+)\}/g, (m, k) => (runs[k - 1] != null ? runs[k - 1] : m)); };
+  function setLanguage(pack) {
+    const P = pack || {};
+    LEVELS.forEach((l, i) => { l.name = (P.levels && P.levels[i]) || ORIG.levels[i]; });
+    GOALS.forEach((g, i) => { const t = P.goals && P.goals[g.id]; g.title = (t && t[0]) || ORIG.goals[i][0]; g.blurb = (t && t[1]) || ORIG.goals[i][1]; });
+    PACES.forEach((p, i) => { p.name = (P.paces && P.paces[p.id]) || ORIG.paces[i]; });
+    UNITS.forEach((u, i) => {
+      const t = P.units && P.units[u.id], o = ORIG.units[i];
+      u.title = (t && t[0]) || o[0]; u.blurb = (t && t[1]) || o[1];
+      u.items.forEach((it, k) => {
+        const s = t && t[2] && t[2][k];
+        const [en0, note0] = o[2][k];
+        if (s) { const cut = s.indexOf('|'); it.en = fill(cut < 0 ? s : s.slice(0, cut), en0); it.note = cut < 0 ? '' : fill(s.slice(cut + 1), note0); } else { it.en = en0; it.note = note0; }
+      });
+    });
+  }
+
   // What the learner has to produce for an item, depending on the unit kind.
   const label = (item) => (item.kind === 'words' ? item.en : item.tr);
   const isSentence = (item) => item.kind === 'words' && item.he.trim().split(/\s+/).length >= 2;
@@ -275,7 +304,7 @@
     label, isSentence, canSpeak, checkTyped,
     rng, shuffle, distractors,
     lessonExercises, checkpointExercises, practiceExercises,
-    GOALS, PACES, goalById, paceById, LESSON_MINUTES, BASE_XP, makePlan, keyOf, startLevelOf, starsFor, xpFor
+    GOALS, PACES, goalById, paceById, LESSON_MINUTES, BASE_XP, makePlan, keyOf, startLevelOf, starsFor, xpFor, setLanguage, heRuns
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HebEngine = api;

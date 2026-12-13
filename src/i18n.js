@@ -1,0 +1,146 @@
+/* Interface languages. The course teaches Hebrew; this decides the language it is explained in.
+ *
+ * English lives here. Every other language is a file in src/lang/ that calls HEB_I18N.add(code, pack):
+ *   pack.name     – the language's own name, shown in the picker
+ *   pack.plural   – optional (n) => form index, for strings written "one|few|many"
+ *   pack.ui       – interface strings, same keys as EN below (missing keys fall back to English)
+ *   pack.levels   – the 7 level names, in order
+ *   pack.goals    – { goalId: [title, blurb] }
+ *   pack.paces    – { paceId: name }
+ *   pack.units    – { unitId: [title, blurb, ['meaning|note', …one per item, in the same order as data.js]] }
+ * A note must be present in the translation exactly when the English item has one, and must quote the same
+ * Hebrew: the tests check both.
+ */
+(function (root) {
+  const EN = {
+    // navigation & top bar
+    'nav.learn': 'Learn', 'nav.letters': 'Letters', 'nav.practice': 'Practice', 'nav.profile': 'Profile',
+    'nav.aria': 'Main', 'stats.aria': 'Your stats',
+    'top.streakTitle': 'Days in a row you reached your daily goal', 'top.streak': 'day streak',
+    'top.xpTitle': 'Total experience points', 'top.todayTitle': 'Today’s progress toward your daily goal', 'top.today': '{a}/{b} XP today',
+    // plan picker
+    'plan.units': '{n} units on your path', 'plan.optional': '{n} marked optional', 'plan.extra': '{n} extra for “{goal}”',
+    'plan.preview': 'Your plan: {bits}. Lessons take about {min} minutes; daily target {xp} XP.',
+    'plan.goalQ': 'What do you want to achieve with Hebrew?', 'plan.timeQ': 'How much time can you give each day?',
+    'plan.paceTitle': '{name} · {min} min a day',
+    'plan.hint.quick': 'Short, focused lessons', 'plan.hint.standard': 'Standard-length lessons', 'plan.hint.deep': 'Longer lessons with extra practice',
+    'plan.paceXp': '{xp} XP daily target',
+    'plan.aria': 'Your goal and time', 'plan.keep': 'Changing your plan keeps everything you’ve completed. Units are reordered and extra ones for your goal appear.',
+    'plan.save': 'Save plan', 'plan.updated': 'Plan updated.',
+    'common.cancel': 'Cancel', 'common.close': 'Close', 'common.ok': 'OK', 'common.continue': 'Continue',
+    // welcome
+    'welcome.lang': 'Course language', 'welcome.title': 'Learn Hebrew',
+    'welcome.text': 'Lessons built around what you want to do with Hebrew — from the alphabet to advanced — with vowel points, transliteration and audio. Free, private, and it works offline.',
+    'welcome.s0': 'I’m brand new to Hebrew', 'welcome.s0d': 'Start with the alphabet and read your first words.',
+    'welcome.s1': 'I can read the letters', 'welcome.s1d': 'Skip the Alef-Bet; start with greetings and basics (A1).',
+    'welcome.s2': 'I know some everyday Hebrew', 'welcome.s2d': 'Start at A2 — shopping, routines, the past and future.',
+    'welcome.s3': 'I can hold a simple conversation', 'welcome.s3d': 'Start at B1 — work, travel, opinions (no vowel points).',
+    'welcome.startQ': 'Where are you starting?', 'welcome.nameQ': 'What should we call you? (optional)',
+    'welcome.go': 'Build my plan', 'welcome.fine': 'You can change your goal and time any time. Progress is saved only in this browser.',
+    // learn path
+    'learn.checkpoint': 'Checkpoint', 'learn.lesson': 'Lesson {n}', 'learn.upNext': 'Up next', 'learn.upNextName': '{name}, up next',
+    'learn.about': 'about {n} min', 'learn.doneTitle': 'You finished the whole course! 🎉', 'learn.doneText': 'Keep it fresh with Practice, or replay any lesson below.',
+    'learn.chipTitle': 'Change your goal and time per day', 'learn.minDay': '{n} min a day', 'learn.change': 'Change',
+    'learn.nudgeTitle': 'Make this course yours',
+    'learn.nudgeText': 'Tell us what you want to achieve with Hebrew and how long you can study each day. We’ll reorder the units, add some just for your goal, and set the lesson length.',
+    'learn.chooseGoal': 'Choose my goal',
+    'learn.voiceBroken': 'ℹ️ This device’s Hebrew voice isn’t playing, so listening exercises are switched off. Everything else works. (Chrome, Edge and Safari on most phones and computers have one.)',
+    'learn.noVoice': 'ℹ️ No Hebrew voice was found on this device, so listening exercises are switched off. Everything else works. (Chrome, Edge and Safari on most phones and computers have one.)',
+    'learn.units': '{a}/{b} units', 'learn.locked': 'locked', 'learn.stars': '{n} stars', 'learn.skipped': 'skipped',
+    'tag.goal': '🎯 Made for your goal', 'tag.core': '★ Key for your goal', 'tag.opt': 'Optional — won’t hold you up',
+    // letters page
+    'letters.letters': 'Letters', 'letters.vowels': 'Vowel signs', 'letters.how': 'How Hebrew is written',
+    'letters.t1b': 'Right to left.', 'letters.t1': 'Lines start on the right and run left. Books open from what would be the back of a book in English.',
+    'letters.t2b': 'No capitals.', 'letters.t2': 'Each letter has one form — except five that change shape at the end of a word (ך ם ן ף ץ).',
+    'letters.t3b': 'Vowels are tiny.', 'letters.t3': 'Dots and dashes under the letters. Everyday Hebrew leaves most of them out, so you learn to read without them (switch them off in Profile).',
+    'letters.t4b': 'Some letters share a sound.', 'letters.t4': 'ט and ת both say “t”; כּ and ק both say “k”; ס and שׂ both say “s”; and א and ע are both silent for most speakers.',
+    // practice
+    'practice.title': 'Practice', 'practice.text': 'A mixed set of questions from everything you’ve learned so far. Words you’ve missed come up more often.',
+    'practice.start': 'Start practice', 'practice.locked': 'Finish your first lesson to unlock practice.', 'practice.tricky': 'Tricky for you',
+    // profile
+    'profile.progressOf': '{name}’s progress', 'profile.progress': 'Your progress',
+    'profile.level': 'current level', 'profile.xp': 'total XP', 'profile.streak': 'day streak', 'profile.lessons': 'lessons & checkpoints', 'profile.words': 'words & letters met',
+    'profile.plan': 'Your plan', 'profile.minutes': '{n} minutes a day', 'profile.planNote': 'Lessons take about {min} minutes. Daily target: {xp} XP. {mix}',
+    'mix.listen': 'Your exercises lean towards listening.', 'mix.read': 'Your exercises lean towards reading Hebrew script.',
+    'mix.write': 'Your exercises lean towards building and typing Hebrew.', 'mix.balanced': 'You get an even mix of exercises.',
+    'profile.changePlan': 'Change goal or time', 'profile.settings': 'Settings',
+    'profile.lang': 'Course language', 'profile.langHint': 'The language used for meanings, notes and the interface. Your progress stays the same.',
+    'profile.nikud': 'Vowel points (nikud)', 'profile.nikudHint': 'The dots and dashes under letters. Turn off to read Hebrew as it appears in newspapers.',
+    'profile.translit': 'Transliteration', 'profile.translitHint': 'Show the sound in Latin letters under Hebrew.',
+    'profile.speed': 'Speech speed', 'profile.slow': 'Slow', 'profile.normal': 'Normal', 'profile.fast': 'Fast', 'profile.name': 'Your name',
+    'profile.data': 'Your data', 'profile.dataCloud': 'Your progress is saved in this browser and synced to your account, so it follows you between devices.',
+    'profile.dataLocal': 'Everything is stored in this browser only. Save a backup to move to another device.',
+    'profile.backup': 'Backup & restore', 'profile.reset': 'Start over', 'profile.resetQ': 'Erase all progress and start over?', 'profile.resetOk': 'Erase everything',
+    // sound
+    'sound.play': 'Play pronunciation', 'sound.test': '🔊 Test sound', 'sound.audio': 'Audio: {name}.',
+    'sound.none': 'No Hebrew voice found on this device, so listening exercises are off.',
+    'sound.noneHosted': 'No Hebrew voice found on this device and the Claude voice isn’t available here, so listening exercises are off.',
+    'sound.playing': 'Playing “{text}” with {name}…',
+    'sound.ok': '✓ Sound started ({engine}). If you heard nothing, turn the volume up and check your phone isn’t on silent.',
+    'sound.engCloud': 'Claude voice', 'sound.engDevice': 'device voice',
+    'sound.fail': '✗ No sound: {err}. {tail}', 'sound.retry': 'Try again — the other voice will be used.', 'sound.off': 'Listening exercises are off; everything else works.',
+    'sound.nameDevice': 'your device’s voice ({v})', 'sound.nameCloud': 'a Claude voice', 'sound.nameNone': 'none',
+    'sound.toast': '🔇 Couldn’t play sound: {err}. {tail}', 'sound.tapRetry': 'Tap 🔊 to try again.', 'sound.seeTest': 'Profile → Test sound has details.',
+    'err.nothing': 'nothing to say', 'err.broken': 'your device’s Hebrew voice isn’t working', 'err.noVoice': 'no Hebrew voice on this device',
+    'err.tap': 'the browser wants a tap first', 'err.device': 'device voice error: {e}', 'err.noStart': 'the device voice did not start',
+    'err.unavailable': 'device voice unavailable', 'err.cloudOff': 'the Claude voice is turned off for this page',
+    'err.busy': 'the Claude voice is busy — try again in a moment', 'err.rate': 'too many plays for now — try again shortly', 'err.cloud': 'the Claude voice failed ({e})',
+    // backup
+    'backup.title': 'Backup & restore', 'backup.help': 'To save: copy this text somewhere safe. To restore: paste a saved backup over it and press Restore.',
+    'backup.aria': 'Backup text', 'backup.copy': 'Copy', 'backup.copied': 'Copied.', 'backup.copyManual': 'Press copy on your keyboard to copy the selected text.',
+    'backup.download': 'Download file', 'backup.restore': 'Restore', 'backup.file': 'Choose file…', 'backup.restored': 'Progress restored.', 'backup.bad': 'That text is not a backup.',
+    // lesson player
+    'player.quit': 'Quit lesson', 'player.quitQ': 'Quit this lesson? Your progress in it will be lost.', 'player.quitOk': 'Quit',
+    'player.focus': '{n} of 5 focus left', 'player.gotIt': 'Got it', 'player.check': 'Check',
+    'player.typo': 'Right — watch the spelling', 'player.praise': 'Correct!|Nice!|Well done!|Yes!', 'player.itIs': 'It’s {tr}.',
+    'player.srRight': 'Correct', 'player.wrong': 'Not quite.', 'player.answer': 'Answer:', 'player.srWrong': 'Not quite. The answer is {tr}',
+    'player.results': 'See results',
+    'ask.show.words': 'What does this mean?', 'ask.show.letters': 'What is this letter called?', 'ask.show.syllables': 'What sound does this make?',
+    'ask.pick.words': 'Which one means', 'ask.pick.letters': 'Which letter is called', 'ask.pick.syllables': 'Which one sounds like',
+    'card.words': 'New word', 'card.letters': 'New letter', 'card.syllables': 'New vowel sign',
+    'listen.q': 'Tap what you hear', 'listen.play': 'Play the audio', 'listen.slower': '🐢 Slower', 'listen.cant': 'Can’t listen now? Show me the word',
+    'build.q': 'Build this in Hebrew', 'build.aria': 'Your sentence', 'build.tip': 'Tip: Hebrew reads right to left — your first word goes on the right.',
+    'type.aria': 'Your answer', 'type.phWords': 'Hebrew letters or transliteration', 'type.phLatin': 'Type it in Latin letters',
+    'type.space': 'space', 'type.backspace': 'Backspace', 'type.kb': '⌨️ Hebrew keyboard', 'type.q': 'Write this in Hebrew',
+    'type.hint': 'Type Hebrew letters (vowel points not needed) or the sound in Latin letters, like “toda”.',
+    'match.q': 'Match the pairs',
+    // results
+    'result.out': 'Out of focus', 'result.outText': 'Too many slips this time — that’s normal! Have another go; the words will stick.',
+    'result.stars': '{n} of 3 stars', 'result.practice': 'Practice complete', 'result.cp': 'Checkpoint passed!', 'result.lesson': 'Lesson complete!',
+    'result.goal': '🔥 Daily goal reached! Day streak: {n}', 'result.acc': 'accuracy', 'result.mistakes': 'mistakes', 'result.time': 'time', 'result.min': '{n} min',
+    'result.learned': 'In this lesson', 'result.missed': 'Worth another look', 'result.again': 'Try again', 'result.next': 'Next: {x}', 'result.back': 'Back to path'
+  };
+
+  const PACKS = { en: { name: 'English', ui: EN } };
+  const LANGS = [{ code: 'en', name: 'English' }];
+  function add(code, pack) {
+    PACKS[code] = pack;
+    if (!LANGS.some((l) => l.code === code)) LANGS.push({ code, name: pack.name });
+  }
+  // The first language the browser prefers that we have, else English.
+  function detect(prefs) {
+    for (const p of prefs || []) {
+      const code = String(p || '').toLowerCase().split('-')[0];
+      if (PACKS[code]) return code;
+    }
+    return 'en';
+  }
+  // A translator for one language: t('key', { vars }) with English as the fallback for anything missing.
+  function translator(code) {
+    const pack = PACKS[code] || PACKS.en;
+    const t = (key, vars) => {
+      let s = pack.ui[key];
+      if (s == null) s = EN[key];
+      if (s == null) return key;
+      if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+      return s;
+    };
+    t.code = PACKS[code] ? code : 'en';
+    t.pack = pack;
+    return t;
+  }
+
+  const api = { EN, PACKS, LANGS, add, detect, translator };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.HEB_I18N = api;
+})(typeof window !== 'undefined' ? window : globalThis);

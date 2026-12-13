@@ -227,3 +227,14 @@ main#view { outline: none; }
 .unit.optional { border-style: dashed; }
 
 .sound-test { display: grid; gap: 6px; justify-items: start; padding-top: 10px; }
+
+/* course language */
+.lang-pick { display: flex; justify-content: flex-end; align-items: center; gap: 8px; font-size: .95rem; color: var(--muted, #555); }
+.lang-select { font: inherit; padding: 6px 10px; border: 2px solid var(--line); border-radius: 10px; background: #fff; }
+.field:has(.field-hint) { flex-wrap: wrap; }
+.field-hint { flex-basis: 100%; color: var(--muted, #666); font-size: .85rem; }
+/* keep cards inside narrow phones: grid children may shrink, and form rows wrap instead of widening the page */
+.page > * { min-width: 0; }
+.field { flex-wrap: wrap; }
+.field select, .field input[type=text] { max-width: 100%; }
+.stat span { overflow-wrap: anywhere; }

@@ -9,7 +9,7 @@
     name: '',
     goal: 'general', // what the learner wants to achieve — shapes the path and exercise mix
     pace: 'p10',     // time per day — shapes lesson length and the daily XP target
-    settings: { nikud: true, translit: true, dailyGoal: 20, rate: 0.85 },
+    settings: { nikud: true, translit: true, dailyGoal: 20, rate: 0.85, lang: null },
     progress: { lessons: {}, startLevel: 0 }, // units below startLevel are skipped (placement)
     xp: 0,
     days: {},      // 'YYYY-MM-DD' -> XP earned that day
