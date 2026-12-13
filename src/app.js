@@ -68,28 +68,114 @@
   const heText = (item) => (item.kind === 'words' && !S.settings.nikud ? E.stripNikud(item.he) : item.he);
   const trSpan = (item, cls = '') => (S.settings.translit ? h('span', { class: 'tr ' + cls }, item.tr) : null);
 
-  // ── Speech (device voices) ───────────────────────────────────
+  // ── Speech ───────────────────────────────────────────────────
+  // Two engines: the device's own Hebrew voice (Web Speech), and a hosted Claude voice where the page runs on
+  // claude.ai. Every play is checked: if the device voice doesn't actually start (no tap yet on iOS, a voice that
+  // is listed but not downloaded, a browser quirk) we fall back to the Claude voice, and a tap that can't make any
+  // sound says so instead of failing silently.
   const Speech = {
     voice: null,
-    cloud: null, // a hosted voice, when the page runs somewhere that offers one
+    cloud: null,
+    deviceBroken: false, // the device voice failed for a reason a tap won't fix
+    unlocked: false,
+    current: null,       // keep the utterance referenced: Chrome drops events of collected ones
+    warned: false,
+    booted: false,       // the app has drawn once (re-rendering earlier would crash)
     init() {
-      if (!('speechSynthesis' in window)) return;
-      const pick = () => { this.voice = speechSynthesis.getVoices().find((v) => /^(he|iw)\b/i.test(v.lang)) || null; };
+      if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') return;
+      const pick = () => {
+        const all = speechSynthesis.getVoices().filter((v) => /^(he|iw)\b/i.test(v.lang));
+        // Prefer an on-device voice; network ones are slower and fail offline.
+        this.voice = all.find((v) => v.localService) || all[0] || null;
+        if (this.voice && this.booted && !player) render();
+      };
       pick();
-      speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', () => { pick(); });
+      if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', pick);
+      else speechSynthesis.onvoiceschanged = pick;
+      // iOS/Safari only let a page speak after speech has started inside a tap. Speak a silent blip on the
+      // first tap anywhere, so later automatic playback (new-word cards, listening questions) is allowed.
+      const unlock = () => {
+        if (this.unlocked) return;
+        this.unlocked = true;
+        ['pointerdown', 'touchend', 'keydown'].forEach((ev) => document.removeEventListener(ev, unlock, true));
+        if (!this.voice) return;
+        try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'he-IL'; u.__blip = true; this.current = u; speechSynthesis.speak(u); } catch { /* ignore */ }
+      };
+      ['pointerdown', 'touchend', 'keydown'].forEach((ev) => document.addEventListener(ev, unlock, true));
     },
-    get available() { return !!(this.voice || this.cloud); },
-    get name() { return this.voice ? this.voice.name : 'a Claude voice'; },
-    say(text, rate) {
-      if (!this.voice && this.cloud) { try { Promise.resolve(this.cloud.speak(E.stripNikud(text), { language: 'he', rate: Math.max(0.7, rate || S.settings.rate) })).catch(() => {}); } catch { /* optional */ } return; }
-      if (!this.voice) return;
-      try {
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(E.stripNikud(text));
-        u.lang = 'he-IL'; u.voice = this.voice; u.rate = rate || S.settings.rate;
-        speechSynthesis.speak(u);
-      } catch { /* speech is a bonus, never an error */ }
-    }
+    get device() { return !!this.voice && !this.deviceBroken; },
+    get available() { return this.device || !!this.cloud; },
+    get name() { return this.device ? 'your device’s voice (' + this.voice.name + ')' : this.cloud ? 'a Claude voice' : 'none'; },
+
+    // Play Hebrew. Resolves to { ok, engine, error }. `user`: started by a tap, so report failures.
+    async play(text, { rate, user = false } = {}) {
+      const clean = E.stripNikud(String(text || '')).trim();
+      if (!clean) return { ok: false, error: 'nothing to say' };
+      let r = { ok: false, error: this.voice ? 'your device’s Hebrew voice isn’t working' : 'no Hebrew voice on this device' };
+      if (this.device) r = await this.sayDevice(clean, rate);
+      if (!r.ok && this.cloud) r = await this.sayCloud(clean, rate);
+      if (!r.ok && user) this.report(r);
+      return r;
+    },
+
+    sayDevice(text, rate) {
+      return new Promise((resolve) => {
+        const ss = window.speechSynthesis;
+        let settled = false, timer = null;
+        const done = (r) => { if (settled) return; settled = true; clearTimeout(timer); resolve(r); };
+        const go = () => {
+          try {
+            if (ss.paused) ss.resume(); // Chrome can get stuck paused
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = 'he-IL'; u.voice = this.voice; u.rate = rate || S.settings.rate;
+            this.current = u;
+            u.onstart = () => done({ ok: true, engine: 'device' });
+            u.onerror = (e) => {
+              const err = (e && e.error) || 'error';
+              // Replaced by a newer play, or stopped: not a failure.
+              if (err === 'interrupted' || err === 'canceled') return done({ ok: true, engine: 'device' });
+              // 'not-allowed' means "no tap yet": a later tap will fix it. Anything else won't.
+              if (err !== 'not-allowed') this.deviceBroken = true;
+              done({ ok: false, error: err === 'not-allowed' ? 'the browser wants a tap first' : 'device voice error: ' + err });
+            };
+            // Some browsers (iOS in particular) neither start nor report an error: give it a moment.
+            timer = setTimeout(() => {
+              try { ss.cancel(); } catch { /* ignore */ }
+              if (this.unlocked) this.deviceBroken = true;
+              done({ ok: false, error: 'the device voice did not start' });
+            }, 2500);
+            ss.speak(u);
+          } catch (e) { this.deviceBroken = true; done({ ok: false, error: 'device voice unavailable' }); }
+        };
+        // Cancelling right before speaking makes Safari drop the next sentence: only cancel real speech
+        // (not the silent unlock blip), and leave a beat before speaking again.
+        const busy = (ss.speaking || ss.pending) && !(this.current && this.current.__blip);
+        if (busy) { try { ss.cancel(); } catch { /* ignore */ } setTimeout(go, 80); } else go();
+      });
+    },
+
+    async sayCloud(text, rate) {
+      const r = Math.min(1.5, Math.max(0.7, rate || S.settings.rate));
+      const attempt = (opts) => Promise.resolve().then(() => this.cloud.speak(text, opts));
+      try { await attempt({ language: 'he', rate: r }); return { ok: true, engine: 'cloud' }; } catch (e) {
+        const code = (e && e.code) || String(e && e.message || e);
+        if (code === 'not_granted') { this.cloud = null; if (!player) render(); return { ok: false, error: 'the Claude voice is turned off for this page' }; }
+        if (code === 'busy') return { ok: false, error: 'the Claude voice is busy — try again in a moment' };
+        if (code === 'rate_limited') return { ok: false, error: 'too many plays for now — try again shortly' };
+        if (code === 'viewer_stopped') return { ok: true, engine: 'cloud' };
+        // Maybe the language tag isn't accepted: let it detect the language from the Hebrew text.
+        try { await attempt({ rate: r }); return { ok: true, engine: 'cloud' }; } catch (e2) {
+          return { ok: false, error: 'the Claude voice failed (' + ((e2 && e2.code) || code) + ')' };
+        }
+      }
+    },
+
+    report(r) {
+      toast('🔇 Couldn’t play sound: ' + r.error + '. ' + (this.available ? 'Tap 🔊 to try again.' : 'Profile → Test sound has details.'));
+      if (!this.available && !this.warned) { this.warned = true; if (!player) render(); }
+    },
+    // Old name, kept for the few call sites that don't care about the result.
+    say(text, rate) { this.play(text, { rate }); }
   };
   Speech.init();
   let cloud = false; // true once progress is syncing to the viewer's account
@@ -114,7 +200,7 @@
   }
   if (window.claude && typeof window.claude.use === 'function') initCloud();
   const speakBtn = (item, cls = '') => (Speech.available && E.canSpeak(item)
-    ? h('button', { class: 'icon-btn ' + cls, type: 'button', 'aria-label': 'Play pronunciation', onclick: (e) => { e.stopPropagation(); Speech.say(item.speak); } }, '🔊')
+    ? h('button', { class: 'icon-btn ' + cls, type: 'button', 'aria-label': 'Play pronunciation', onclick: (e) => { e.stopPropagation(); Speech.play(item.speak, { user: true }); } }, '🔊')
     : null);
 
   // ── Navigation ───────────────────────────────────────────────
@@ -229,7 +315,7 @@
       h('span', { class: 'plan-g' }, plan.goal.emoji + ' ' + plan.goal.title), h('span', { class: 'plan-t' }, pace().minutes + ' min a day'), h('span', { class: 'plan-c' }, 'Change')));
     if (!S.planned) wrap.append(h('section', { class: 'card nudge' }, h('h2', 'Make this course yours'), h('p', 'Tell us what you want to achieve with Hebrew and how long you can study each day. We’ll reorder the units, add some just for your goal, and set the lesson length.'),
       h('button', { class: 'btn primary', onclick: planDialog }, 'Choose my goal')));
-    if (!Speech.available) wrap.append(h('p', { class: 'note-bar' }, 'ℹ️ No Hebrew voice was found on this device, so listening exercises are switched off. Everything else works. (Chrome, Edge and Safari on most phones and computers have one.)'));
+    if (!Speech.available) wrap.append(h('p', { class: 'note-bar' }, (Speech.voice ? 'ℹ️ This device’s Hebrew voice isn’t playing' : 'ℹ️ No Hebrew voice was found on this device') + ', so listening exercises are switched off. Everything else works. (Chrome, Edge and Safari on most phones and computers have one.)'));
     for (const lv of E.LEVELS) {
       const units = plan.path.filter((u) => u.level === lv.n);
       if (!units.length) continue;
@@ -314,11 +400,24 @@
         toggle('Transliteration', 'Show the sound in English letters under Hebrew.', 'translit'),
         h('label', { class: 'field' }, h('span', 'Speech speed'), h('select', { onchange: (e) => { S.settings.rate = +e.target.value; store.save(); } }, [[0.6, 'Slow'], [0.85, 'Normal'], [1.05, 'Fast']].map(([r, n]) => h('option', { value: r, selected: r === S.settings.rate }, n)))),
         h('label', { class: 'field' }, h('span', 'Your name'), h('input', { type: 'text', value: S.name, maxlength: '30', onchange: (e) => { S.name = e.target.value.trim().slice(0, 30); store.save(); render(); } })),
-        h('p', { class: 'note' }, Speech.available ? '🔊 Audio: ' + Speech.name + '.' : 'No Hebrew voice found on this device, so listening exercises are off.')),
+        soundTest()),
       h('section', { class: 'card' }, h('h2', 'Your data'), h('p', cloud ? 'Your progress is saved in this browser and synced to your account, so it follows you between devices.' : 'Everything is stored in this browser only. Save a backup to move to another device.'),
         h('div', { class: 'row' },
           h('button', { class: 'btn', onclick: backupDialog }, 'Backup & restore'),
           h('button', { class: 'btn danger', onclick: async () => { if (await ask('Erase all progress and start over?', 'Erase everything', true)) { store.reset(); route = 'learn'; render(); } } }, 'Start over'))));
+  }
+
+  function soundTest() {
+    const status = h('p', { class: 'note', role: 'status', 'aria-live': 'polite' }, Speech.available ? 'Audio: ' + Speech.name + '.' : 'No Hebrew voice found on this device' + (window.claude ? ' and the Claude voice isn’t available here' : '') + ', so listening exercises are off.');
+    const btn = h('button', { class: 'btn', type: 'button', onclick: async () => {
+      btn.disabled = true; status.textContent = 'Playing “שלום, מה נשמע?” with ' + Speech.name + '…';
+      const r = await Speech.play('שלום, מה נשמע?', { user: false });
+      btn.disabled = false;
+      status.textContent = r.ok
+        ? '✓ Sound started (' + (r.engine === 'cloud' ? 'Claude voice' : 'device voice') + '). If you heard nothing, turn the volume up and check your phone isn’t on silent.'
+        : '✗ No sound: ' + r.error + '. ' + (Speech.available ? 'Try again — the other voice will be used.' : 'Listening exercises are off; everything else works.');
+    } }, '🔊 Test sound');
+    return h('div', { class: 'sound-test' }, btn, status);
   }
 
   function backupDialog() {
@@ -420,7 +519,7 @@
         say('Not quite. The answer is ' + (item ? item.tr : ''));
       }
       if (item && ex.type !== 'match') p.touched.add(item.id);
-      if (item && E.canSpeak(item) && Speech.available && ex.type !== 'listen') setTimeout(() => Speech.say(item.speak), 150);
+      if (item && E.canSpeak(item) && Speech.available && ex.type !== 'listen') Speech.play(item.speak);
       btn.textContent = 'Continue'; btn.disabled = false; btn.focus();
       if (p.focus === 0) { btn.textContent = 'See results'; p.outOfFocus = true; }
     };
@@ -458,7 +557,7 @@
         h('div', { class: 'meaning' }, it.en),
         it.note ? h('p', { class: 'note' }, it.note) : null,
         speakBtn(it, 'labelled')));
-    if (Speech.available && E.canSpeak(it)) setTimeout(() => Speech.say(it.speak), 250);
+    if (Speech.available && E.canSpeak(it)) Speech.play(it.speak);
     return { ready: () => true };
   }
 
@@ -501,10 +600,10 @@
   function exListen(ex, body) {
     const it = ex.item;
     body.append(h('p', { class: 'kicker' }, 'Tap what you hear'),
-      h('div', { class: 'prompt-card' }, h('button', { class: 'listen-btn', type: 'button', 'aria-label': 'Play the audio', onclick: () => Speech.say(it.speak) }, '🔊'),
-        h('button', { class: 'link', type: 'button', onclick: () => Speech.say(it.speak, 0.7) }, '🐢 Slower'),
+      h('div', { class: 'prompt-card' }, h('button', { class: 'listen-btn', type: 'button', 'aria-label': 'Play the audio', onclick: () => Speech.play(it.speak, { user: true }) }, '🔊'),
+        h('button', { class: 'link', type: 'button', onclick: () => Speech.play(it.speak, { rate: 0.7, user: true }) }, '🐢 Slower'),
         h('button', { class: 'link', type: 'button', onclick: () => { player.queue[player.i] = mc(it, 'show'); render(); } }, 'Can’t listen now? Show me the word')));
-    setTimeout(() => Speech.say(it.speak), 250);
+    Speech.play(it.speak);
     return optionButtons(ex, body, (o) => h('span', { class: 'opt-t he-opt' }, heSpan(o, 'opt-he'), trSpan(o, 'opt-tr')));
   }
 
@@ -639,7 +738,8 @@
   }
 
   // Test hook (used by the browser tests, harmless in production).
-  window.__ivrit = { store, E, go, startStep, startPractice, setPlan, get plan() { return plan; }, get player() { return player; }, Speech };
+  Speech.booted = true;
+  window.__ivrit = { store, E, go, toast, startStep, startPractice, setPlan, get plan() { return plan; }, get player() { return player; }, Speech };
   document.addEventListener('visibilitychange', () => {});
   render();
 })();
