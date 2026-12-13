@@ -146,7 +146,6 @@
     "rules.4": "Never ask anyone for personal details, money or contact outside this app.",
     "rules.5": "Don’t record a call without the other person’s permission.",
     "rules.enforce": "Report anyone who breaks these rules. People who break them can be removed from speaking partners.",
-    "rules.agree": "I agree to the community rules",
     "rules.needAgree": "Agree to the community rules above to talk with other learners.",
     "report.title": "Report {name}",
     "report.why": "What happened?",
@@ -176,6 +175,11 @@
     "mod.noId": "No account id, so this learner can’t be banned.",
     "mod.history": "Reviewed reports ({n})",
     "mod.failed": "That didn’t save. Try again.",
+    "terms.read": "Read the Terms of Use",
+    "terms.welcome": "By using Ivrit you agree to its Terms of Use.",
+    "terms.englishOnly": "The Terms of Use are written in English, and the English text is the one that applies.",
+    "rules.agreeTerms": "I’m 18 or older, and I agree to the Terms of Use and the community rules",
+    "rules.changed": "The Terms of Use have changed. Please read them and agree again.",
     'result.learned': 'In this lesson', 'result.missed': 'Worth another look', 'result.again': 'Try again', 'result.next': 'Next: {x}', 'result.back': 'Back to path'
   };
 

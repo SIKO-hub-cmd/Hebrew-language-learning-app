@@ -8,7 +8,7 @@
     if (!Array.isArray(st.partner.blocked)) st.partner.blocked = [];
     st.partner.blocked = st.partner.blocked.filter((x) => typeof x === 'string').slice(-200);
     st.partner.name = String(st.partner.name || '').slice(0, 30);
-    st.partner.agreed = st.partner.agreed === true;
+    st.partner.agreed = typeof st.partner.agreed === 'string' ? st.partner.agreed.slice(0, 20) : ''; // the Terms version agreed to
     if ('startUnit' in p) { p.startLevel = p.startUnit ? ((E.UNITS[p.startUnit] || {}).level || 0) : 0; delete p.startUnit; }
     if (!st.planned) {
       const near = E.PACES.reduce((best, x) => (Math.abs(x.goalXp - st.settings.dailyGoal) < Math.abs(best.goalXp - st.settings.dailyGoal) ? x : best));
@@ -255,7 +255,7 @@
       const mine = this.on ? { on: true, name: (S.partner.name || S.name || '').slice(0, 30), lvl: this.level(), lang: t.code, inv: this.invite, acc: this.accepted, dec: null } : { on: false };
       this.room.presence({ ivrit: mine }).catch(() => {});
     },
-    setOn(v) { if (v && (Safety.isBanned() || !S.partner.agreed)) v = false; this.on = v; if (!v) { this.invite = null; this.accepted = null; } this.publish(); this.update(); },
+    setOn(v) { if (v && (Safety.isBanned() || !agreedNow())) v = false; this.on = v; if (!v) { this.invite = null; this.accepted = null; } this.publish(); this.update(); },
     sendInvite(c) { this.invite = { to: c.peer, id: this.id(), at: Date.now() }; this.publish(); this.update(); },
     cancel() { this.invite = null; this.publish(); this.update(); },
     accept(c) { this.accepted = { to: c.peer, id: c.inv.id }; this.call = { id: c.inv.id, name: c.name, card: c }; this.publish(); this.update(); },
@@ -383,6 +383,25 @@
   };
   if (window.claude && typeof window.claude.use === 'function') Safety.init();
 
+  // ── Terms of Use ─────────────────────────────────────────────
+  const TERMS = window.HEB_TERMS;
+  const agreedNow = () => S.partner.agreed === TERMS.version;
+  function termsDialog() {
+    const close = () => { dlg.remove(); document.removeEventListener('keydown', onKey); };
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    const para = (b) => (Array.isArray(b) ? h('ul', b.map((x) => h('li', x))) : h('p', b));
+    const dlg = h('div', { class: 'overlay', onclick: (e) => { if (e.target === dlg) close(); } },
+      h('div', { class: 'dialog card wide scroll terms', role: 'dialog', 'aria-modal': 'true', 'aria-label': TERMS.title, lang: 'en', dir: 'ltr', tabindex: '-1' },
+        h('h2', '📄 Ivrit — ' + TERMS.title),
+        h('p', { class: 'note' }, 'Last updated: ' + TERMS.updated),
+        t.code !== 'en' ? h('p', { class: 'note warn', lang: t.code, dir: I18N.PACKS[t.code] && I18N.PACKS[t.code].rtl ? 'rtl' : 'ltr' }, t('terms.englishOnly')) : null,
+        h('p', TERMS.intro),
+        TERMS.sections.map((sec) => h('section', h('h3', sec.h), sec.body.map(para))),
+        h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: close }, t('common.close')))));
+    document.body.append(dlg); document.addEventListener('keydown', onKey);
+    const box = dlg.querySelector('.terms'); box.focus(); box.scrollTop = 0; // start reading at the top
+  }
+
   function reportDialog(c) {
     let reason = null;
     const close = () => { dlg.remove(); document.removeEventListener('keydown', onKey); };
@@ -417,8 +436,10 @@
     wrap.append(h('section', { class: 'card rules' }, h('h2', '📜 ' + t('rules.title')),
       h('ol', { class: 'safety' }, ['1', '2', '3', '4', '5'].map((n) => h('li', t('rules.' + n)))),
       h('p', { class: 'note' }, t('rules.enforce')),
-      h('label', { class: 'switch' }, h('input', { type: 'checkbox', checked: S.partner.agreed, onchange: (e) => { S.partner.agreed = e.target.checked; store.save(); if (!S.partner.agreed) Partners.setOn(false); render(); } }),
-        h('span', h('b', t('rules.agree'))))));
+      S.partner.agreed && !agreedNow() ? h('p', { class: 'note warn' }, t('rules.changed')) : null,
+      h('button', { class: 'link', onclick: termsDialog }, '📄 ' + t('terms.read')),
+      h('label', { class: 'switch' }, h('input', { type: 'checkbox', checked: agreedNow(), onchange: (e) => { S.partner.agreed = e.target.checked ? TERMS.version : ''; store.save(); if (!e.target.checked) Partners.setOn(false); render(); } }),
+        h('span', h('b', t('rules.agreeTerms'))))));
     Safety.el = h('div', { class: 'mod-live' });
     const finish = () => { wrap.append(Safety.el); queueMicrotask(() => Safety.drawMod()); return wrap; };
     if (!Partners.room) {
@@ -426,7 +447,7 @@
       return finish();
     }
     if (Safety.isBanned()) { wrap.append(h('section', { class: 'card invite-in' }, h('p', t('partners.banned')))); return finish(); }
-    if (!S.partner.agreed) { wrap.append(h('section', { class: 'card' }, h('p', { class: 'note' }, t('rules.needAgree')))); return finish(); }
+    if (!agreedNow()) { wrap.append(h('section', { class: 'card' }, h('p', { class: 'note' }, t('rules.needAgree')))); return finish(); }
     wrap.append(h('section', { class: 'card' },
       h('label', { class: 'field' }, h('span', t('partners.name')), h('input', { type: 'text', maxlength: '30', value: S.partner.name || S.name, autocomplete: 'given-name',
         onchange: (e) => { S.partner.name = e.target.value.trim().slice(0, 30); store.save(); Partners.publish(); } })),
@@ -530,7 +551,8 @@
         h('h2', t('welcome.startQ')), h('div', { class: 'choices' }, opts),
         h('label', { class: 'field' }, h('span', t('welcome.nameQ')), h('input', { type: 'text', maxlength: '30', autocomplete: 'given-name', oninput: (e) => { name = e.target.value; } })),
         h('button', { class: 'btn primary big', type: 'submit' }, t('welcome.go')),
-        h('p', { class: 'fine' }, t('welcome.fine'))));
+        h('p', { class: 'fine' }, t('welcome.fine')),
+        h('p', { class: 'fine' }, t('terms.welcome'), ' ', h('button', { class: 'link', type: 'button', onclick: termsDialog }, t('terms.read')))));
   }
 
   // ── Learn path ───────────────────────────────────────────────
@@ -638,6 +660,7 @@
       h('section', { class: 'card' }, h('h2', t('profile.data')), h('p', cloud ? t('profile.dataCloud') : t('profile.dataLocal')),
         h('div', { class: 'row' },
           h('button', { class: 'btn', onclick: backupDialog }, t('profile.backup')),
+          h('button', { class: 'btn', onclick: termsDialog }, '📄 ' + t('terms.read')),
           h('button', { class: 'btn danger', onclick: async () => { if (await ask(t('profile.resetQ'), t('profile.resetOk'), true)) { const lang = S.settings.lang; store.reset(); S.settings.lang = lang; store.save(); route = 'learn'; render(); } } }, t('profile.reset')))));
   }
 

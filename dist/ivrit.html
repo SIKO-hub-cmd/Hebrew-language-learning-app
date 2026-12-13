@@ -279,6 +279,16 @@ main#view { outline: none; }
 .rules ol.safety { color: var(--ink); }
 .field.col .field-hint { flex-basis: auto; }
 
+/* terms */
+.note.warn { background: #fff8e6; border: 1px solid #f0c36d; border-radius: 10px; padding: 8px 12px; color: var(--ink); }
+.terms { text-align: start; }
+.terms h3 { margin: 18px 0 6px; font-size: 1.02rem; }
+.terms p, .terms li { line-height: 1.55; }
+.terms ul { padding-inline-start: 22px; margin: 6px 0 10px; }
+.terms li { margin: 4px 0; }
+.fine .link { padding: 0; }
+.terms section p { margin: 0 0 8px; } .terms:focus { outline: none; }
+
 </style>
 </head>
 <body>
@@ -884,6 +894,155 @@ main#view { outline: none; }
 
 </script>
   <script>
+/* Ivrit — Terms of Use (English is the governing text).
+ * Shown in the app (Profile → Terms of Use, the welcome screen and the Partners tab) and written to TERMS.md by
+ * scripts/build.js. Change `version` whenever the meaning changes: learners are asked to agree again before they
+ * can use speaking partners. Each section is a heading plus paragraphs; an array inside `body` is a bulleted list. */
+(function (root) {
+  const TERMS = {
+    version: '2026-12-13',
+    updated: '13 December 2026',
+    title: 'Terms of Use',
+    intro: 'These terms are an agreement between you and the person or organisation that runs this copy of Ivrit (“we”, “us”, “the operator”). Please read them. They explain what Ivrit is, the rules for using it, how speaking partners and reports work, and what we do with your information.',
+    sections: [
+      {
+        h: '1. Accepting these terms',
+        body: [
+          'By using Ivrit you agree to these terms. If you don’t agree, please don’t use it.',
+          'You must tick “I agree” before you use speaking partners. When we change these terms in a way that matters, we will ask you to agree again before you can use speaking partners.',
+          'Ivrit may be hosted on claude.ai. If so, Anthropic’s own terms and privacy policy also apply to your use of claude.ai, and nothing here changes them.'
+        ]
+      },
+      {
+        h: '2. Who can use Ivrit',
+        body: [
+          'The lessons can be used by anyone.',
+          'Speaking partners connect you with people you don’t know, so you may only use speaking partners if you are at least 18 years old, or the age of majority where you live if that is higher.',
+          'You may not use Ivrit if we have banned you, or by using someone else’s account to get around a ban.'
+        ]
+      },
+      {
+        h: '3. What Ivrit is — and isn’t',
+        body: [
+          'Ivrit is a free tool for learning Hebrew: lessons, exercises, audio from text-to-speech, and optional speaking practice with other learners.',
+          'It is not an accredited course and gives no qualification. The lessons and translations were written with the help of AI and machine translation, and have not all been checked by native speakers. They may contain mistakes, so don’t rely on Ivrit for anything where accuracy really matters — for example legal, medical, religious or official texts.',
+          'Course languages marked as machine-translated were translated automatically by Google Translate.',
+          'We may change, pause or stop Ivrit, or any part of it, at any time.'
+        ]
+      },
+      {
+        h: '4. Your progress and data',
+        body: [
+          'Your progress, settings and display name are saved in your browser. When Ivrit runs on claude.ai and you’re signed in, they are also saved to your account so they follow you between devices. You can copy or restore a backup in Profile.',
+          'Clearing your browser data can erase progress that isn’t saved anywhere else. We are not responsible for lost progress.'
+        ]
+      },
+      {
+        h: '5. Speaking partners',
+        body: [
+          'Speaking partners is optional. While “I’m free to talk now” is on, other learners using this copy of Ivrit can see the display name you choose, your level and your course language. Turn it off at any time.',
+          'Calls take place on Jitsi Meet, a separate service run by a third party, which opens in a new tab. Jitsi Meet’s own terms and privacy policy apply there. We don’t host, record or listen to calls, and we can’t see what is said in them.',
+          'Other learners are not checked or vetted by us. You are responsible for what you say and share, and for deciding who you talk to. Leave any call you are not comfortable in. Never share personal details such as your address, phone number, workplace, financial information or passwords, and never agree to meet someone in person through Ivrit.'
+        ]
+      },
+      {
+        h: '6. Community rules',
+        body: [
+          'When you use Ivrit, and especially speaking partners, you must not:',
+          [
+            'harass, bully, threaten, insult or intimidate anyone, or attack anyone because of their race, ethnicity, nationality, religion, sex, gender, sexual orientation, disability or age;',
+            'share or show sexual, violent, hateful or otherwise inappropriate content, or behave in a sexual way towards anyone;',
+            'try to contact, groom or exploit anyone under 18;',
+            'sell, advertise, promote, recruit, beg or send spam;',
+            'ask anyone for personal details, money, gifts or contact outside Ivrit, or try to scam or deceive them;',
+            'record, screenshot or share a call, or anything said in it, without the permission of everyone in it;',
+            'pretend to be someone else, or use a display name that is offensive or misleading;',
+            'do anything illegal, or encourage anyone else to;',
+            'interfere with Ivrit or other people’s use of it — for example by flooding invites, getting around blocks or bans, or trying to read or change data that isn’t yours;',
+            'make false or malicious reports.'
+          ],
+          'The short version of these rules is shown on the Partners tab, and you agree to it there.'
+        ]
+      },
+      {
+        h: '7. Blocking, reporting and enforcement',
+        body: [
+          'You can block any learner. Blocking hides them from you and ignores their invites. Your block list is saved with your progress.',
+          'You can report a learner who breaks these terms. A report contains the reason you choose, any details you write, the reported learner’s display name, level and account identifier, the time, and your own account identifier. Reports are seen only by the operator and anyone the operator allows to edit this copy of Ivrit (“moderators”). The person you report isn’t told who reported them. Reporting someone also blocks them for you.',
+          'Moderators may review reports and, at their discretion, take action including warning, banning a learner from speaking partners, or removing their access to Ivrit. We are not obliged to monitor learners or to act on every report, and we can’t stop someone using a call link they already have.',
+          'If you think you were banned by mistake, contact the person who shared Ivrit with you and explain why. We will consider it, but the decision is ours.'
+        ]
+      },
+      {
+        h: '8. Privacy',
+        body: [
+          'We collect only what Ivrit needs to work:',
+          [
+            'your progress and settings (in your browser and, on claude.ai, your account);',
+            'while speaking partners is on: your display name, level and course language, shared live with other learners online and not stored;',
+            'reports you send or that are made about you, and bans, which moderators can see.'
+          ],
+          'We don’t sell your information or use it for advertising. Reports and bans are kept until a moderator deletes them, and only the 30 most recent reports sent by each learner are kept. Hosting is provided by Anthropic (claude.ai) and calls by Jitsi Meet, under their own privacy policies.',
+          'You can ask the operator, through the person who shared Ivrit with you, for a copy of the reports or bans that concern you, or to delete them. We may keep information where we need it to protect other learners or to comply with the law.'
+        ]
+      },
+      {
+        h: '9. Content and ownership',
+        body: [
+          'The course content, design and code of Ivrit belong to their authors. You may use Ivrit for your own personal, non-commercial learning. You may not copy, sell or republish the course as your own.',
+          'Quotations from the Hebrew Bible and other classical texts are in the public domain. Names of other services belong to their owners.'
+        ]
+      },
+      {
+        h: '10. No warranty',
+        body: [
+          'Ivrit is free and provided “as is” and “as available”. As far as the law allows, we make no promises that it will be accurate, uninterrupted, secure or free of errors, or that other learners will behave well.'
+        ]
+      },
+      {
+        h: '11. Limits on our responsibility',
+        body: [
+          'As far as the law allows, we are not responsible for any loss or harm that comes from using Ivrit, including from mistakes in the lessons, lost progress, or the behaviour of other learners or what happens on third-party services such as Jitsi Meet. Where we can’t exclude responsibility, it is limited to the amount you paid to use Ivrit, which is nothing.',
+          'Nothing in these terms limits any responsibility that cannot be limited by law, or takes away rights you have as a consumer under the law where you live.'
+        ]
+      },
+      {
+        h: '12. Ending your use',
+        body: [
+          'You can stop using Ivrit at any time. To remove your progress, use “Start over” in Profile and clear your browser’s data for this page.',
+          'We may suspend or end your access to speaking partners or to Ivrit if you break these terms, or if we need to protect other learners.'
+        ]
+      },
+      {
+        h: '13. Changes to these terms',
+        body: [
+          'We may update these terms. The date at the top shows the latest version. If a change matters, we will ask you to agree again before you use speaking partners. Using Ivrit after a change means you accept it.'
+        ]
+      },
+      {
+        h: '14. General',
+        body: [
+          'These terms are governed by the law of the place where the operator is based, without removing any protection you have under the law of the country where you live. If any part of these terms can’t be enforced, the rest still applies. If we don’t enforce a term straight away, we can still enforce it later.',
+          'These terms are written in English. Translations of the app don’t change them; if there is a difference, the English text applies.'
+        ]
+      },
+      {
+        h: '15. Contact',
+        body: [
+          'For questions about these terms, to appeal a ban, or to ask about your information, contact the person or organisation who shared Ivrit with you. To report a learner, use the Report button.'
+        ]
+      }
+    ]
+  };
+  // Markdown copy, for TERMS.md.
+  TERMS.markdown = () => ['# Ivrit — ' + TERMS.title, '', '*Last updated: ' + TERMS.updated + '*', '', TERMS.intro, '',
+    ...TERMS.sections.flatMap((s) => ['## ' + s.h, '', ...s.body.flatMap((b) => (Array.isArray(b) ? [...b.map((x) => '- ' + x), ''] : [b, '']))])].join('\n');
+  if (typeof module !== 'undefined' && module.exports) module.exports = TERMS;
+  else root.HEB_TERMS = TERMS;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+  <script>
 /* Interface languages. The course teaches Hebrew; this decides the language it is explained in.
  *
  * English lives here. Every other language is a file in src/lang/ that calls HEB_I18N.add(code, pack):
@@ -1032,7 +1191,6 @@ main#view { outline: none; }
     "rules.4": "Never ask anyone for personal details, money or contact outside this app.",
     "rules.5": "Don’t record a call without the other person’s permission.",
     "rules.enforce": "Report anyone who breaks these rules. People who break them can be removed from speaking partners.",
-    "rules.agree": "I agree to the community rules",
     "rules.needAgree": "Agree to the community rules above to talk with other learners.",
     "report.title": "Report {name}",
     "report.why": "What happened?",
@@ -1062,6 +1220,11 @@ main#view { outline: none; }
     "mod.noId": "No account id, so this learner can’t be banned.",
     "mod.history": "Reviewed reports ({n})",
     "mod.failed": "That didn’t save. Try again.",
+    "terms.read": "Read the Terms of Use",
+    "terms.welcome": "By using Ivrit you agree to its Terms of Use.",
+    "terms.englishOnly": "The Terms of Use are written in English, and the English text is the one that applies.",
+    "rules.agreeTerms": "I’m 18 or older, and I agree to the Terms of Use and the community rules",
+    "rules.changed": "The Terms of Use have changed. Please read them and agree again.",
     'result.learned': 'In this lesson', 'result.missed': 'Worth another look', 'result.again': 'Try again', 'result.next': 'Next: {x}', 'result.back': 'Back to path'
   };
 
@@ -1146,7 +1309,6 @@ main#view { outline: none; }
       "rules.4": "Nunca pidas a nadie datos personales, dinero ni contacto fuera de esta app.",
       "rules.5": "No grabes una llamada sin el permiso de la otra persona.",
       "rules.enforce": "Denuncia a quien incumpla estas normas. Quien las incumpla puede ser retirado de los compañeros de conversación.",
-      "rules.agree": "Acepto las normas de la comunidad",
       "rules.needAgree": "Acepta las normas de la comunidad de arriba para hablar con otros estudiantes.",
       "report.title": "Denunciar a {name}",
       "report.why": "¿Qué ha pasado?",
@@ -1176,6 +1338,11 @@ main#view { outline: none; }
       "mod.noId": "Sin id de cuenta: no se puede expulsar a este estudiante.",
       "mod.history": "Denuncias revisadas ({n})",
       "mod.failed": "No se guardó. Inténtalo de nuevo.",
+      "terms.read": "Leer las Condiciones de uso",
+      "terms.welcome": "Al usar Ivrit aceptas sus Condiciones de uso.",
+      "terms.englishOnly": "Las Condiciones de uso están escritas en inglés, y el texto en inglés es el que se aplica.",
+      "rules.agreeTerms": "Tengo 18 años o más y acepto las Condiciones de uso y las normas de la comunidad",
+      "rules.changed": "Las Condiciones de uso han cambiado. Léelas y acéptalas de nuevo.",
       'nav.learn': 'Aprender', 'nav.letters': 'Letras', 'nav.practice': 'Practicar', 'nav.profile': 'Perfil',
       'nav.aria': 'Principal', 'stats.aria': 'Tus estadísticas',
       'top.streakTitle': 'Días seguidos en los que alcanzaste tu meta diaria', 'top.streak': 'días de racha',
@@ -1563,7 +1730,6 @@ main#view { outline: none; }
       "rules.4": "Ne demande jamais à quelqu’un ses données personnelles, de l’argent ou un contact hors de cette appli.",
       "rules.5": "N’enregistre pas un appel sans la permission de l’autre personne.",
       "rules.enforce": "Signale toute personne qui enfreint ces règles. Les contrevenants peuvent être retirés des partenaires de conversation.",
-      "rules.agree": "J’accepte les règles de la communauté",
       "rules.needAgree": "Accepte les règles de la communauté ci-dessus pour parler avec d’autres apprenants.",
       "report.title": "Signaler {name}",
       "report.why": "Que s’est-il passé ?",
@@ -1593,6 +1759,11 @@ main#view { outline: none; }
       "mod.noId": "Pas d’identifiant de compte : impossible de bannir cet apprenant.",
       "mod.history": "Signalements examinés ({n})",
       "mod.failed": "Ça n’a pas été enregistré. Réessaie.",
+      "terms.read": "Lire les Conditions d’utilisation",
+      "terms.welcome": "En utilisant Ivrit, tu acceptes ses Conditions d’utilisation.",
+      "terms.englishOnly": "Les Conditions d’utilisation sont rédigées en anglais, et c’est le texte anglais qui s’applique.",
+      "rules.agreeTerms": "J’ai 18 ans ou plus et j’accepte les Conditions d’utilisation et les règles de la communauté",
+      "rules.changed": "Les Conditions d’utilisation ont changé. Lis-les et accepte-les de nouveau.",
       'nav.learn': 'Apprendre', 'nav.letters': 'Lettres', 'nav.practice': 'S’entraîner', 'nav.profile': 'Profil',
       'nav.aria': 'Principal', 'stats.aria': 'Tes statistiques',
       'top.streakTitle': 'Jours d’affilée où tu as atteint ton objectif quotidien', 'top.streak': 'jours de série',
@@ -1980,7 +2151,6 @@ main#view { outline: none; }
       "rules.4": "Никогда не проси у других личные данные, деньги или контакты вне приложения.",
       "rules.5": "Не записывай звонок без разрешения собеседника.",
       "rules.enforce": "Сообщай о тех, кто нарушает эти правила. Нарушителей могут отключить от разговорных партнёров.",
-      "rules.agree": "Я принимаю правила сообщества",
       "rules.needAgree": "Прими правила сообщества выше, чтобы общаться с другими учениками.",
       "report.title": "Жалоба: {name}",
       "report.why": "Что произошло?",
@@ -2010,6 +2180,11 @@ main#view { outline: none; }
       "mod.noId": "Нет id аккаунта — забанить нельзя.",
       "mod.history": "Рассмотренные жалобы ({n})",
       "mod.failed": "Не сохранилось. Попробуй ещё раз.",
+      "terms.read": "Прочитать Условия использования",
+      "terms.welcome": "Используя Ivrit, ты соглашаешься с его Условиями использования.",
+      "terms.englishOnly": "Условия использования написаны на английском, и действует именно английский текст.",
+      "rules.agreeTerms": "Мне 18 лет или больше, и я принимаю Условия использования и правила сообщества",
+      "rules.changed": "Условия использования изменились. Прочитай их и прими снова.",
       'nav.learn': 'Учить', 'nav.letters': 'Буквы', 'nav.practice': 'Практика', 'nav.profile': 'Профиль',
       'nav.aria': 'Главное меню', 'stats.aria': 'Твоя статистика',
       'top.streakTitle': 'Сколько дней подряд ты выполняешь дневную цель', 'top.streak': 'дн. подряд',
@@ -2397,7 +2572,6 @@ main#view { outline: none; }
       "rules.4": "Nunca peça a ninguém dados pessoais, dinheiro ou contato fora deste app.",
       "rules.5": "Não grave uma chamada sem a permissão da outra pessoa.",
       "rules.enforce": "Denuncie quem violar estas regras. Quem as violar pode ser removido dos parceiros de conversa.",
-      "rules.agree": "Aceito as regras da comunidade",
       "rules.needAgree": "Aceite as regras da comunidade acima para conversar com outros alunos.",
       "report.title": "Denunciar {name}",
       "report.why": "O que aconteceu?",
@@ -2427,6 +2601,11 @@ main#view { outline: none; }
       "mod.noId": "Sem id de conta: não é possível banir este aluno.",
       "mod.history": "Denúncias analisadas ({n})",
       "mod.failed": "Não foi salvo. Tente de novo.",
+      "terms.read": "Ler os Termos de uso",
+      "terms.welcome": "Ao usar o Ivrit, você aceita os Termos de uso.",
+      "terms.englishOnly": "Os Termos de uso estão em inglês, e é o texto em inglês que vale.",
+      "rules.agreeTerms": "Tenho 18 anos ou mais e aceito os Termos de uso e as regras da comunidade",
+      "rules.changed": "Os Termos de uso mudaram. Leia e aceite de novo.",
       'nav.learn': 'Aprender', 'nav.letters': 'Letras', 'nav.practice': 'Praticar', 'nav.profile': 'Perfil',
       'nav.aria': 'Principal', 'stats.aria': 'Suas estatísticas',
       'top.streakTitle': 'Dias seguidos em que você atingiu a meta diária', 'top.streak': 'dias seguidos',
@@ -2814,7 +2993,6 @@ main#view { outline: none; }
       "rules.4": "Frag niemanden nach persönlichen Daten, Geld oder Kontakt außerhalb dieser App.",
       "rules.5": "Nimm kein Gespräch ohne Erlaubnis der anderen Person auf.",
       "rules.enforce": "Melde alle, die gegen diese Regeln verstoßen. Wer dagegen verstößt, kann von den Sprechpartnern ausgeschlossen werden.",
-      "rules.agree": "Ich stimme den Community-Regeln zu",
       "rules.needAgree": "Stimme den Community-Regeln oben zu, um mit anderen Lernenden zu sprechen.",
       "report.title": "{name} melden",
       "report.why": "Was ist passiert?",
@@ -2844,6 +3022,11 @@ main#view { outline: none; }
       "mod.noId": "Keine Konto-ID — diese Person kann nicht gesperrt werden.",
       "mod.history": "Geprüfte Meldungen ({n})",
       "mod.failed": "Das wurde nicht gespeichert. Versuch es noch einmal.",
+      "terms.read": "Nutzungsbedingungen lesen",
+      "terms.welcome": "Mit der Nutzung von Ivrit stimmst du den Nutzungsbedingungen zu.",
+      "terms.englishOnly": "Die Nutzungsbedingungen sind auf Englisch verfasst, und es gilt der englische Text.",
+      "rules.agreeTerms": "Ich bin mindestens 18 Jahre alt und stimme den Nutzungsbedingungen und den Community-Regeln zu",
+      "rules.changed": "Die Nutzungsbedingungen haben sich geändert. Bitte lies sie und stimme erneut zu.",
       'nav.learn': 'Lernen', 'nav.letters': 'Buchstaben', 'nav.practice': 'Üben', 'nav.profile': 'Profil',
       'nav.aria': 'Hauptmenü', 'stats.aria': 'Deine Statistik',
       'top.streakTitle': 'Tage in Folge, an denen du dein Tagesziel erreicht hast', 'top.streak': 'Tage in Folge',
@@ -3440,7 +3623,6 @@ main#view { outline: none; }
   "rules.4": "Non chiedere mai a nessuno dati personali, denaro o contatti al di fuori di questa app.",
   "rules.5": "Non registrare una chiamata senza il permesso dell'altra persona.",
   "rules.enforce": "Segnalate chiunque violi queste regole. Chi le infrange può essere escluso dal gruppo dei partecipanti.",
-  "rules.agree": "Accetto le regole della community",
   "rules.needAgree": "Accetta le regole della community sopra indicate per poter interagire con gli altri studenti.",
   "report.title": "Segnala {name}",
   "report.why": "Quello che è successo?",
@@ -3470,6 +3652,11 @@ main#view { outline: none; }
   "mod.noId": "Non essendoci un ID account, questo studente non può essere bannato.",
   "mod.history": "Rapporti esaminati ({n})",
   "mod.failed": "Salvataggio non riuscito. Riprova.",
+  "terms.read": "Leggi i Termini di utilizzo",
+  "terms.welcome": "Utilizzando Ivrit, accetti i suoi Termini di utilizzo.",
+  "terms.englishOnly": "Le Condizioni d'uso sono redatte in inglese e il testo in inglese è quello prevalso.",
+  "rules.agreeTerms": "Dichiaro di avere almeno 18 anni e di accettare i Termini di utilizzo e le regole della community.",
+  "rules.changed": "Le Condizioni d'uso sono state modificate. Si prega di leggerle e accettarle nuovamente.",
   "result.learned": "In questa lezione",
   "result.missed": "Vale la pena dare un'altra occhiata",
   "result.again": "Riprova",
@@ -4467,7 +4654,6 @@ main#view { outline: none; }
   "rules.4": "Vraag nooit iemand buiten deze app om persoonlijke gegevens, geld of contactgegevens.",
   "rules.5": "Neem een ​​telefoongesprek niet op zonder toestemming van de andere persoon.",
   "rules.enforce": "Meld iedereen die deze regels overtreedt. Overtreders kunnen worden uitgesloten van het spreekteam.",
-  "rules.agree": "Ik ga akkoord met de communityregels.",
   "rules.needAgree": "Ga akkoord met bovenstaande communityregels om met andere cursisten te kunnen praten.",
   "report.title": "Rapport {name}",
   "report.why": "Wat is er gebeurd?",
@@ -4497,6 +4683,11 @@ main#view { outline: none; }
   "mod.noId": "Geen account-ID, dus deze leerling kan niet worden geblokkeerd.",
   "mod.history": "Beoordeelde rapporten ({n})",
   "mod.failed": "Dat is niet opgeslagen. Probeer het opnieuw.",
+  "terms.read": "Lees de gebruiksvoorwaarden.",
+  "terms.welcome": "Door Ivrit te gebruiken, gaat u akkoord met de gebruiksvoorwaarden.",
+  "terms.englishOnly": "De gebruiksvoorwaarden zijn in het Engels opgesteld en de Engelse tekst is leidend.",
+  "rules.agreeTerms": "Ik ben 18 jaar of ouder en ga akkoord met de gebruiksvoorwaarden en de communityregels.",
+  "rules.changed": "De gebruiksvoorwaarden zijn gewijzigd. Lees ze aandachtig door en ga er opnieuw mee akkoord.",
   "result.learned": "In deze les",
   "result.missed": "Nog eens de moeite waard om te bekijken",
   "result.again": "Probeer het opnieuw",
@@ -5494,7 +5685,6 @@ main#view { outline: none; }
   "rules.4": "Nigdy nie proś nikogo o dane osobowe, pieniądze ani o kontakt poza tą aplikacją.",
   "rules.5": "Nie nagrywaj rozmów bez zgody drugiej osoby.",
   "rules.enforce": "Zgłaszaj każdego, kto łamie te zasady. Osoby, które je łamią, mogą zostać usunięte z grona partnerów do rozmów.",
-  "rules.agree": "Zgadzam się z zasadami społeczności",
   "rules.needAgree": "Zaakceptuj powyższe zasady społeczności, aby móc rozmawiać z innymi uczestnikami.",
   "report.title": "Raport {name}",
   "report.why": "Co się stało?",
@@ -5524,6 +5714,11 @@ main#view { outline: none; }
   "mod.noId": "Brak identyfikatora konta, więc tego ucznia nie można zablokować.",
   "mod.history": "Przejrzane raporty ({n})",
   "mod.failed": "Nie zapisano. Spróbuj ponownie.",
+  "terms.read": "Przeczytaj Warunki korzystania",
+  "terms.welcome": "Korzystając z serwisu Ivrit wyrażasz zgodę na Warunki korzystania.",
+  "terms.englishOnly": "Warunki korzystania zostały sporządzone w języku angielskim i to właśnie tekst w tym języku jest obowiązujący.",
+  "rules.agreeTerms": "Mam ukończone 18 lat i akceptuję Warunki korzystania oraz zasady społeczności",
+  "rules.changed": "Warunki korzystania uległy zmianie. Prosimy o ich ponowne przeczytanie i akceptację.",
   "result.learned": "W tej lekcji",
   "result.missed": "Warto spojrzeć jeszcze raz",
   "result.again": "Spróbuj ponownie",
@@ -6521,7 +6716,6 @@ main#view { outline: none; }
   "rules.4": "Ніколи не запитуйте ні в кого особисту інформацію, гроші чи контакти поза цим додатком.",
   "rules.5": "Не записуйте розмову без дозволу іншої людини.",
   "rules.enforce": "Повідомте про будь-кого, хто порушує ці правила. Людей, які їх порушують, можуть виключити зі списку партнерів по виступу.",
-  "rules.agree": "Я погоджуюся з правилами спільноти",
   "rules.needAgree": "Погодьтеся з правилами спільноти, наведеними вище, щоб спілкуватися з іншими учнями.",
   "report.title": "Звіт {name}",
   "report.why": "Що сталося?",
@@ -6551,6 +6745,11 @@ main#view { outline: none; }
   "mod.noId": "Немає ідентифікатора облікового запису, тому цього учня не можна забанити.",
   "mod.history": "Переглянуті звіти ({n})",
   "mod.failed": "Не вдалося зберегти. Спробуйте ще раз.",
+  "terms.read": "Ознайомтеся з Умовами використання",
+  "terms.welcome": "Використовуючи Ivrit, ви погоджуєтеся з його Умовами використання.",
+  "terms.englishOnly": "Умови використання складені англійською мовою, і англійський текст є чинним.",
+  "rules.agreeTerms": "Мені 18 років або більше, і я погоджуюся з Умовами використання та правилами спільноти",
+  "rules.changed": "Умови використання змінилися. Будь ласка, прочитайте їх та знову погодьтеся.",
   "result.learned": "У цьому уроці",
   "result.missed": "Варто ще раз подивитися",
   "result.again": "Спробуйте ще раз",
@@ -7548,7 +7747,6 @@ main#view { outline: none; }
   "rules.4": "Bu uygulama dışındaki hiç kimseden kişisel bilgiler, para veya iletişim bilgileri istemeyin.",
   "rules.5": "Karşıdaki kişinin izni olmadan görüşmeyi kaydetmeyin.",
   "rules.enforce": "Bu kuralları ihlal eden herkesi bildirin. Kuralları ihlal eden kişiler konuşma ortaklarından uzaklaştırılabilir.",
-  "rules.agree": "Topluluk kurallarını kabul ediyorum.",
   "rules.needAgree": "Diğer öğrencilerle iletişim kurabilmek için yukarıdaki topluluk kurallarını kabul edin.",
   "report.title": "Rapor {name}",
   "report.why": "Ne oldu?",
@@ -7578,6 +7776,11 @@ main#view { outline: none; }
   "mod.noId": "Hesap kimliği bulunmadığı için bu öğrenciye yasak getirilemez.",
   "mod.history": "İncelenen raporlar ({n})",
   "mod.failed": "Kaydedilmedi. Tekrar deneyin.",
+  "terms.read": "Kullanım Şartlarını okuyun.",
+  "terms.welcome": "Ivrit'i kullanarak Kullanım Şartlarını kabul etmiş olursunuz.",
+  "terms.englishOnly": "Kullanım Şartları İngilizce olarak yazılmıştır ve İngilizce metin geçerlidir.",
+  "rules.agreeTerms": "18 yaş veya üzeri olduğumu ve Kullanım Şartları ile topluluk kurallarını kabul ettiğimi beyan ederim.",
+  "rules.changed": "Kullanım Şartları değişti. Lütfen okuyun ve tekrar kabul edin.",
   "result.learned": "Bu derste",
   "result.missed": "Tekrar bakmaya değer",
   "result.again": "Tekrar deneyin",
@@ -8576,7 +8779,6 @@ main#view { outline: none; }
   "rules.4": "لا تطلب أبدًا من أي شخص معلومات شخصية أو أموالًا أو معلومات اتصال خارج هذا التطبيق.",
   "rules.5": "لا تسجل مكالمة بدون إذن الشخص الآخر.",
   "rules.enforce": "أبلغ عن أي شخص يخالف هذه القواعد. قد يتم استبعاد الأشخاص الذين يخالفونها من مجموعة المتحدثين.",
-  "rules.agree": "أوافق على قواعد المجتمع",
   "rules.needAgree": "وافق على قواعد المجتمع المذكورة أعلاه للتحدث مع المتعلمين الآخرين.",
   "report.title": "تقرير {name}",
   "report.why": "ماذا حدث؟",
@@ -8606,6 +8808,11 @@ main#view { outline: none; }
   "mod.noId": "لا يوجد معرف حساب، لذلك لا يمكن حظر هذا المتعلم.",
   "mod.history": "تمت مراجعة التقارير ({n})",
   "mod.failed": "لم يتم الحفظ. حاول مرة أخرى.",
+  "terms.read": "اقرأ شروط الاستخدام",
+  "terms.welcome": "باستخدامك لـ Ivrit فإنك توافق على شروط الاستخدام الخاصة بها.",
+  "terms.englishOnly": "شروط الاستخدام مكتوبة باللغة الإنجليزية، والنص الإنجليزي هو النص المعتمد.",
+  "rules.agreeTerms": "أبلغ من العمر 18 عامًا أو أكثر، وأوافق على شروط الاستخدام وقواعد المجتمع.",
+  "rules.changed": "لقد تغيرت شروط الاستخدام. يرجى قراءتها والموافقة عليها مجدداً.",
   "result.learned": "في هذا الدرس",
   "result.missed": "يستحق نظرة أخرى",
   "result.again": "حاول ثانية",
@@ -9604,7 +9811,6 @@ main#view { outline: none; }
   "rules.4": "هرگز از کسی اطلاعات شخصی، پول یا اطلاعات تماس خارج از این برنامه را نپرسید.",
   "rules.5": "بدون اجازه شخص مقابل، تماس را ضبط نکنید.",
   "rules.enforce": "هر کسی را که این قوانین را زیر پا بگذارد، گزارش دهید. افرادی که این قوانین را زیر پا بگذارند، می‌توانند از شرکای صحبت حذف شوند.",
-  "rules.agree": "من با قوانین انجمن موافقم",
   "rules.needAgree": "برای صحبت با سایر زبان‌آموزان، با قوانین انجمن که در بالا ذکر شد، موافقت کنید.",
   "report.title": "گزارش {name}",
   "report.why": "چه اتفاقی افتاده؟",
@@ -9634,6 +9840,11 @@ main#view { outline: none; }
   "mod.noId": "شناسه حساب کاربری وجود ندارد، بنابراین این یادگیرنده نمی‌تواند مسدود شود.",
   "mod.history": "گزارش‌های بررسی‌شده ({n})",
   "mod.failed": "ذخیره نشد. دوباره امتحان کنید.",
+  "terms.read": "شرایط استفاده را بخوانید",
+  "terms.welcome": "با استفاده از Ivrit، شما با شرایط استفاده از آن موافقت می‌کنید.",
+  "terms.englishOnly": "شرایط استفاده به زبان انگلیسی نوشته شده است و متن انگلیسی معتبر است.",
+  "rules.agreeTerms": "من ۱۸ سال یا بیشتر دارم و با شرایط استفاده و قوانین انجمن موافقم",
+  "rules.changed": "شرایط استفاده تغییر کرده است. لطفاً آنها را بخوانید و دوباره موافقت کنید.",
   "result.learned": "در این درس",
   "result.missed": "ارزش یک نگاه دیگر را دارد",
   "result.again": "دوباره امتحان کنید",
@@ -10631,7 +10842,6 @@ main#view { outline: none; }
   "rules.4": "इस ऐप के बाहर किसी से भी व्यक्तिगत जानकारी, पैसे या संपर्क नंबर न मांगें।",
   "rules.5": "दूसरे व्यक्ति की अनुमति के बिना कॉल रिकॉर्ड न करें।",
   "rules.enforce": "इन नियमों का उल्लंघन करने वाले किसी भी व्यक्ति की रिपोर्ट करें। नियमों का उल्लंघन करने वालों को बोलने वाले समूहों से हटाया जा सकता है।",
-  "rules.agree": "मैं समुदाय के नियमों से सहमत हूँ",
   "rules.needAgree": "अन्य शिक्षार्थियों से बात करने के लिए ऊपर दिए गए सामुदायिक नियमों से सहमत हों।",
   "report.title": "रिपोर्ट {name}",
   "report.why": "क्या हुआ?",
@@ -10661,6 +10871,11 @@ main#view { outline: none; }
   "mod.noId": "कोई खाता आईडी नहीं है, इसलिए इस शिक्षार्थी को प्रतिबंधित नहीं किया जा सकता है।",
   "mod.history": "समीक्षित रिपोर्टें ({n})",
   "mod.failed": "यह सेव नहीं हुआ। दोबारा कोशिश करें।",
+  "terms.read": "उपयोग की शर्तों को पढ़ें",
+  "terms.welcome": "Ivrit का उपयोग करके आप इसकी उपयोग की शर्तों से सहमत होते हैं।",
+  "terms.englishOnly": "उपयोग की शर्तें अंग्रेजी में लिखी गई हैं, और अंग्रेजी पाठ ही लागू होगा।",
+  "rules.agreeTerms": "मैं 18 वर्ष या उससे अधिक आयु का हूँ, और मैं उपयोग की शर्तों और सामुदायिक नियमों से सहमत हूँ।",
+  "rules.changed": "उपयोग की शर्तें बदल गई हैं। कृपया इन्हें पढ़ें और दोबारा सहमति दें।",
   "result.learned": "इस पाठ में",
   "result.missed": "एक बार फिर देखना बनता है",
   "result.again": "पुनः प्रयास करें",
@@ -11658,7 +11873,6 @@ main#view { outline: none; }
   "rules.4": "切勿向任何人索取本应用以外的个人信息、金钱或联系方式。",
   "rules.5": "未经对方许可，请勿录音。",
   "rules.enforce": "请举报任何违反这些规则的人。违反规则者可能会被取消口语伙伴资格。",
-  "rules.agree": "我同意社区规则",
   "rules.needAgree": "同意以上社区规则即可与其他学习者交流。",
   "report.title": "报告 {name}",
   "report.why": "发生了什么？",
@@ -11688,6 +11902,11 @@ main#view { outline: none; }
   "mod.noId": "由于没有账号ID，因此无法封禁该学员。",
   "mod.history": "已审核报告 ({n})",
   "mod.failed": "保存失败，请重试。",
+  "terms.read": "请阅读使用条款",
+  "terms.welcome": "使用 Ivrit 即表示您同意其使用条款。",
+  "terms.englishOnly": "使用条款以英文撰写，适用英文文本。",
+  "rules.agreeTerms": "我已年满18周岁，并同意使用条款和社区规则。",
+  "rules.changed": "使用条款已更改，请阅读并重新同意。",
   "result.learned": "本课",
   "result.missed": "值得再看一看",
   "result.again": "再试一次",
@@ -12685,7 +12904,6 @@ main#view { outline: none; }
   "rules.4": "このアプリ以外で、個人情報、金銭、連絡先などを誰かに尋ねないでください。",
   "rules.5": "相手の許可なく通話を録音しないでください。",
   "rules.enforce": "これらのルールを破る人がいたら通報してください。ルールを破った人は、会話の相手から外されることがあります。",
-  "rules.agree": "コミュニティルールに同意します",
   "rules.needAgree": "他の学習者と交流するには、上記のコミュニティルールに同意してください。",
   "report.title": "レポート {name}",
   "report.why": "どうしたの？",
@@ -12715,6 +12933,11 @@ main#view { outline: none; }
   "mod.noId": "アカウントIDがないため、この学習者をBANすることはできません。",
   "mod.history": "レビューしたレポート（{n}）",
   "mod.failed": "保存できませんでした。もう一度お試しください。",
+  "terms.read": "利用規約をお読みください",
+  "terms.welcome": "Ivritを使用することにより、利用規約に同意したものとみなされます。",
+  "terms.englishOnly": "利用規約は英語で書かれており、適用されるのは英語の条項です。",
+  "rules.agreeTerms": "私は18歳以上であり、利用規約およびコミュニティルールに同意します。",
+  "rules.changed": "利用規約が変更されました。内容をご確認の上、再度同意してください。",
   "result.learned": "このレッスンでは",
   "result.missed": "もう一度見る価値がある",
   "result.again": "もう一度やり直してください",
@@ -13712,7 +13935,6 @@ main#view { outline: none; }
   "rules.4": "이 앱 외부에서 개인 정보, 금전 또는 연락처를 절대 요구하지 마세요.",
   "rules.5": "상대방의 허락 없이 통화를 녹음하지 마세요.",
   "rules.enforce": "이 규칙을 어기는 사람은 누구든지 신고해 주세요. 규칙을 어긴 사람은 대화 파트너에서 제외될 수 있습니다.",
-  "rules.agree": "커뮤니티 규칙에 동의합니다.",
   "rules.needAgree": "다른 학습자들과 소통하려면 위의 커뮤니티 규칙에 동의해 주세요.",
   "report.title": "보고서 {name}",
   "report.why": "무슨 일이에요?",
@@ -13742,6 +13964,11 @@ main#view { outline: none; }
   "mod.noId": "계정 ID가 없으므로 이 학습자는 차단될 수 없습니다.",
   "mod.history": "검토된 보고서({n})",
   "mod.failed": "저장되지 않았습니다. 다시 시도해 주세요.",
+  "terms.read": "이용약관을 읽어보세요",
+  "terms.welcome": "Ivrit을 사용함으로써 귀하는 Ivrit의 이용 약관에 동의하는 것입니다.",
+  "terms.englishOnly": "이용 약관은 영어로 작성되었으며, 영어 텍스트가 우선 적용됩니다.",
+  "rules.agreeTerms": "저는 만 18세 이상이며, 이용 약관 및 커뮤니티 규칙에 동의합니다.",
+  "rules.changed": "이용약관이 변경되었습니다. 약관을 다시 읽어보시고 동의해 주시기 바랍니다.",
   "result.learned": "이번 수업에서",
   "result.missed": "다시 한번 살펴볼 가치가 있다",
   "result.again": "다시 시도해 보세요",
@@ -14739,7 +14966,6 @@ main#view { outline: none; }
   "rules.4": "Jangan pernah meminta detail pribadi, uang, atau informasi kontak siapa pun di luar aplikasi ini.",
   "rules.5": "Jangan merekam panggilan tanpa izin dari pihak lain.",
   "rules.enforce": "Laporkan siapa pun yang melanggar aturan ini. Pelanggar aturan dapat dikeluarkan dari daftar mitra bicara.",
-  "rules.agree": "Saya setuju dengan peraturan komunitas.",
   "rules.needAgree": "Setujui peraturan komunitas di atas untuk dapat berkomunikasi dengan peserta didik lainnya.",
   "report.title": "Laporan {name}",
   "report.why": "Apa yang telah terjadi?",
@@ -14769,6 +14995,11 @@ main#view { outline: none; }
   "mod.noId": "Tidak ada ID akun, jadi pelajar ini tidak dapat diblokir.",
   "mod.history": "Laporan yang ditinjau ({n})",
   "mod.failed": "Itu tidak tersimpan. Coba lagi.",
+  "terms.read": "Baca Ketentuan Penggunaan",
+  "terms.welcome": "Dengan menggunakan Ivrit, Anda menyetujui Ketentuan Penggunaannya.",
+  "terms.englishOnly": "Ketentuan Penggunaan ini ditulis dalam bahasa Inggris, dan teks bahasa Inggris inilah yang berlaku.",
+  "rules.agreeTerms": "Saya berusia 18 tahun atau lebih, dan saya setuju dengan Syarat Penggunaan dan peraturan komunitas.",
+  "rules.changed": "Ketentuan Penggunaan telah berubah. Silakan baca dan setujui kembali.",
   "result.learned": "Dalam pelajaran ini",
   "result.missed": "Layak untuk dilihat lagi.",
   "result.again": "Coba lagi",
@@ -15766,7 +15997,6 @@ main#view { outline: none; }
   "rules.4": "Tuyệt đối không yêu cầu bất kỳ ai cung cấp thông tin cá nhân, tiền bạc hoặc thông tin liên lạc bên ngoài ứng dụng này.",
   "rules.5": "Không nên ghi âm cuộc gọi nếu không có sự cho phép của người kia.",
   "rules.enforce": "Hãy báo cáo bất kỳ ai vi phạm các quy tắc này. Những người vi phạm có thể bị loại khỏi nhóm diễn thuyết.",
-  "rules.agree": "Tôi đồng ý với các quy tắc của cộng đồng.",
   "rules.needAgree": "Hãy đồng ý với các quy tắc cộng đồng nêu trên để có thể trò chuyện với những người học khác.",
   "report.title": "Báo cáo {name}",
   "report.why": "Chuyện gì đã xảy ra thế?",
@@ -15796,6 +16026,11 @@ main#view { outline: none; }
   "mod.noId": "Không có ID tài khoản, vì vậy người học này không thể bị cấm.",
   "mod.history": "Báo cáo đã được xem xét ({n})",
   "mod.failed": "Thao tác đó không thành công. Hãy thử lại.",
+  "terms.read": "Vui lòng đọc Điều khoản sử dụng.",
+  "terms.welcome": "Bằng cách sử dụng Ivrit, bạn đồng ý với Điều khoản sử dụng của nó.",
+  "terms.englishOnly": "Điều khoản sử dụng được viết bằng tiếng Anh, và văn bản tiếng Anh là văn bản có hiệu lực.",
+  "rules.agreeTerms": "Tôi từ 18 tuổi trở lên và đồng ý với Điều khoản sử dụng và các quy tắc cộng đồng.",
+  "rules.changed": "Điều khoản sử dụng đã được thay đổi. Vui lòng đọc lại và đồng ý.",
   "result.learned": "Trong bài học này",
   "result.missed": "Đáng để xem lại.",
   "result.again": "Hãy thử lại",
@@ -16793,7 +17028,6 @@ main#view { outline: none; }
   "rules.4": "ห้ามขอข้อมูลส่วนตัว เงิน หรือเบอร์ติดต่อจากบุคคลภายนอกแอปพลิเคชันนี้เด็ดขาด",
   "rules.5": "อย่าบันทึกการสนทนาโดยไม่ได้รับอนุญาตจากอีกฝ่าย",
   "rules.enforce": "แจ้งรายงานหากใครฝ่าฝืนกฎเหล่านี้ ผู้ที่ฝ่าฝืนอาจถูกตัดออกจากกลุ่มคู่สนทนา",
-  "rules.agree": "ฉันยอมรับกฎของชุมชน",
   "rules.needAgree": "โปรดยอมรับกฎของชุมชนด้านบนเพื่อพูดคุยกับผู้เรียนท่านอื่น",
   "report.title": "รายงาน {name}",
   "report.why": "เกิดอะไรขึ้น",
@@ -16823,6 +17057,11 @@ main#view { outline: none; }
   "mod.noId": "ไม่มีรหัสบัญชี ดังนั้นผู้เรียนรายนี้จึงไม่สามารถถูกแบนได้",
   "mod.history": "รายงานที่ได้รับการตรวจสอบ ({n})",
   "mod.failed": "บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง",
+  "terms.read": "โปรดอ่านข้อกำหนดการใช้งาน",
+  "terms.welcome": "การใช้ Ivrit หมายความว่าคุณยอมรับข้อกำหนดในการใช้งานของ Ivrit",
+  "terms.englishOnly": "ข้อกำหนดการใช้งานนี้เขียนเป็นภาษาอังกฤษ และข้อความภาษาอังกฤษคือข้อความที่ใช้บังคับ",
+  "rules.agreeTerms": "ฉันมีอายุ 18 ปีขึ้นไป และฉันยอมรับข้อกำหนดการใช้งานและกฎของชุมชน",
+  "rules.changed": "ข้อกำหนดการใช้งานมีการเปลี่ยนแปลง โปรดอ่านและยอมรับอีกครั้ง",
   "result.learned": "ในบทเรียนนี้",
   "result.missed": "น่าดูอีกครั้ง",
   "result.again": "ลองอีกครั้ง",
@@ -17820,7 +18059,6 @@ main#view { outline: none; }
   "rules.4": "Μην ζητάτε ποτέ από κανέναν προσωπικά στοιχεία, χρήματα ή στοιχεία επικοινωνίας εκτός αυτής της εφαρμογής.",
   "rules.5": "Μην ηχογραφείτε μια κλήση χωρίς την άδεια του άλλου ατόμου.",
   "rules.enforce": "Αναφέρετε όποιον παραβιάζει αυτούς τους κανόνες. Τα άτομα που τους παραβιάζουν μπορούν να απομακρυνθούν από τους συνομιλητές σας.",
-  "rules.agree": "Συμφωνώ με τους κανόνες της κοινότητας",
   "rules.needAgree": "Συμφωνήστε με τους παραπάνω κανόνες της κοινότητας για να συνομιλήσετε με άλλους μαθητές.",
   "report.title": "Αναφορά {name}",
   "report.why": "Τι συνέβη;",
@@ -17850,6 +18088,11 @@ main#view { outline: none; }
   "mod.noId": "Δεν υπάρχει αναγνωριστικό λογαριασμού, επομένως αυτός ο μαθητής δεν μπορεί να αποκλειστεί.",
   "mod.history": "Αναθεωρημένες αναφορές ({n})",
   "mod.failed": "Δεν αποθηκεύτηκε. Δοκιμάστε ξανά.",
+  "terms.read": "Διαβάστε τους Όρους Χρήσης",
+  "terms.welcome": "Χρησιμοποιώντας το Ivrit, συμφωνείτε με τους Όρους Χρήσης του.",
+  "terms.englishOnly": "Οι Όροι Χρήσης είναι γραμμένοι στα Αγγλικά και το αγγλικό κείμενο είναι αυτό που ισχύει.",
+  "rules.agreeTerms": "Είμαι 18 ετών ή μεγαλύτερος/η και συμφωνώ με τους Όρους Χρήσης και τους κανόνες της κοινότητας.",
+  "rules.changed": "Οι Όροι Χρήσης έχουν αλλάξει. Διαβάστε τους και αποδεχτείτε τους ξανά.",
   "result.learned": "Σε αυτό το μάθημα",
   "result.missed": "Αξίζει μια ακόμη ματιά",
   "result.again": "Δοκιμάστε ξανά",
@@ -18847,7 +19090,6 @@ main#view { outline: none; }
   "rules.4": "Nu cere niciodată date personale, bani sau date de contact cuiva în afara acestei aplicații.",
   "rules.5": "Nu înregistrați un apel fără permisiunea celeilalte persoane.",
   "rules.enforce": "Raportați pe oricine încalcă aceste reguli. Persoanele care le încalcă pot fi eliminate din lista partenerilor de vorbire.",
-  "rules.agree": "Sunt de acord cu regulile comunității",
   "rules.needAgree": "Acceptă regulile comunității de mai sus pentru a discuta cu alți cursanți.",
   "report.title": "Raportează {name}",
   "report.why": "Ce s-a întâmplat?",
@@ -18877,6 +19119,11 @@ main#view { outline: none; }
   "mod.noId": "Nu există ID de cont, deci acest cursant nu poate fi interzis.",
   "mod.history": "Rapoarte revizuite ({n})",
   "mod.failed": "Asta nu a fost salvată. Încearcă din nou.",
+  "terms.read": "Citiți Termenii și condițiile de utilizare",
+  "terms.welcome": "Prin utilizarea Ivrit, sunteți de acord cu Termenii și condițiile sale de utilizare.",
+  "terms.englishOnly": "Termenii de utilizare sunt redacți în limba engleză, iar textul în limba engleză este cel care se aplică.",
+  "rules.agreeTerms": "Am 18 ani sau mai mult și sunt de acord cu Termenii și condițiile și regulile comunității.",
+  "rules.changed": "Termenii și condițiile de utilizare s-au modificat. Vă rugăm să îi citiți din nou și să fiți de acord.",
   "result.learned": "În această lecție",
   "result.missed": "Merită o altă privire",
   "result.again": "Încearcă din nou",
@@ -19874,7 +20121,6 @@ main#view { outline: none; }
   "rules.4": "Soha ne kérj senkitől személyes adatokat, pénzt vagy elérhetőségeket ezen az alkalmazáson kívül.",
   "rules.5": "Ne rögzítsen hívást a másik személy engedélye nélkül.",
   "rules.enforce": "Jelentsd bárkit, aki megszegi ezeket a szabályokat. A megszegőket eltávolíthatjuk a beszélgetőpartnerek közül.",
-  "rules.agree": "Elfogadom a közösségi szabályokat",
   "rules.needAgree": "Fogadd el a fenti közösségi szabályokat, hogy más tanulókkal beszélhess.",
   "report.title": "Jelentés {name}",
   "report.why": "Mi történt?",
@@ -19904,6 +20150,11 @@ main#view { outline: none; }
   "mod.noId": "Nincs fiókazonosító, így ezt a tanulót nem lehet kitiltani.",
   "mod.history": "Áttekintett jelentések ({n})",
   "mod.failed": "Nem sikerült menteni. Próbáld újra.",
+  "terms.read": "Olvasd el a Felhasználási Feltételeket",
+  "terms.welcome": "Az Ivrit használatával Ön elfogadja a Felhasználási Feltételeket.",
+  "terms.englishOnly": "A Felhasználási Feltételek angol nyelven íródtak, és az angol szöveg az irányadó.",
+  "rules.agreeTerms": "18 éves vagy idősebb vagyok, és elfogadom a Felhasználási feltételeket és a közösségi szabályokat.",
+  "rules.changed": "A Felhasználási Feltételek megváltoztak. Kérjük, olvassa el őket, és fogadja el újra.",
   "result.learned": "Ebben a leckében",
   "result.missed": "Érdemes még egyszer megnézni",
   "result.again": "Próbáld újra",
@@ -20901,7 +21152,6 @@ main#view { outline: none; }
   "rules.4": "Nikdy se nikoho neptejte na osobní údaje, peníze ani kontakty mimo tuto aplikaci.",
   "rules.5": "Nenahrávejte hovor bez svolení druhé osoby.",
   "rules.enforce": "Nahlaste každého, kdo poruší tato pravidla. Lidé, kteří je poruší, mohou být vyloučeni z partnerů pro vystoupení.",
-  "rules.agree": "Souhlasím s pravidly komunity",
   "rules.needAgree": "Souhlaste s výše uvedenými pravidly komunity, abyste mohli mluvit s ostatními studenty.",
   "report.title": "Nahlásit {name}",
   "report.why": "Co se stalo?",
@@ -20931,6 +21181,11 @@ main#view { outline: none; }
   "mod.noId": "Žádné ID účtu, takže tento student nemůže být zablokován.",
   "mod.history": "Recenzované zprávy ({n})",
   "mod.failed": "To se neuložilo. Zkuste to znovu.",
+  "terms.read": "Přečtěte si Podmínky použití",
+  "terms.welcome": "Používáním Ivritu souhlasíte s jeho Podmínkami použití.",
+  "terms.englishOnly": "Podmínky použití jsou psány v angličtině a platí anglické znění.",
+  "rules.agreeTerms": "Je mi 18 nebo více let a souhlasím s Podmínkami použití a pravidly komunity.",
+  "rules.changed": "Podmínky použití se změnily. Přečtěte si je prosím a znovu s nimi souhlaste.",
   "result.learned": "V této lekci",
   "result.missed": "Stojí za další pohled",
   "result.again": "Zkuste to znovu",
@@ -21928,7 +22183,6 @@ main#view { outline: none; }
   "rules.4": "Be aldrig någon om personliga uppgifter, pengar eller kontaktuppgifter utanför den här appen.",
   "rules.5": "Spela inte in ett samtal utan den andra personens tillåtelse.",
   "rules.enforce": "Rapportera alla som bryter mot dessa regler. Personer som bryter mot dem kan bli borttagna från talpartners.",
-  "rules.agree": "Jag godkänner communityreglerna",
   "rules.needAgree": "Godkänn communityreglerna ovan för att prata med andra elever.",
   "report.title": "Rapportera {name}",
   "report.why": "Vad hände?",
@@ -21958,6 +22212,11 @@ main#view { outline: none; }
   "mod.noId": "Inget konto-ID, så den här eleven kan inte avstängas.",
   "mod.history": "Granskade rapporter ({n})",
   "mod.failed": "Det sparades inte. Försök igen.",
+  "terms.read": "Läs användarvillkoren",
+  "terms.welcome": "Genom att använda Ivrit godkänner du dess användarvillkor.",
+  "terms.englishOnly": "Användarvillkoren är skrivna på engelska, och den engelska texten är den som gäller.",
+  "rules.agreeTerms": "Jag är 18 år eller äldre och jag godkänner användarvillkoren och communityreglerna",
+  "rules.changed": "Användarvillkoren har ändrats. Läs dem och godkänn dem igen.",
   "result.learned": "I den här lektionen",
   "result.missed": "Värt en ny titt",
   "result.again": "Försök igen",
@@ -22955,7 +23214,6 @@ main#view { outline: none; }
   "rules.4": "ከዚህ መተግበሪያ ውጭ ለማንም ሰው የግል ዝርዝሮችን፣ ገንዘብን ወይም እውቂያዎችን በጭራሽ አይጠይቁ።",
   "rules.5": "የሌላ ሰው ፈቃድ ሳይኖር ጥሪ አይቅረጹ።",
   "rules.enforce": "እነዚህን ደንቦች የሚጥስ ማንኛውም ሰው ሪፖርት ያድርጉ። እነዚህን ደንቦች የሚጥሱ ሰዎች ከንግግር አጋሮች ሊወገዱ ይችላሉ።",
-  "rules.agree": "በማህበረሰቡ ደንቦች እስማማለሁ",
   "rules.needAgree": "ከሌሎች ተማሪዎች ጋር ለመነጋገር ከላይ በተዘረዘሩት የማህበረሰብ ህጎች ይስማሙ።",
   "report.title": "ሪፖርት ያድርጉ {name}",
   "report.why": "ምን ሆነ፧",
@@ -22985,6 +23243,11 @@ main#view { outline: none; }
   "mod.noId": "የመለያ መታወቂያ የለም፣ ስለዚህ ይህ ተማሪ ሊታገድ አይችልም።",
   "mod.history": "የተገመገሙ ሪፖርቶች ({n})",
   "mod.failed": "ያ አላስቀመጠም። እንደገና ይሞክሩ።",
+  "terms.read": "የአጠቃቀም ውሉን ያንብቡ",
+  "terms.welcome": "ኢቭሪትን በመጠቀም የአጠቃቀም ውሉን ይስማማሉ።",
+  "terms.englishOnly": "የአጠቃቀም ውሎቹ የተጻፉት በእንግሊዝኛ ሲሆን፣ የእንግሊዝኛው ጽሑፍም ተፈጻሚ ይሆናል።",
+  "rules.agreeTerms": "ዕድሜዬ 18 ወይም ከዚያ በላይ ነው፣ እና በአጠቃቀም ውሎቹ እና በማህበረሰቡ ደንቦች እስማማለሁ",
+  "rules.changed": "የአጠቃቀም ውሉ ተቀይሯል። እባክዎ ያንብቡትና እንደገና ይስማሙ።",
   "result.learned": "በዚህ ትምህርት ውስጥ",
   "result.missed": "ሌላ እይታ ዋጋ አለው",
   "result.again": "እንደገና ሞክር",
@@ -23982,7 +24245,6 @@ main#view { outline: none; }
   "rules.4": "Huwag kailanman humingi ng personal na detalye, pera, o kontak kahit kanino sa labas ng app na ito.",
   "rules.5": "Huwag mag-record ng tawag nang walang pahintulot ng kausap.",
   "rules.enforce": "Iulat ang sinumang lumabag sa mga patakarang ito. Ang mga taong lumabag dito ay maaaring alisin sa kanilang mga katuwang sa pagsasalita.",
-  "rules.agree": "Sumasang-ayon ako sa mga patakaran ng komunidad",
   "rules.needAgree": "Sumang-ayon sa mga tuntunin ng komunidad sa itaas upang makipag-usap sa ibang mga mag-aaral.",
   "report.title": "Iulat {name}",
   "report.why": "Anong nangyari?",
@@ -24012,6 +24274,11 @@ main#view { outline: none; }
   "mod.noId": "Walang account id, kaya hindi maaaring i-ban ang estudyanteng ito.",
   "mod.history": "Mga sinuring ulat ({n})",
   "mod.failed": "Hindi iyon nakapag-save. Subukan muli.",
+  "terms.read": "Basahin ang Mga Tuntunin ng Paggamit",
+  "terms.welcome": "Sa paggamit ng Ivrit, sumasang-ayon ka sa Mga Tuntunin ng Paggamit nito.",
+  "terms.englishOnly": "Ang Mga Tuntunin ng Paggamit ay nakasulat sa Ingles, at ang tekstong Ingles ang nalalapat.",
+  "rules.agreeTerms": "Ako ay 18 taong gulang o pataas, at sumasang-ayon ako sa Mga Tuntunin ng Paggamit at mga patakaran ng komunidad",
+  "rules.changed": "Nagbago na ang mga Tuntunin ng Paggamit. Pakibasa ang mga ito at sumang-ayon muli.",
   "result.learned": "Sa araling ito",
   "result.missed": "Sulit tingnan muli",
   "result.again": "Subukan muli",
@@ -25009,7 +25276,6 @@ main#view { outline: none; }
   "rules.4": "Bed aldrig nogen om personlige oplysninger, penge eller kontaktoplysninger uden for denne app.",
   "rules.5": "Optag ikke et opkald uden den anden persons tilladelse.",
   "rules.enforce": "Anmeld alle, der bryder disse regler. Personer, der bryder dem, kan blive fjernet fra deres talepartnerskab.",
-  "rules.agree": "Jeg accepterer fællesskabets regler",
   "rules.needAgree": "Accepter ovenstående fællesskabsregler for at tale med andre elever.",
   "report.title": "Rapportér {name}",
   "report.why": "Hvad skete der?",
@@ -25039,6 +25305,11 @@ main#view { outline: none; }
   "mod.noId": "Intet konto-id, så denne elev kan ikke udelukkes.",
   "mod.history": "Gennemgåede rapporter ({n})",
   "mod.failed": "Det blev ikke gemt. Prøv igen.",
+  "terms.read": "Læs brugsbetingelserne",
+  "terms.welcome": "Ved at bruge Ivrit accepterer du dets brugsbetingelser.",
+  "terms.englishOnly": "Brugsbetingelserne er skrevet på engelsk, og den engelske tekst er den gældende.",
+  "rules.agreeTerms": "Jeg er 18 år eller ældre, og jeg accepterer brugsbetingelserne og fællesskabets regler",
+  "rules.changed": "Brugsbetingelserne er ændret. Læs dem venligst, og accepter dem igen.",
   "result.learned": "I denne lektion",
   "result.missed": "Et kig værd",
   "result.again": "Prøv igen",
@@ -26036,7 +26307,6 @@ main#view { outline: none; }
   "rules.4": "Aldri spør noen om personlige opplysninger, penger eller kontaktinformasjon utenfor denne appen.",
   "rules.5": "Ikke ta opp en samtale uten den andre personens tillatelse.",
   "rules.enforce": "Rapporter alle som bryter disse reglene. Personer som bryter dem kan bli fjernet fra talepartnere.",
-  "rules.agree": "Jeg godtar fellesskapets regler",
   "rules.needAgree": "Godta fellesskapsreglene ovenfor for å snakke med andre elever.",
   "report.title": "Rapporter {name}",
   "report.why": "Hva skjedde?",
@@ -26066,6 +26336,11 @@ main#view { outline: none; }
   "mod.noId": "Ingen konto-ID, så denne eleven kan ikke utestenges.",
   "mod.history": "Gjennomgåtte rapporter ({n})",
   "mod.failed": "Det ble ikke lagret. Prøv på nytt.",
+  "terms.read": "Les bruksvilkårene",
+  "terms.welcome": "Ved å bruke Ivrit godtar du brukervilkårene.",
+  "terms.englishOnly": "Bruksvilkårene er skrevet på engelsk, og det er den engelske teksten som gjelder.",
+  "rules.agreeTerms": "Jeg er 18 år eller eldre, og jeg godtar bruksvilkårene og fellesskapets regler",
+  "rules.changed": "Bruksvilkårene er endret. Vennligst les dem og godta dem på nytt.",
   "result.learned": "I denne leksjonen",
   "result.missed": "Verdt en ny titt",
   "result.again": "Prøv igjen",
@@ -27063,7 +27338,6 @@ main#view { outline: none; }
   "rules.4": "Älä koskaan kysy keneltäkään henkilökohtaisia ​​tietoja, rahaa tai yhteystietoja tämän sovelluksen ulkopuolella.",
   "rules.5": "Älä tallenna puhelua ilman toisen henkilön lupaa.",
   "rules.enforce": "Ilmoita kaikista, jotka rikkovat näitä sääntöjä. Sääntöjä rikkovat henkilöt voidaan poistaa puhekumppaneista.",
-  "rules.agree": "Hyväksyn yhteisön säännöt",
   "rules.needAgree": "Hyväksy yllä olevat yhteisön säännöt keskustellaksesi muiden oppijoiden kanssa.",
   "report.title": "Ilmoita {name}",
   "report.why": "Mitä tapahtui?",
@@ -27093,6 +27367,11 @@ main#view { outline: none; }
   "mod.noId": "Ei tilitunnusta, joten tätä oppijaa ei voida estää.",
   "mod.history": "Tarkistetut raportit ({n})",
   "mod.failed": "Tallentaminen ei onnistunut. Yritä uudelleen.",
+  "terms.read": "Lue käyttöehdot",
+  "terms.welcome": "Käyttämällä Ivritiä hyväksyt sen käyttöehdot.",
+  "terms.englishOnly": "Käyttöehdot on kirjoitettu englanniksi, ja englanninkielinen teksti on voimassa.",
+  "rules.agreeTerms": "Olen vähintään 18-vuotias ja hyväksyn käyttöehdot ja yhteisön säännöt.",
+  "rules.changed": "Käyttöehdot ovat muuttuneet. Lue ne ja hyväksy ne uudelleen.",
   "result.learned": "Tässä oppitunnissa",
   "result.missed": "Kannattaa katsoa uudelleen",
   "result.again": "Yritä uudelleen",
@@ -28165,7 +28444,7 @@ main#view { outline: none; }
     goal: 'general', // what the learner wants to achieve — shapes the path and exercise mix
     pace: 'p10',     // time per day — shapes lesson length and the daily XP target
     settings: { nikud: true, translit: true, dailyGoal: 20, rate: 0.85, lang: null },
-    partner: { name: '', blocked: [], agreed: false },
+    partner: { name: '', blocked: [], agreed: '' },
     progress: { lessons: {}, startLevel: 0 }, // units below startLevel are skipped (placement)
     xp: 0,
     days: {},      // 'YYYY-MM-DD' -> XP earned that day
@@ -28218,7 +28497,7 @@ main#view { outline: none; }
     out.seen = Object.assign({}, b.seen, a.seen);
     const obj = (x) => (x && typeof x === 'object' ? x : {}), list = (x) => (Array.isArray(x) ? x.filter((v) => typeof v === 'string') : []);
     const pa = obj(a.partner), pb = obj(b.partner);
-    out.partner = { name: String(pa.name || pb.name || ''), blocked: [...new Set([...list(pa.blocked), ...list(pb.blocked)])], agreed: pa.agreed === true || pb.agreed === true };
+    out.partner = { name: String(pa.name || pb.name || ''), blocked: [...new Set([...list(pa.blocked), ...list(pb.blocked)])], agreed: [pa.agreed, pb.agreed].filter((x) => typeof x === 'string').sort().pop() || '' }; // newest Terms version either side agreed to
     return out;
   }
 
@@ -28276,7 +28555,7 @@ main#view { outline: none; }
     if (!Array.isArray(st.partner.blocked)) st.partner.blocked = [];
     st.partner.blocked = st.partner.blocked.filter((x) => typeof x === 'string').slice(-200);
     st.partner.name = String(st.partner.name || '').slice(0, 30);
-    st.partner.agreed = st.partner.agreed === true;
+    st.partner.agreed = typeof st.partner.agreed === 'string' ? st.partner.agreed.slice(0, 20) : ''; // the Terms version agreed to
     if ('startUnit' in p) { p.startLevel = p.startUnit ? ((E.UNITS[p.startUnit] || {}).level || 0) : 0; delete p.startUnit; }
     if (!st.planned) {
       const near = E.PACES.reduce((best, x) => (Math.abs(x.goalXp - st.settings.dailyGoal) < Math.abs(best.goalXp - st.settings.dailyGoal) ? x : best));
@@ -28523,7 +28802,7 @@ main#view { outline: none; }
       const mine = this.on ? { on: true, name: (S.partner.name || S.name || '').slice(0, 30), lvl: this.level(), lang: t.code, inv: this.invite, acc: this.accepted, dec: null } : { on: false };
       this.room.presence({ ivrit: mine }).catch(() => {});
     },
-    setOn(v) { if (v && (Safety.isBanned() || !S.partner.agreed)) v = false; this.on = v; if (!v) { this.invite = null; this.accepted = null; } this.publish(); this.update(); },
+    setOn(v) { if (v && (Safety.isBanned() || !agreedNow())) v = false; this.on = v; if (!v) { this.invite = null; this.accepted = null; } this.publish(); this.update(); },
     sendInvite(c) { this.invite = { to: c.peer, id: this.id(), at: Date.now() }; this.publish(); this.update(); },
     cancel() { this.invite = null; this.publish(); this.update(); },
     accept(c) { this.accepted = { to: c.peer, id: c.inv.id }; this.call = { id: c.inv.id, name: c.name, card: c }; this.publish(); this.update(); },
@@ -28651,6 +28930,25 @@ main#view { outline: none; }
   };
   if (window.claude && typeof window.claude.use === 'function') Safety.init();
 
+  // ── Terms of Use ─────────────────────────────────────────────
+  const TERMS = window.HEB_TERMS;
+  const agreedNow = () => S.partner.agreed === TERMS.version;
+  function termsDialog() {
+    const close = () => { dlg.remove(); document.removeEventListener('keydown', onKey); };
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    const para = (b) => (Array.isArray(b) ? h('ul', b.map((x) => h('li', x))) : h('p', b));
+    const dlg = h('div', { class: 'overlay', onclick: (e) => { if (e.target === dlg) close(); } },
+      h('div', { class: 'dialog card wide scroll terms', role: 'dialog', 'aria-modal': 'true', 'aria-label': TERMS.title, lang: 'en', dir: 'ltr', tabindex: '-1' },
+        h('h2', '📄 Ivrit — ' + TERMS.title),
+        h('p', { class: 'note' }, 'Last updated: ' + TERMS.updated),
+        t.code !== 'en' ? h('p', { class: 'note warn', lang: t.code, dir: I18N.PACKS[t.code] && I18N.PACKS[t.code].rtl ? 'rtl' : 'ltr' }, t('terms.englishOnly')) : null,
+        h('p', TERMS.intro),
+        TERMS.sections.map((sec) => h('section', h('h3', sec.h), sec.body.map(para))),
+        h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: close }, t('common.close')))));
+    document.body.append(dlg); document.addEventListener('keydown', onKey);
+    const box = dlg.querySelector('.terms'); box.focus(); box.scrollTop = 0; // start reading at the top
+  }
+
   function reportDialog(c) {
     let reason = null;
     const close = () => { dlg.remove(); document.removeEventListener('keydown', onKey); };
@@ -28685,8 +28983,10 @@ main#view { outline: none; }
     wrap.append(h('section', { class: 'card rules' }, h('h2', '📜 ' + t('rules.title')),
       h('ol', { class: 'safety' }, ['1', '2', '3', '4', '5'].map((n) => h('li', t('rules.' + n)))),
       h('p', { class: 'note' }, t('rules.enforce')),
-      h('label', { class: 'switch' }, h('input', { type: 'checkbox', checked: S.partner.agreed, onchange: (e) => { S.partner.agreed = e.target.checked; store.save(); if (!S.partner.agreed) Partners.setOn(false); render(); } }),
-        h('span', h('b', t('rules.agree'))))));
+      S.partner.agreed && !agreedNow() ? h('p', { class: 'note warn' }, t('rules.changed')) : null,
+      h('button', { class: 'link', onclick: termsDialog }, '📄 ' + t('terms.read')),
+      h('label', { class: 'switch' }, h('input', { type: 'checkbox', checked: agreedNow(), onchange: (e) => { S.partner.agreed = e.target.checked ? TERMS.version : ''; store.save(); if (!e.target.checked) Partners.setOn(false); render(); } }),
+        h('span', h('b', t('rules.agreeTerms'))))));
     Safety.el = h('div', { class: 'mod-live' });
     const finish = () => { wrap.append(Safety.el); queueMicrotask(() => Safety.drawMod()); return wrap; };
     if (!Partners.room) {
@@ -28694,7 +28994,7 @@ main#view { outline: none; }
       return finish();
     }
     if (Safety.isBanned()) { wrap.append(h('section', { class: 'card invite-in' }, h('p', t('partners.banned')))); return finish(); }
-    if (!S.partner.agreed) { wrap.append(h('section', { class: 'card' }, h('p', { class: 'note' }, t('rules.needAgree')))); return finish(); }
+    if (!agreedNow()) { wrap.append(h('section', { class: 'card' }, h('p', { class: 'note' }, t('rules.needAgree')))); return finish(); }
     wrap.append(h('section', { class: 'card' },
       h('label', { class: 'field' }, h('span', t('partners.name')), h('input', { type: 'text', maxlength: '30', value: S.partner.name || S.name, autocomplete: 'given-name',
         onchange: (e) => { S.partner.name = e.target.value.trim().slice(0, 30); store.save(); Partners.publish(); } })),
@@ -28798,7 +29098,8 @@ main#view { outline: none; }
         h('h2', t('welcome.startQ')), h('div', { class: 'choices' }, opts),
         h('label', { class: 'field' }, h('span', t('welcome.nameQ')), h('input', { type: 'text', maxlength: '30', autocomplete: 'given-name', oninput: (e) => { name = e.target.value; } })),
         h('button', { class: 'btn primary big', type: 'submit' }, t('welcome.go')),
-        h('p', { class: 'fine' }, t('welcome.fine'))));
+        h('p', { class: 'fine' }, t('welcome.fine')),
+        h('p', { class: 'fine' }, t('terms.welcome'), ' ', h('button', { class: 'link', type: 'button', onclick: termsDialog }, t('terms.read')))));
   }
 
   // ── Learn path ───────────────────────────────────────────────
@@ -28906,6 +29207,7 @@ main#view { outline: none; }
       h('section', { class: 'card' }, h('h2', t('profile.data')), h('p', cloud ? t('profile.dataCloud') : t('profile.dataLocal')),
         h('div', { class: 'row' },
           h('button', { class: 'btn', onclick: backupDialog }, t('profile.backup')),
+          h('button', { class: 'btn', onclick: termsDialog }, '📄 ' + t('terms.read')),
           h('button', { class: 'btn danger', onclick: async () => { if (await ask(t('profile.resetQ'), t('profile.resetOk'), true)) { const lang = S.settings.lang; store.reset(); S.settings.lang = lang; store.save(); route = 'learn'; render(); } } }, t('profile.reset')))));
   }
 

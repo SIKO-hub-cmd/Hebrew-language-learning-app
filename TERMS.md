@@ -1,0 +1,120 @@
+# Ivrit — Terms of Use
+
+*Last updated: 13 December 2026*
+
+These terms are an agreement between you and the person or organisation that runs this copy of Ivrit (“we”, “us”, “the operator”). Please read them. They explain what Ivrit is, the rules for using it, how speaking partners and reports work, and what we do with your information.
+
+## 1. Accepting these terms
+
+By using Ivrit you agree to these terms. If you don’t agree, please don’t use it.
+
+You must tick “I agree” before you use speaking partners. When we change these terms in a way that matters, we will ask you to agree again before you can use speaking partners.
+
+Ivrit may be hosted on claude.ai. If so, Anthropic’s own terms and privacy policy also apply to your use of claude.ai, and nothing here changes them.
+
+## 2. Who can use Ivrit
+
+The lessons can be used by anyone.
+
+Speaking partners connect you with people you don’t know, so you may only use speaking partners if you are at least 18 years old, or the age of majority where you live if that is higher.
+
+You may not use Ivrit if we have banned you, or by using someone else’s account to get around a ban.
+
+## 3. What Ivrit is — and isn’t
+
+Ivrit is a free tool for learning Hebrew: lessons, exercises, audio from text-to-speech, and optional speaking practice with other learners.
+
+It is not an accredited course and gives no qualification. The lessons and translations were written with the help of AI and machine translation, and have not all been checked by native speakers. They may contain mistakes, so don’t rely on Ivrit for anything where accuracy really matters — for example legal, medical, religious or official texts.
+
+Course languages marked as machine-translated were translated automatically by Google Translate.
+
+We may change, pause or stop Ivrit, or any part of it, at any time.
+
+## 4. Your progress and data
+
+Your progress, settings and display name are saved in your browser. When Ivrit runs on claude.ai and you’re signed in, they are also saved to your account so they follow you between devices. You can copy or restore a backup in Profile.
+
+Clearing your browser data can erase progress that isn’t saved anywhere else. We are not responsible for lost progress.
+
+## 5. Speaking partners
+
+Speaking partners is optional. While “I’m free to talk now” is on, other learners using this copy of Ivrit can see the display name you choose, your level and your course language. Turn it off at any time.
+
+Calls take place on Jitsi Meet, a separate service run by a third party, which opens in a new tab. Jitsi Meet’s own terms and privacy policy apply there. We don’t host, record or listen to calls, and we can’t see what is said in them.
+
+Other learners are not checked or vetted by us. You are responsible for what you say and share, and for deciding who you talk to. Leave any call you are not comfortable in. Never share personal details such as your address, phone number, workplace, financial information or passwords, and never agree to meet someone in person through Ivrit.
+
+## 6. Community rules
+
+When you use Ivrit, and especially speaking partners, you must not:
+
+- harass, bully, threaten, insult or intimidate anyone, or attack anyone because of their race, ethnicity, nationality, religion, sex, gender, sexual orientation, disability or age;
+- share or show sexual, violent, hateful or otherwise inappropriate content, or behave in a sexual way towards anyone;
+- try to contact, groom or exploit anyone under 18;
+- sell, advertise, promote, recruit, beg or send spam;
+- ask anyone for personal details, money, gifts or contact outside Ivrit, or try to scam or deceive them;
+- record, screenshot or share a call, or anything said in it, without the permission of everyone in it;
+- pretend to be someone else, or use a display name that is offensive or misleading;
+- do anything illegal, or encourage anyone else to;
+- interfere with Ivrit or other people’s use of it — for example by flooding invites, getting around blocks or bans, or trying to read or change data that isn’t yours;
+- make false or malicious reports.
+
+The short version of these rules is shown on the Partners tab, and you agree to it there.
+
+## 7. Blocking, reporting and enforcement
+
+You can block any learner. Blocking hides them from you and ignores their invites. Your block list is saved with your progress.
+
+You can report a learner who breaks these terms. A report contains the reason you choose, any details you write, the reported learner’s display name, level and account identifier, the time, and your own account identifier. Reports are seen only by the operator and anyone the operator allows to edit this copy of Ivrit (“moderators”). The person you report isn’t told who reported them. Reporting someone also blocks them for you.
+
+Moderators may review reports and, at their discretion, take action including warning, banning a learner from speaking partners, or removing their access to Ivrit. We are not obliged to monitor learners or to act on every report, and we can’t stop someone using a call link they already have.
+
+If you think you were banned by mistake, contact the person who shared Ivrit with you and explain why. We will consider it, but the decision is ours.
+
+## 8. Privacy
+
+We collect only what Ivrit needs to work:
+
+- your progress and settings (in your browser and, on claude.ai, your account);
+- while speaking partners is on: your display name, level and course language, shared live with other learners online and not stored;
+- reports you send or that are made about you, and bans, which moderators can see.
+
+We don’t sell your information or use it for advertising. Reports and bans are kept until a moderator deletes them, and only the 30 most recent reports sent by each learner are kept. Hosting is provided by Anthropic (claude.ai) and calls by Jitsi Meet, under their own privacy policies.
+
+You can ask the operator, through the person who shared Ivrit with you, for a copy of the reports or bans that concern you, or to delete them. We may keep information where we need it to protect other learners or to comply with the law.
+
+## 9. Content and ownership
+
+The course content, design and code of Ivrit belong to their authors. You may use Ivrit for your own personal, non-commercial learning. You may not copy, sell or republish the course as your own.
+
+Quotations from the Hebrew Bible and other classical texts are in the public domain. Names of other services belong to their owners.
+
+## 10. No warranty
+
+Ivrit is free and provided “as is” and “as available”. As far as the law allows, we make no promises that it will be accurate, uninterrupted, secure or free of errors, or that other learners will behave well.
+
+## 11. Limits on our responsibility
+
+As far as the law allows, we are not responsible for any loss or harm that comes from using Ivrit, including from mistakes in the lessons, lost progress, or the behaviour of other learners or what happens on third-party services such as Jitsi Meet. Where we can’t exclude responsibility, it is limited to the amount you paid to use Ivrit, which is nothing.
+
+Nothing in these terms limits any responsibility that cannot be limited by law, or takes away rights you have as a consumer under the law where you live.
+
+## 12. Ending your use
+
+You can stop using Ivrit at any time. To remove your progress, use “Start over” in Profile and clear your browser’s data for this page.
+
+We may suspend or end your access to speaking partners or to Ivrit if you break these terms, or if we need to protect other learners.
+
+## 13. Changes to these terms
+
+We may update these terms. The date at the top shows the latest version. If a change matters, we will ask you to agree again before you use speaking partners. Using Ivrit after a change means you accept it.
+
+## 14. General
+
+These terms are governed by the law of the place where the operator is based, without removing any protection you have under the law of the country where you live. If any part of these terms can’t be enforced, the rest still applies. If we don’t enforce a term straight away, we can still enforce it later.
+
+These terms are written in English. Translations of the app don’t change them; if there is a difference, the English text applies.
+
+## 15. Contact
+
+For questions about these terms, to appeal a ban, or to ask about your information, contact the person or organisation who shared Ivrit with you. To report a learner, use the Report button.

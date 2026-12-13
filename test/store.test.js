@@ -112,5 +112,5 @@ test('speaking-partner settings: name kept locally, block lists combine, junk is
   assert.deepEqual([...a.state.partner.blocked].sort(), ['u1', 'u2']);
   const c = S.createStore(fake());
   assert.equal(c.mergeRemote({ ...JSON.parse(c.exportJSON()), partner: { name: 7, blocked: 'u3' } }), true);
-  assert.deepEqual(c.state.partner, { name: '7', blocked: [], agreed: false });
+  assert.deepEqual(c.state.partner, { name: '7', blocked: [], agreed: '' });
 });

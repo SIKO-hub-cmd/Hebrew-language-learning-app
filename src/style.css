@@ -267,3 +267,13 @@ main#view { outline: none; }
 .mod details { margin-top: 12px; }
 .rules ol.safety { color: var(--ink); }
 .field.col .field-hint { flex-basis: auto; }
+
+/* terms */
+.note.warn { background: #fff8e6; border: 1px solid #f0c36d; border-radius: 10px; padding: 8px 12px; color: var(--ink); }
+.terms { text-align: start; }
+.terms h3 { margin: 18px 0 6px; font-size: 1.02rem; }
+.terms p, .terms li { line-height: 1.55; }
+.terms ul { padding-inline-start: 22px; margin: 6px 0 10px; }
+.terms li { margin: 4px 0; }
+.fine .link { padding: 0; }
+.terms section p { margin: 0 0 8px; } .terms:focus { outline: none; }

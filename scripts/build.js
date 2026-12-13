@@ -16,4 +16,5 @@ html = html.replace(/<script src="(src\/[^"]+)"><\/script>/g, (_, p) => `<script
 if (/src="src\//.test(html) || /href="src\//.test(html)) throw new Error('A local file was not inlined');
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(root, 'dist', 'ivrit.html'), html);
+fs.writeFileSync(path.join(root, 'TERMS.md'), require('../src/terms.js').markdown()); // the same Terms as in the app
 console.log('dist/ivrit.html', (Buffer.byteLength(html) / 1024).toFixed(0) + ' KB');
