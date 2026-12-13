@@ -1,0 +1,1553 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ivrit — learn Hebrew from the alphabet to advanced</title>
+  <meta name="description" content="Short Hebrew lessons from the Alef-Bet to advanced level (A1–C2), with vowel points, transliteration and audio. Free, private and works offline.">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxZDVmYzQiLz48dGV4dCB4PSIzMiIgeT0iNDYiIGZvbnQtc2l6ZT0iNDAiIGZvbnQtZmFtaWx5PSJOb3RvIFNhbnMgSGVicmV3LCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiI+15A8L3RleHQ+PC9zdmc+Cg==">
+  <style>
+:root {
+  --bg: #f6f1e7; --paper: #fffdf8; --ink: #1c2434; --muted: #69718a; --line: #e4dccb;
+  --blue: #1d5fc4; --blue-d: #14478f; --blue-l: #e3edfb; --gold: #e3a400; --green: #2c9a5b; --green-l: #def3e6;
+  --red: #cf3f3f; --red-l: #fbe3e3; --shadow: 0 1px 0 rgba(28,36,52,.06), 0 8px 24px -12px rgba(28,36,52,.25);
+  --he-font: "Noto Sans Hebrew", "Arial Hebrew", "Segoe UI", "Arial", "David", sans-serif;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height: 100vh; }
+h1, h2, h3, p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: 8px 12px; z-index: 100; }
+.skip:focus { left: 8px; top: 8px; }
+
+.he { font-family: var(--he-font); unicode-bidi: isolate; }
+.tr { color: var(--muted); font-style: italic; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+.note { color: var(--muted); font-size: .92rem; }
+.fine { color: var(--muted); font-size: .85rem; text-align: center; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+/* buttons */
+.btn { border: 2px solid var(--line); background: var(--paper); border-radius: 12px; padding: 10px 18px; font-weight: 600; box-shadow: 0 3px 0 var(--line); transition: transform .05s; }
+.btn:hover:not(:disabled) { border-color: #cfc5ae; }
+.btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.btn.primary { background: var(--blue); border-color: var(--blue-d); color: #fff; box-shadow: 0 3px 0 var(--blue-d); }
+.btn.primary:disabled { background: #cfd5e2; border-color: #bbc2d3; box-shadow: 0 3px 0 #bbc2d3; color: #6b7388; }
+.btn.danger { color: var(--red); border-color: #efc4c4; box-shadow: 0 3px 0 #efc4c4; }
+.btn.big { padding: 14px 28px; font-size: 1.05rem; }
+.icon-btn { border: 0; background: transparent; font-size: 1.3rem; padding: 6px 10px; border-radius: 10px; }
+.icon-btn:hover { background: var(--blue-l); }
+.icon-btn.labelled { background: var(--blue-l); font-size: 1.5rem; padding: 8px 16px; }
+.link { background: none; border: 0; color: var(--blue); text-decoration: underline; padding: 6px; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 20; background: rgba(246,241,231,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 10px 20px; }
+.brand { display: flex; align-items: baseline; gap: 8px; }
+.brand-he { font-size: 1.8rem; font-weight: 700; color: var(--blue); }
+.brand-en { font-weight: 700; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; font-size: .8rem; }
+.top nav { display: flex; gap: 4px; }
+.nav-btn { border: 0; background: transparent; padding: 8px 12px; border-radius: 10px; font-weight: 600; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.nav-btn.on { background: var(--blue-l); color: var(--blue-d); }
+.nav-ic { font-family: var(--he-font); }
+.stats { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: .88rem; display: flex; gap: 4px; align-items: center; white-space: nowrap; }
+.chip.lvl { background: var(--blue); color: #fff; border-color: var(--blue-d); font-weight: 700; }
+.chip.goal { gap: 8px; }
+.bar { width: 60px; height: 8px; background: #ece5d3; border-radius: 99px; overflow: hidden; display: inline-block; }
+.bar-fill { display: block; height: 100%; background: var(--gold); border-radius: 99px; transition: width .4s; }
+
+main#view { outline: none; }
+.page { max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; display: grid; gap: 20px; }
+
+/* learn */
+.next { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; border-color: #cfdcf4; background: linear-gradient(135deg, #f1f6ff, var(--paper)); }
+.next-ic { font-size: 2.4rem; width: 64px; height: 64px; display: grid; place-items: center; background: var(--blue-l); border-radius: 18px; font-family: var(--he-font); }
+.next-txt { flex: 1; min-width: 180px; }
+.next-txt small { color: var(--blue-d); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .72rem; }
+.next-txt p { color: var(--muted); }
+.note-bar { background: #fff7de; border: 1px solid #f0dd9c; border-radius: 12px; padding: 10px 14px; font-size: .9rem; }
+.level-h { display: flex; gap: 10px; align-items: center; font-size: 1.15rem; margin-bottom: 10px; }
+.level-h small { margin-inline-start: auto; color: var(--muted); font-weight: 500; font-size: .85rem; }
+.lv-code { background: var(--ink); color: #fff; border-radius: 8px; padding: 2px 10px; font-size: .85rem; letter-spacing: .04em; }
+.units { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.unit { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); display: grid; gap: 12px; }
+.unit.locked { opacity: .6; }
+.unit-h { display: flex; gap: 12px; align-items: center; }
+.unit-h h3 { font-size: 1.02rem; }
+.unit-h p { color: var(--muted); font-size: .85rem; line-height: 1.3; }
+.unit-ic { font-size: 1.6rem; width: 46px; height: 46px; flex: none; display: grid; place-items: center; background: #f4ecd9; border-radius: 12px; font-family: var(--he-font); }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tile { border: 2px solid var(--line); border-radius: 12px; background: #fff; padding: 8px 4px; display: grid; justify-items: center; gap: 0; box-shadow: 0 3px 0 var(--line); }
+.tile:not(:disabled):hover { border-color: var(--blue); }
+.tile:disabled { background: #f3efe5; color: #9a9484; box-shadow: none; }
+.tile.done { background: var(--green-l); border-color: #a9dcbc; box-shadow: 0 3px 0 #a9dcbc; }
+.tile.cp:not(.done):not(:disabled) { background: var(--blue-l); border-color: #b8cff0; box-shadow: 0 3px 0 #b8cff0; }
+.tile-n { font-size: 1.2rem; font-weight: 700; }
+.tile-l { font-size: .72rem; color: var(--muted); }
+.tile-s { font-size: .8rem; color: var(--gold); letter-spacing: 1px; min-height: 1.2em; }
+.tile-s:empty { min-height: 1.2em; }
+
+/* letters */
+.tips ul { margin: 10px 0 0; padding-inline-start: 20px; display: grid; gap: 6px; }
+.letter-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 10px; }
+.letter { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 10px 4px; display: grid; justify-items: center; box-shadow: 0 3px 0 var(--line); }
+.letter:hover { border-color: var(--blue); }
+.big-he { font-size: 2.4rem; line-height: 1.3; }
+.letter-n { font-size: .78rem; color: var(--muted); }
+.overlay { position: fixed; inset: 0; background: rgba(28,36,52,.5); display: grid; place-items: center; z-index: 50; padding: 16px; }
+.dialog { max-width: 380px; width: 100%; text-align: center; display: grid; gap: 10px; justify-items: center; }
+.sound { font-weight: 600; }
+.dialog.wide { max-width: 560px; text-align: start; justify-items: stretch; }
+.ask { font-size: 1.1rem; font-weight: 600; }
+.backup { width: 100%; font: .8rem/1.4 ui-monospace, Menlo, Consolas, monospace; padding: 10px; border: 2px solid var(--line); border-radius: 10px; background: #fff; resize: vertical; }
+.huge-he { font-size: 4.2rem; line-height: 1.35; }
+
+/* practice / profile */
+.weak { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
+.weak li { display: flex; gap: 14px; align-items: baseline; border-bottom: 1px dashed var(--line); padding: 6px 0; }
+.weak-he { font-size: 1.5rem; }
+.weak-m { color: var(--muted); }
+.card h2 { margin-bottom: 8px; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
+.stat { background: #f4ecd9; border-radius: 12px; padding: 12px; display: grid; text-align: center; }
+.stat b { font-size: 1.5rem; }
+.stat span { color: var(--muted); font-size: .8rem; }
+.switch { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.switch input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--blue); }
+.switch small { display: block; color: var(--muted); }
+.field { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.field input[type=text], .field select { font: inherit; padding: 8px 10px; border: 2px solid var(--line); border-radius: 10px; background: #fff; min-width: 160px; }
+
+/* welcome */
+.welcome { max-width: 640px; margin: 0 auto; padding: 24px 16px 60px; display: grid; gap: 20px; }
+.hero { text-align: center; display: grid; gap: 8px; justify-items: center; padding-top: 16px; }
+.hero-he { font-size: 5rem; line-height: 1.1; color: var(--blue); font-weight: 700; }
+.hero p { color: var(--muted); max-width: 46ch; }
+.form { display: grid; gap: 14px; }
+.choices { display: grid; gap: 8px; }
+.choice { display: flex; gap: 12px; align-items: flex-start; border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; background: #fff; cursor: pointer; }
+.choice:has(input:checked) { border-color: var(--blue); background: var(--blue-l); }
+.choice input { margin-top: 5px; accent-color: var(--blue); }
+.choice small { display: block; color: var(--muted); }
+
+/* player */
+.player { max-width: 720px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; padding: 0 16px; }
+.p-top { display: flex; align-items: center; gap: 12px; padding: 16px 0; }
+.progress { flex: 1; height: 14px; background: #e6dfcd; border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--green); border-radius: 99px; transition: width .3s; }
+.pips { display: flex; gap: 4px; }
+.pip { width: 14px; height: 14px; border-radius: 50%; background: #dcd5c2; }
+.pip.on { background: var(--gold); }
+.ex-body { flex: 1; display: grid; align-content: start; gap: 16px; padding: 12px 0 24px; }
+.kicker { font-size: 1.25rem; font-weight: 700; }
+.prompt-card, .big-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 4px; justify-items: center; text-align: center; box-shadow: var(--shadow); }
+.big-card { padding: 28px 18px; gap: 8px; }
+.tr-big { font-size: 1.3rem; }
+.meaning { font-size: 1.4rem; font-weight: 600; }
+.prompt-en { font-size: 1.5rem; font-weight: 600; }
+.options { display: grid; gap: 10px; }
+.opt { display: flex; align-items: center; gap: 12px; text-align: start; border: 2px solid var(--line); border-radius: 14px; background: #fff; padding: 12px 14px; font-size: 1.1rem; box-shadow: 0 3px 0 var(--line); }
+.opt:hover:not(:disabled) { border-color: var(--blue); }
+.opt.sel { border-color: var(--blue); background: var(--blue-l); box-shadow: 0 3px 0 #b8cff0; }
+.opt.right { border-color: var(--green); background: var(--green-l); box-shadow: 0 3px 0 #a9dcbc; }
+.opt.wrong { border-color: var(--red); background: var(--red-l); box-shadow: 0 3px 0 #efc4c4; }
+.opt-k { flex: none; width: 26px; height: 26px; border: 2px solid var(--line); border-radius: 8px; display: grid; place-items: center; font-size: .8rem; color: var(--muted); }
+.opt-t { flex: 1; }
+.he-opt { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-direction: row-reverse; }
+.opt-he { font-size: 1.7rem; }
+.opt-tr { font-size: .9rem; }
+.listen-btn { font-size: 2.6rem; width: 96px; height: 96px; border-radius: 50%; border: 0; background: var(--blue); color: #fff; box-shadow: 0 4px 0 var(--blue-d); }
+.answer-line { min-height: 64px; border-bottom: 2px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 0; align-content: flex-start; }
+.answer-line.right { border-color: var(--green); } .answer-line.wrong { border-color: var(--red); }
+.bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; direction: rtl; }
+.word-tile { border: 2px solid var(--line); border-radius: 12px; background: #fff; padding: 8px 14px; font-size: 1.5rem; box-shadow: 0 3px 0 var(--line); }
+.word-tile:hover { border-color: var(--blue); }
+.type-in { font: inherit; font-size: 1.4rem; padding: 14px; border: 2px solid var(--line); border-radius: 14px; width: 100%; background: #fff; }
+.type-in.right { border-color: var(--green); background: var(--green-l); } .type-in.wrong { border-color: var(--red); background: var(--red-l); }
+.hint { color: var(--muted); font-size: .9rem; }
+.kbd { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; direction: rtl; }
+.key { min-width: 42px; height: 42px; border: 2px solid var(--line); border-radius: 10px; background: #fff; font-size: 1.3rem; box-shadow: 0 2px 0 var(--line); }
+.key.wide { font-size: .9rem; padding: 0 14px; font-family: inherit; direction: ltr; }
+.match { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.match .col { display: grid; gap: 10px; align-content: start; }
+.pair { border: 2px solid var(--line); border-radius: 14px; background: #fff; padding: 12px; min-height: 58px; font-size: 1.05rem; box-shadow: 0 3px 0 var(--line); display: grid; justify-items: center; align-content: center; }
+.pair-he { font-size: 1.5rem; }
+.pair.sel { border-color: var(--blue); background: var(--blue-l); }
+.pair.right { border-color: var(--green); background: var(--green-l); opacity: .7; }
+.pair.wrong { border-color: var(--red); background: var(--red-l); }
+.shake { animation: shake .3s; }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.ex-foot { position: sticky; bottom: 0; margin: 0 -16px; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--bg); display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.ex-foot .btn.big { margin-inline-start: auto; min-width: 150px; }
+.ex-foot.good { background: var(--green-l); border-color: #a9dcbc; }
+.ex-foot.bad { background: var(--red-l); border-color: #efc4c4; }
+.feedback { flex: 1; min-width: 160px; }
+.feedback b { font-size: 1.15rem; }
+.ex-foot.good .feedback { color: #176b3a; } .ex-foot.bad .feedback { color: #8f2424; }
+.ans .he { font-size: 1.4rem; }
+
+/* result */
+.result-body { flex: 1; display: grid; gap: 16px; align-content: start; text-align: center; padding: 32px 0 24px; justify-items: center; }
+.stars { font-size: 3.4rem; letter-spacing: 6px; }
+.star { color: #d9d2bf; } .star.on { color: var(--gold); }
+.xp { font-size: 1.6rem; font-weight: 700; color: var(--gold); }
+.goal-hit { background: #fff1d6; border-radius: 12px; padding: 10px 16px; font-weight: 600; }
+.big-emoji { font-size: 4rem; }
+.stats-grid.small { width: 100%; max-width: 420px; }
+.recap { width: 100%; text-align: start; }
+.recap ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; }
+.recap li { display: flex; gap: 14px; align-items: baseline; border-bottom: 1px dashed var(--line); padding: 4px 0; flex-direction: row; }
+.recap .he { font-size: 1.4rem; min-width: 5.5em; }
+.recap-m { color: var(--muted); }
+.result-foot { justify-content: center; }
+.result-foot .btn.big { margin-inline-start: 0; }
+
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 12px; z-index: 80; }
+
+@media (max-width: 640px) {
+  .top { position: static; padding: 8px 12px; gap: 6px 10px; }
+  .top nav { width: 100%; order: 3; }
+  .nav-btn { flex: 1; justify-content: center; padding: 8px 4px; font-size: .9rem; gap: 4px; }
+  .stats { margin-inline-start: 0; width: 100%; gap: 6px; }
+  .chip { padding: 3px 10px; font-size: .82rem; }
+  .huge-he { font-size: 3.4rem; }
+  .match { gap: 8px; }
+  .chip.goal .bar { width: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+</style>
+</head>
+<body>
+  <a class="skip" href="#view">Skip to main content</a>
+  <div id="app"></div>
+  <div id="sr" class="sr-only" role="status" aria-live="polite"></div>
+  <noscript>Ivrit needs JavaScript to run.</noscript>
+  <script>
+/* Hebrew course content.
+ *
+ * Every item is a string:  "hebrew|transliteration|english|note|speak"
+ *   - hebrew: pointed (with vowel signs) up to A2; unpointed from B1 on, as Hebrew is normally written
+ *   - note and speak are optional. `speak` is the Hebrew that text-to-speech reads (defaults to `hebrew`).
+ * kind: 'letters'   – the answer is the letter's name (transliteration field)
+ *       'syllables' – the answer is the sound (transliteration field)
+ *       'words'     – the answer is the English meaning
+ * level: 0 = Alef-Bet, 1..6 = A1..C2
+ */
+(function (root) {
+  const SH = 'שׁ'; // shin with its right-hand dot
+  const SI = 'שׂ'; // sin with its left-hand dot
+
+  const LEVELS = [
+    { n: 0, code: 'Alef-Bet', name: 'The letters' },
+    { n: 1, code: 'A1', name: 'Beginner' },
+    { n: 2, code: 'A2', name: 'Elementary' },
+    { n: 3, code: 'B1', name: 'Intermediate' },
+    { n: 4, code: 'B2', name: 'Upper intermediate' },
+    { n: 5, code: 'C1', name: 'Advanced' },
+    { n: 6, code: 'C2', name: 'Mastery' }
+  ];
+
+  const UNITS = [
+    /* ───────────── Alef-Bet ───────────── */
+    { id: 'l1', level: 0, kind: 'letters', emoji: 'א', title: 'Letters I', blurb: 'Alef to yod — the first ten letters', raw: [
+      'א|alef|silent — it just carries a vowel|Like the tiny pause in “uh-oh”. Example: אַבָּא (aba, dad).|אַבָּא',
+      'ב|bet|b as in bed (with a dot: בּ) · v as in van (without)|Example: בַּיִת (bayit, house).|בַּיִת',
+      'ג|gimel|g as in go|Example: גָּדוֹל (gadol, big).|גָּדוֹל',
+      'ד|dalet|d as in dog|Example: דֶּלֶת (delet, door).|דֶּלֶת',
+      'ה|he|h as in hat|At the end of a word it is usually silent. Example: הַר (har, mountain).|הַר',
+      'ו|vav|v as in van|It also writes the vowels “o” and “u”. Example: וֶרֶד (vered, rose).|וֶרֶד',
+      'ז|zayin|z as in zoo|Example: זָהָב (zahav, gold).|זָהָב',
+      'ח|khet|kh — the ch of Scottish “loch”|A rasping sound from the throat. Example: חָלָב (khalav, milk).|חָלָב',
+      'ט|tet|t as in top|Sounds just like tav (ת). Example: טוֹב (tov, good).|טוֹב',
+      'י|yod|y as in yes|It also writes the vowel “i”. Example: יָד (yad, hand).|יָד'
+    ] },
+    { id: 'l2', level: 0, kind: 'letters', emoji: 'ל', title: 'Letters II', blurb: 'Kaf to resh — ten more letters', raw: [
+      'כ|kaf|k as in kite (with a dot: כּ) · kh (without)|Example: כֶּלֶב (kelev, dog).|כֶּלֶב',
+      'ל|lamed|l as in let|Example: לֶחֶם (lekhem, bread).|לֶחֶם',
+      'מ|mem|m as in map|Example: מַיִם (mayim, water).|מַיִם',
+      'נ|nun|n as in net|Example: נֵר (ner, candle).|נֵר',
+      'ס|samekh|s as in sun|Sounds just like sin (שׂ). Example: סֵפֶר (sefer, book).|סֵפֶר',
+      'ע|ayin|silent in most speech (a throaty stop in older Hebrew)|Example: עַיִן (ayin, eye).|עַיִן',
+      'פ|pe|p as in pen (with a dot: פּ) · f as in fun (without)|Example: פִּיל (pil, elephant).|פִּיל',
+      'צ|tsadi|ts as in cats|Example: צִפּוֹר (tsipor, bird).|צִפּוֹר',
+      'ק|kuf|k as in kite|Sounds just like kaf (כּ). Example: קָפֶה (kafe, coffee).|קָפֶה',
+      'ר|resh|r — a soft, throaty r|Example: רַכֶּבֶת (rakevet, train).|רַכֶּבֶת'
+    ] },
+    { id: 'l3', level: 0, kind: 'letters', emoji: 'ת', title: 'Letters III', blurb: 'Shin, sin, tav and the five final forms', raw: [
+      SH + '|shin|sh as in shop|The dot is on the right. Example: שָׁלוֹם (shalom, hello).|שָׁלוֹם',
+      SI + '|sin|s as in sun|The dot is on the left. Example: שָׂמֵחַ (sameakh, happy).|שָׂמֵחַ',
+      'ת|tav|t as in top|Example: תּוֹדָה (toda, thanks).|תּוֹדָה',
+      'ך|final kaf|kh — only at the end of a word|Five letters change shape at the end of a word. Example: מֶלֶךְ (melekh, king).|מֶלֶךְ',
+      'ם|final mem|m — only at the end of a word|A closed box. Example: מַיִם (mayim, water).|מַיִם',
+      'ן|final nun|n — only at the end of a word|It drops below the line. Example: גַּן (gan, garden).|גַּן',
+      'ף|final pe|f — only at the end of a word|Example: כַּף (kaf, spoon).|כַּף',
+      'ץ|final tsadi|ts — only at the end of a word|Example: עֵץ (ets, tree).|עֵץ'
+    ] },
+    { id: 'l4', level: 0, kind: 'syllables', emoji: 'אָ', title: 'Vowel signs', blurb: 'Read the dots and dashes under the letters', raw: [
+      'בַּ|ba|patakh — “a” as in father|A small line under the letter. In בּ the dot (dagesh) just makes it a hard b.|',
+      'בֵּ|be|tsere — “e” as in bed|Two dots side by side under the letter.|',
+      'בִּ|bi|khirik — “i” as in machine|One dot under the letter.|',
+      'בֹּ|bo|kholam — “o” as in more|A dot above the letter.|',
+      'בּוּ|bu|shuruk — “u” as in flute|A dot inside a vav.|',
+      'מָ|ma|kamats — “a” as in father|The T-shaped sign. It sounds the same as patakh.|',
+      'שֶׁ|she|segol — “e” as in bed|Three dots in a triangle.|',
+      'דִּי|di|khirik + yod — “i” as in machine|A yod after the dot makes the “i” sound long.|',
+      'לוֹ|lo|kholam male — “o” as in more|A vav with a dot above is another way to write “o”.|',
+      'כֻּ|ku|kubuts — “u” as in flute|Three diagonal dots under the letter.|'
+    ] },
+
+    /* ───────────── A1 ───────────── */
+    { id: 'a1', level: 1, kind: 'words', emoji: '👋', title: 'First words', blurb: 'Greetings and good manners', raw: [
+      'שָׁלוֹם|shalom|Hello; goodbye; peace|Used for both “hello” and “goodbye”.',
+      'בֹּקֶר טוֹב|boker tov|Good morning',
+      'עֶרֶב טוֹב|erev tov|Good evening',
+      'תּוֹדָה|toda|Thank you|Add רַבָּה (raba) for “thank you very much”.',
+      'בְּבַקָּשָׁה|bevakasha|Please; you’re welcome',
+      'כֵּן|ken|Yes',
+      'לֹא|lo|No',
+      'סְלִיחָה|slikha|Sorry; excuse me',
+      'מַה נִּשְׁמָע?|ma nishma?|What’s up? How are you?|Literally “what is heard?”. A common reply is בְּסֵדֶר (beseder, fine).',
+      'לְהִתְרָאוֹת|lehitra’ot|See you; goodbye|Literally “to seeing each other”.'
+    ] },
+    { id: 'a2', level: 1, kind: 'words', emoji: '🤝', title: 'Me & you', blurb: 'Introduce yourself and meet someone', raw: [
+      'אֲנִי|ani|I',
+      'אַתָּה|ata|you (to a man)|Hebrew has different words for “you” to a man and to a woman.',
+      'אַתְּ|at|you (to a woman)',
+      'הוּא|hu|he',
+      'הִיא|hi|she',
+      'אֲנַחְנוּ|anakhnu|we',
+      'מָה שִׁמְךָ?|ma shimkha?|What’s your name? (to a man)|To a woman: מָה שְׁמֵךְ? (ma shmekh?)',
+      'קוֹרְאִים לִי דָּנָה.|kor’im li Dana.|My name is Dana.|Literally “they call me Dana”.',
+      'נָעִים מְאוֹד.|na’im me’od.|Nice to meet you.',
+      'אֲנִי מִיִּשְׂרָאֵל.|ani miyisra’el.|I’m from Israel.|מִ־ (mi-) means “from”.'
+    ] },
+    { id: 'a3', level: 1, kind: 'words', emoji: '🍞', title: 'Food & drink', blurb: 'Order something and say it’s tasty', raw: [
+      'מַיִם|mayim|water|Always plural in Hebrew.',
+      'לֶחֶם|lekhem|bread',
+      'קָפֶה|kafe|coffee',
+      'תַּפּוּחַ|tapuakh|apple',
+      'חָלָב|khalav|milk',
+      'אֲנִי רוֹצֶה מַיִם.|ani rotse mayim.|I want water. (a man speaking)|A woman says רוֹצָה (rotsa). Verbs agree with the speaker’s gender.',
+      'אֲנִי שׁוֹתֶה קָפֶה.|ani shote kafe.|I drink coffee. (a man speaking)|A woman says שׁוֹתָה (shota).',
+      'טָעִים|ta’im|tasty',
+      'הַתַּפְרִיט, בְּבַקָּשָׁה.|hatafrit, bevakasha.|The menu, please.',
+      'הַחֶשְׁבּוֹן, בְּבַקָּשָׁה.|hakheshbon, bevakasha.|The bill, please.'
+    ] },
+    { id: 'a4', level: 1, kind: 'words', emoji: '🏠', title: 'Family & home', blurb: 'People, places and pets', raw: [
+      'אִמָּא|ima|mum',
+      'אַבָּא|aba|dad',
+      'יֶלֶד|yeled|boy; child|A girl is יַלְדָּה (yalda).',
+      'בַּיִת|bayit|house; home',
+      'אָח|akh|brother',
+      'אָחוֹת|akhot|sister',
+      'כֶּלֶב|kelev|dog',
+      'חָתוּל|khatul|cat',
+      'יֵשׁ לִי כֶּלֶב.|yesh li kelev.|I have a dog.|Hebrew has no verb “to have”: it says “there is to-me a dog”.',
+      'הַמִּשְׁפָּחָה שֶׁלִּי גְּדוֹלָה.|hamishpakha sheli gdola.|My family is big.'
+    ] },
+    { id: 'a5', level: 1, kind: 'words', emoji: '🚆', title: 'Getting around', blurb: 'Ask for directions and for help', raw: [
+      'אֵיפֹה הַתַּחֲנָה?|eifo hatakhana?|Where is the station?',
+      'יָמִינָה|yamina|to the right',
+      'שְׂמֹאלָה|smola|to the left',
+      'יָשָׁר|yashar|straight ahead',
+      'אוֹטוֹבּוּס|otobus|bus',
+      'רַכֶּבֶת|rakevet|train',
+      'שְׂדֵה תְּעוּפָה|sde te’ufa|airport|Literally “field of flight”.',
+      'מָלוֹן|malon|hotel',
+      'אֲנִי צָרִיךְ עֶזְרָה.|ani tsarikh ezra.|I need help. (a man speaking)|A woman says צְרִיכָה (tsrikha).',
+      'אֲנִי לֹא מֵבִין.|ani lo mevin.|I don’t understand. (a man speaking)|A woman says מְבִינָה (mevina).'
+    ] },
+    { id: 'a6', level: 1, kind: 'words', emoji: '⏰', title: 'Numbers & time', blurb: 'Count to five and talk about days', raw: [
+      'אַחַת|akhat|one|These are the counting forms. Before a masculine noun: אֶחָד, שְׁנַיִם, שְׁלוֹשָׁה…',
+      'שְׁתַּיִם|shtayim|two',
+      'שָׁלוֹשׁ|shalosh|three',
+      'אַרְבַּע|arba|four',
+      'חָמֵשׁ|khamesh|five',
+      'הַיּוֹם|hayom|today',
+      'מָחָר|makhar|tomorrow',
+      'אֶתְמוֹל|etmol|yesterday',
+      'עַכְשָׁיו|akhshav|now',
+      'נִתְרָאֶה מָחָר.|nitra’e makhar.|See you tomorrow.'
+    ] },
+
+    /* ───────────── A2 ───────────── */
+    { id: 'b1', level: 2, kind: 'words', emoji: '🛍️', title: 'Shopping & money', blurb: 'Prices, sizes and paying', raw: [
+      'כַּמָּה זֶה עוֹלֶה?|kama ze ole?|How much does it cost?',
+      'יָקָר|yakar|expensive',
+      'זוֹל|zol|cheap',
+      'שֶׁקֶל|shekel|shekel|The currency of Israel. Plural: שְׁקָלִים (shkalim).',
+      'אֲנִי רוֹצֶה לִקְנוֹת חוּלְצָה.|ani rotse liknot khultsa.|I want to buy a shirt. (a man speaking)',
+      'מִדָּה|mida|size',
+      'אֶפְשָׁר לְשַׁלֵּם בְּכַרְטִיס?|efshar leshalem bekartis?|Can I pay by card?|אֶפְשָׁר (efshar) = “is it possible”. Very useful.',
+      'קֻפָּה|kupa|checkout; cash desk',
+      'מִבְצָע|mivtsa|sale; special offer',
+      'תּוֹדָה, אֲנִי רַק מִסְתַּכֵּל.|toda, ani rak mistakel.|Thanks, I’m just looking. (a man speaking)'
+    ] },
+    { id: 'b2', level: 2, kind: 'words', emoji: '🌅', title: 'Daily routine', blurb: 'Mornings, evenings and everything between', raw: [
+      'אֲנִי מִתְעוֹרֵר בְּשֶׁבַע.|ani mit’orer besheva.|I wake up at seven. (a man speaking)',
+      'אֲרוּחַת בֹּקֶר|arukhat boker|breakfast',
+      'אֲנִי הוֹלֵךְ לָעֲבוֹדָה.|ani holekh la’avoda.|I’m going to work. (a man speaking)',
+      'אֲרוּחַת צָהֳרַיִם|arukhat tsohorayim|lunch',
+      'אֲרוּחַת עֶרֶב|arukhat erev|dinner',
+      'אֲנִי חוֹזֵר הַבַּיְתָה.|ani khozer habayta.|I’m going back home. (a man speaking)',
+      'אֲנִי רוֹאֶה טֶלֶוִיזְיָה.|ani ro’e televizya.|I’m watching TV. (a man speaking)',
+      'אֲנִי הוֹלֵךְ לִישֹׁן.|ani holekh lishon.|I’m going to sleep. (a man speaking)',
+      'כָּל יוֹם|kol yom|every day',
+      'אֲנִי מִתְקַלֵּחַ בַּבֹּקֶר.|ani mitkale’akh baboker.|I shower in the morning. (a man speaking)'
+    ] },
+    { id: 'b3', level: 2, kind: 'words', emoji: '🌦️', title: 'Weather & seasons', blurb: 'Talk about the weather and the year', raw: [
+      'מֶזֶג אֲוִויר|mezeg avir|weather',
+      'חַם|kham|hot',
+      'קַר|kar|cold',
+      'גֶּשֶׁם|geshem|rain',
+      'שֶׁמֶשׁ|shemesh|sun',
+      'קַיִץ|kayits|summer',
+      'חֹרֶף|khoref|winter|In Israel, winter is the rainy season.',
+      'אָבִיב|aviv|spring',
+      'סְתָו|stav|autumn',
+      'הַיּוֹם חַם מְאוֹד.|hayom kham me’od.|It’s very hot today.'
+    ] },
+    { id: 'b4', level: 2, kind: 'words', emoji: '🩺', title: 'Body & health', blurb: 'Feeling unwell and getting help', raw: [
+      'רֹאשׁ|rosh|head',
+      'יָד|yad|hand; arm',
+      'עַיִן|ayin|eye',
+      'בֶּטֶן|beten|stomach',
+      'רוֹפֵא|rofe|doctor|A woman doctor: רוֹפְאָה (rofa).',
+      'בֵּית חוֹלִים|beit kholim|hospital|Literally “house of the sick”.',
+      'כּוֹאֵב לִי הָרֹאשׁ.|ko’ev li harosh.|I have a headache.|Literally “the head hurts me”.',
+      'אֲנִי לֹא מַרְגִּישׁ טוֹב.|ani lo margish tov.|I don’t feel well. (a man speaking)',
+      'תְּרוּפָה|trufa|medicine',
+      'צָרִיךְ לָלֶכֶת לָרוֹפֵא.|tsarikh lalekhet larofe.|You need to go to the doctor.'
+    ] },
+    { id: 'b5', level: 2, kind: 'words', emoji: '📆', title: 'Yesterday & tomorrow', blurb: 'Talk about the past and make plans', raw: [
+      'אֶתְמוֹל הָלַכְתִּי לַשּׁוּק.|etmol halakhti lashuk.|Yesterday I went to the market.',
+      'אֶתְמוֹל אָכַלְתִּי פִּיצָה.|etmol akhalti pitsa.|Yesterday I ate pizza.',
+      'מָחָר אֵלֵךְ לַיָּם.|makhar elekh layam.|Tomorrow I’ll go to the sea.',
+      'בַּשָּׁבוּעַ הַבָּא|bashavua haba|next week',
+      'בַּשָּׁבוּעַ שֶׁעָבַר|bashavua she’avar|last week',
+      'אֲנִי אֶלְמַד עִבְרִית.|ani elmad ivrit.|I will study Hebrew.',
+      'לָמַדְתִּי עִבְרִית.|lamadti ivrit.|I studied Hebrew.|Past tense: the ending -תִּי (-ti) means “I”.',
+      'יוֹם רִאשׁוֹן|yom rishon|Sunday|Literally “first day”. The week runs Sunday–Saturday.',
+      'מָה עָשִׂיתָ אֶתְמוֹל?|ma asita etmol?|What did you do yesterday? (to a man)',
+      'מָה תַּעֲשֶׂה מָחָר?|ma ta’ase makhar?|What will you do tomorrow? (to a man)'
+    ] },
+
+    /* ───────────── B1 (unpointed from here) ───────────── */
+    { id: 'c1', level: 3, kind: 'words', emoji: '💼', title: 'Work & study', blurb: 'Jobs, offices and classes', raw: [
+      'עבודה|avoda|work; job',
+      'משרד|misrad|office',
+      'מורה|more|teacher',
+      'סטודנט|student|student (male)|A woman: סטודנטית (studentit).',
+      'אני לומד באוניברסיטה.|ani lomed ba’universita.|I study at university. (a man speaking)',
+      'יש לי פגישה בעשר.|yesh li pgisha be’eser.|I have a meeting at ten.',
+      'אני עובד בחברת הייטק.|ani oved bekhevrat hai-tek.|I work at a high-tech company. (a man speaking)',
+      'מה אתה עושה בחיים?|ma ata ose bakhayim?|What do you do for a living? (to a man)',
+      'משכורת|maskoret|salary',
+      'קורות חיים|korot khayim|CV; résumé'
+    ] },
+    { id: 'c2', level: 3, kind: 'words', emoji: '🧳', title: 'Travel', blurb: 'Hotels, tickets and trips', raw: [
+      'דרכון|darkon|passport',
+      'כרטיס טיסה|kartis tisa|plane ticket',
+      'מזוודה|mizvada|suitcase',
+      'הזמנתי חדר במלון.|hizmanti kheder bemalon.|I booked a room at a hotel.',
+      'באיזו שעה הטיסה?|be’ezo sha’a hatisa?|What time is the flight?',
+      'תחנה מרכזית|takhana merkazit|central bus station',
+      'חופשה|khufsha|holiday; vacation',
+      'נסענו לאילת.|nasanu le’eilat.|We travelled to Eilat.',
+      'איפה אפשר לשכור רכב?|eifo efshar liskor rekhev?|Where can I rent a car?',
+      'הטיסה התעכבה.|hatisa hit’akheva.|The flight was delayed.'
+    ] },
+    { id: 'c3', level: 3, kind: 'words', emoji: '💭', title: 'Feelings & opinions', blurb: 'Say what you feel and think', raw: [
+      'אני שמח.|ani sameakh.|I’m happy. (a man speaking)|A woman says שמחה (smekha).',
+      'אני עצוב.|ani atsuv.|I’m sad. (a man speaking)',
+      'אני מתרגש.|ani mitragesh.|I’m excited; I’m moved. (a man speaking)',
+      'לדעתי|leda’ati|in my opinion',
+      'אני חושב שזה רעיון טוב.|ani khoshev sheze ra’ayon tov.|I think it’s a good idea. (a man speaking)',
+      'אני מסכים.|ani maskim.|I agree. (a man speaking)',
+      'אני לא מסכים.|ani lo maskim.|I disagree. (a man speaking)',
+      'זה מעניין.|ze me’anyen.|That’s interesting.',
+      'נמאס לי.|nimas li.|I’m fed up.|Literally “it has become boring to me”.',
+      'אכפת לי.|ekhpat li.|I care.'
+    ] },
+    { id: 'c4', level: 3, kind: 'words', emoji: '📱', title: 'Technology & media', blurb: 'Phones, messages and the news', raw: [
+      'טלפון|telefon|phone',
+      'הודעה|hoda’a|message',
+      'אינטרנט|internet|internet',
+      'סיסמה|sisma|password',
+      'אפשר לשלוח לי הודעה?|efshar lishlokh li hoda’a?|Can you send me a message?',
+      'האפליקציה לא עובדת.|ha’aplikatsya lo ovedet.|The app isn’t working.',
+      'חדשות|khadashot|news',
+      'כתבה|katava|article; news report',
+      'מצאתי את זה ברשת.|matsati et ze barashet.|I found it online.',
+      'תוריד את האפליקציה.|torid et ha’aplikatsya.|Download the app. (to a man)'
+    ] },
+    { id: 'c5', level: 3, kind: 'words', emoji: '📌', title: 'Plans & invitations', blurb: 'Invite, accept, decline and reschedule', raw: [
+      'בא לך לבוא לארוחת ערב?|ba lekha lavo le’arukhat erev?|Do you feel like coming to dinner? (to a man)',
+      'בכיף|bekhef|gladly; with pleasure|Informal and very common.',
+      'לצערי, לא אוכל.|letsa’ari, lo ukhal.|Unfortunately, I can’t.',
+      'אפשר לדחות?|efshar lidkhot?|Can we postpone?',
+      'מתי נוח לך?|matay nokhe lekha?|When is it convenient for you? (to a man)',
+      'נתראה בערב.|nitra’e ba’erev.|See you this evening.',
+      'אני מאחר.|ani me’akher.|I’m running late. (a man speaking)',
+      'בוא נלך לסרט.|bo nelekh lasret.|Let’s go to a film. (to a man)',
+      'מקום המפגש|mekom hamifgash|the meeting place',
+      'נקבע על שבע?|nikba al sheva?|Shall we say seven o’clock?'
+    ] },
+    { id: 'c6', level: 3, kind: 'words', emoji: '🎨', title: 'Free time', blurb: 'Hobbies, sport and music', raw: [
+      'תחביב|takhbiv|hobby',
+      'ספורט|sport|sport',
+      'מוזיקה|muzika|music',
+      'סרט|seret|film',
+      'ספר|sefer|book',
+      'אני אוהב לרוץ.|ani ohev laruts.|I love running. (a man speaking)',
+      'אני משחק כדורגל.|ani misakhek kaduregel.|I play football. (a man speaking)',
+      'חוף הים|khof hayam|the beach',
+      'קונצרט|kontsert|concert',
+      'מה אתה עושה בזמן הפנוי?|ma ata ose bazman hapanuy?|What do you do in your free time? (to a man)'
+    ] },
+
+    /* ───────────── B2 ───────────── */
+    { id: 'd1', level: 4, kind: 'words', emoji: '📰', title: 'Society & news', blurb: 'Discuss current events', raw: [
+      'חברה|khevra|society; company',
+      'ממשלה|memshala|government',
+      'בחירות|bekhirot|elections',
+      'כלכלה|kalkala|economy',
+      'מחאה|makha’a|protest',
+      'יוקר המחיה|yoker hamikhya|cost of living',
+      'הציבור דורש שינוי.|hatsibur dorash shinui.|The public demands change.',
+      'הדיון בכנסת התחמם.|hadiyun baknesset hitkhamem.|The debate in the Knesset heated up.',
+      'זכויות אדם|zkhuyot adam|human rights',
+      'לפי הסקר|lefi hasekar|according to the survey'
+    ] },
+    { id: 'd2', level: 4, kind: 'words', emoji: '🗣️', title: 'Making a case', blurb: 'Argue, compare and conclude', raw: [
+      'מצד אחד… מצד שני…|mitsad ekhad… mitsad sheni…|on the one hand… on the other hand…',
+      'לדעתי יש כאן טעות.|leda’ati yesh kan ta’ut.|In my view there’s a mistake here.',
+      'בנוסף|benosaf|in addition',
+      'לעומת זאת|le’umat zot|by contrast',
+      'למרות שהוא צודק|lamrot shehu tsodek|even though he’s right',
+      'הסיבה העיקרית|hasiba ha’ikarit|the main reason',
+      'כתוצאה מכך|ketotsa’a mikakh|as a result',
+      'אני מתנגד להצעה.|ani mitnaged lahatsa’a.|I object to the proposal. (a man speaking)',
+      'צריך להוכיח את זה.|tsarikh lehokhi’akh et ze.|That needs to be proven.',
+      'לסיכום|lesikum|in conclusion'
+    ] },
+    { id: 'd3', level: 4, kind: 'words', emoji: '🏢', title: 'At work', blurb: 'Professional conversations', raw: [
+      'ישיבה|yeshiva|meeting',
+      'מנהל|menahel|manager',
+      'לקוח|lakoakh|client; customer',
+      'דוח|do’akh|report',
+      'תקציב|taktsiv|budget',
+      'מועד אחרון|moed akharon|deadline',
+      'אשלח לך את המסמך עד סוף היום.|eshlakh lekha et hamismakh ad sof hayom.|I’ll send you the document by the end of the day.',
+      'נשמח לשתף פעולה.|nismakh leshatef pe’ula.|We’d be glad to cooperate.',
+      'אפשר לקבוע שיחת וידאו?|efshar likbo’a sikhat video?|Can we schedule a video call?',
+      'הפרויקט מתקדם לפי התוכנית.|haproyekt mitkadem lefi hatokhnit.|The project is progressing according to plan.'
+    ] },
+    { id: 'd4', level: 4, kind: 'words', emoji: '🕎', title: 'Culture & holidays', blurb: 'Celebrations, customs and food culture', raw: [
+      'שבת|shabbat|Sabbath; Saturday',
+      'ראש השנה|rosh hashana|the Jewish New Year',
+      'יום כיפור|yom kipur|Day of Atonement',
+      'פסח|pesakh|Passover',
+      'חנוכה|khanuka|Hanukkah',
+      'סופגנייה|sufganiya|jelly doughnut|The traditional Hanukkah treat.',
+      'חג שמח!|khag sameakh!|Happy holiday!',
+      'ארוחת שבת|arukhat shabbat|Shabbat dinner',
+      'יום העצמאות|yom ha’atsma’ut|Independence Day',
+      'מדליקים נרות.|madlikim nerot.|They light candles.'
+    ] },
+
+    /* ───────────── C1 ───────────── */
+    { id: 'e1', level: 5, kind: 'words', emoji: '🌫️', title: 'Nuance', blurb: 'Soften, qualify and be precise', raw: [
+      'אולי|ulay|maybe',
+      'כנראה|kanir’e|apparently; probably',
+      'בהחלט|behekhlet|definitely',
+      'לא בהכרח|lo behekhrekh|not necessarily',
+      'יחסית|yakhasit|relatively',
+      'במידה מסוימת|bemida mesuyemet|to a certain extent',
+      'אין ספק שהמצב מורכב.|ein safek shehamatsav murkav.|There is no doubt the situation is complex.',
+      'מה שחשוב הוא העיקרון.|ma shekhashuv hu ha’ikaron.|What matters is the principle.',
+      'אם אפשר לומר כך|im efshar lomar kakh|if one can put it that way',
+      'בקושי|bekoshi|barely'
+    ] },
+    { id: 'e2', level: 5, kind: 'words', emoji: '🖋️', title: 'Formal writing', blurb: 'Letters, emails and official language', raw: [
+      'לכבוד|likhvod|To (the heading of a formal letter)|Literally “in honour of”.',
+      'הנדון|hanidon|Re:; the subject at hand',
+      'בכבוד רב|bikhvod rav|Yours sincerely',
+      'אני פונה אליכם בנוגע למשרה.|ani poneh alekhem benogea lamisra.|I am writing to you regarding the position.',
+      'מצורף מסמך.|mitsoraf mismakh.|A document is attached.',
+      'אודה לכם על תשובתכם.|odeh lakhem al teshuvatkhem.|I would be grateful for your reply.',
+      'בהתאם להסכם|beheta’em lahesekem|in accordance with the agreement',
+      'אנו מתנצלים על אי הנוחות.|anu mitnatslim al i hanokhut.|We apologise for the inconvenience.',
+      'תוקף|tokef|validity',
+      'נא לשמור על סודיות.|na lishmor al sodiyut.|Please maintain confidentiality.'
+    ] },
+    { id: 'e3', level: 5, kind: 'words', emoji: '🔮', title: 'What if…', blurb: 'Conditions, wishes and regrets', raw: [
+      'אילו הייתי עשיר…|ilu hayiti ashir…|If I were rich… (a man speaking)',
+      'אם ירד גשם, נישאר בבית.|im yered geshem, nisha’er babayit.|If it rains, we’ll stay home.',
+      'הלוואי שהיה לי יותר זמן.|halevay shehaya li yoter zman.|I wish I had more time.',
+      'חבל שלא באת.|khaval shelo bata.|Too bad you didn’t come. (to a man)',
+      'אם הייתי יודע, הייתי בא.|im hayiti yode’a, hayiti ba.|If I had known, I would have come. (a man speaking)',
+      'בתנאי שתגיע בזמן|bitnai shtagi’a bazman|on condition that you arrive on time',
+      'אלמלא|elmale|were it not for',
+      'אפילו אם|afilu im|even if',
+      'במקרה כזה|bemikre ze|in that case',
+      'מה היה קורה אילו לא הייתי שם?|ma haya kore ilu lo hayiti sham?|What would have happened if I hadn’t been there?'
+    ] },
+
+    /* ───────────── C2 ───────────── */
+    { id: 'f1', level: 6, kind: 'words', emoji: '😎', title: 'Idioms & slang', blurb: 'How Israelis really talk', raw: [
+      'סבבה|sababa|cool; fine; OK|From Arabic. You’ll hear it constantly.',
+      'יאללה|yalla|come on; let’s go|From Arabic.',
+      'אין מצב|ein matsav|no way',
+      'על הפנים|al hapanim|awful|Literally “on the face”.',
+      'חבל על הזמן|khaval al hazman|amazing; top quality|Literally “a waste of time” — but said as praise!',
+      'לשבור את הראש|lishbor et harosh|to rack one’s brain',
+      'ירד לי האסימון|yarad li ha’asimon|the penny dropped|From the old payphone tokens (אסימון).',
+      'אין לי כוח|ein li ko’akh|I can’t be bothered|Literally “I have no strength”.',
+      'דווקא|davka|specifically; on purpose; actually',
+      'תכלס|takhles|to be frank; bottom line'
+    ] },
+    { id: 'f2', level: 6, kind: 'words', emoji: '📜', title: 'Biblical & literary', blurb: 'Phrases that echo through the language', raw: [
+      'בראשית|bereshit|in the beginning|The first word of the Bible.',
+      'ואהבת לרעך כמוך|ve’ahavta lere’akha kamokha|love your neighbour as yourself|Leviticus 19:18.',
+      'אם אין אני לי מי לי|im ein ani li mi li|if I am not for myself, who will be for me|Hillel, Pirkei Avot.',
+      'לא על הלחם לבדו יחיה האדם|lo al halekhem levado yikhye ha’adam|man shall not live by bread alone|Deuteronomy 8:3.',
+      'עין תחת עין|ayin takhat ayin|an eye for an eye',
+      'כל העולם כולו גשר צר מאוד|kol ha’olam kulo gesher tsar me’od|the whole world is a very narrow bridge|Attributed to Rabbi Nachman of Breslov.',
+      'שמע ישראל|shma yisra’el|Hear, O Israel|The opening of the central Jewish prayer.',
+      'הנה מה טוב ומה נעים|hine ma tov uma na’im|how good and how pleasant|Psalm 133.',
+      'דרך ארץ|derekh erets|good manners; decency|Literally “the way of the land”.',
+      'תיקון עולם|tikun olam|repairing the world'
+    ] },
+    { id: 'f3', level: 6, kind: 'words', emoji: '🔬', title: 'Ideas & rhetoric', blurb: 'Research, evidence and discovery', raw: [
+      'השערה|hash’ara|hypothesis',
+      'ראיות|re’ayot|evidence',
+      'מחקר|mekhkar|research',
+      'תגלית|tagalit|discovery',
+      'המסקנה נובעת מהנתונים.|hamaskana nove’at mehanetunim.|The conclusion follows from the data.',
+      'יש לבחון את ההנחה.|yesh livkhon et hahanakha.|We need to examine the assumption.',
+      'אין זה מובן מאליו.|ein ze muvan me’eilav.|That is not self-evident.',
+      'השאלה היא לא רק מה אלא גם למה.|hash’ela hi lo rak ma ela gam lama.|The question is not only what, but also why.',
+      'הפער בין התיאוריה למעשה|hapa’ar ben hateoriya lama’ase|the gap between theory and practice',
+      'האדם הוא יצור חברתי.|ha’adam hu yetsur khevrati.|Man is a social creature.'
+    ] }
+  ];
+
+  const api = { LEVELS, UNITS };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.HEB_DATA = api;
+})(typeof self !== 'undefined' ? self : this);
+
+</script>
+  <script>
+/* Lesson engine: pure functions, no DOM. Works in the browser and in Node (for tests). */
+(function (root) {
+  const D = (typeof module !== 'undefined' && module.exports) ? require('./data.js') : root.HEB_DATA;
+
+  // ── Text helpers ─────────────────────────────────────────────
+  // Vowel points, cantillation, dagesh, shin/sin dots (but not the maqaf hyphen U+05BE).
+  const NIKUD = /[֑-ֽֿ-ׇ]/g;
+  const HEBREW = /[א-ת]/;
+  const stripNikud = (s) => s.replace(NIKUD, '');
+  const hasHebrew = (s) => HEBREW.test(s);
+  const stripPunct = (s) => s.replace(/[.,!?;:"“”‘’'()…־\-–—]/g, '').replace(/\s+/g, ' ').trim();
+
+  // Make a transliteration comparable: "Kh" = "ch" = "kh", apostrophes and spaces ignored, etc.
+  function normTr(s) {
+    return s.toLowerCase()
+      .normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[’'`´ʼ\-\s.,!?…()“”"]/g, '')
+      .replace(/ch/g, 'kh').replace(/tz/g, 'ts').replace(/ee/g, 'i').replace(/oo/g, 'u')
+      .replace(/ph/g, 'f').replace(/q/g, 'k').replace(/aa/g, 'a')
+      .replace(/(.)\1+/g, '$1');
+  }
+
+  function distance(a, b) {
+    const m = a.length, n = b.length;
+    if (!m) return n; if (!n) return m;
+    let prev = Array.from({ length: n + 1 }, (_, j) => j);
+    for (let i = 1; i <= m; i++) {
+      const cur = [i];
+      for (let j = 1; j <= n; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      }
+      prev = cur;
+    }
+    return prev[n];
+  }
+
+  // ── Items & units ────────────────────────────────────────────
+  function parseItem(str, unitId, idx) {
+    const [he, tr, en, note, speak] = str.split('|');
+    return { id: unitId + ':' + idx, he, tr, en, note: note || '', speak: speak || he, unit: unitId };
+  }
+
+  const UNITS = D.UNITS.map((u) => ({
+    id: u.id, level: u.level, kind: u.kind, emoji: u.emoji, title: u.title, blurb: u.blurb,
+    items: u.raw.map((s, i) => parseItem(s, u.id, i))
+  }));
+  UNITS.forEach((u, i) => { u.index = i; u.parts = [u.items.slice(0, Math.ceil(u.items.length / 2)), u.items.slice(Math.ceil(u.items.length / 2))]; });
+  const LEVELS = D.LEVELS;
+  const ALL_ITEMS = UNITS.flatMap((u) => u.items.map((it) => (it.kind = u.kind, it)));
+  const ITEM_BY_ID = Object.fromEntries(ALL_ITEMS.map((it) => [it.id, it]));
+  const unitById = (id) => UNITS.find((u) => u.id === id);
+
+  // What the learner has to produce for an item, depending on the unit kind.
+  const label = (item) => (item.kind === 'words' ? item.en : item.tr);
+  const isSentence = (item) => item.kind === 'words' && item.he.trim().split(/\s+/).length >= 2;
+  // Text-to-speech only makes sense for real words and phrases.
+  const canSpeak = (item) => item.kind === 'words' || (item.kind === 'letters' && item.speak !== item.he);
+
+  // ── Answer checking ──────────────────────────────────────────
+  // Returns { ok, typo }. For words the learner may type Hebrew (pointed or not) or a transliteration.
+  function checkTyped(item, input) {
+    const raw = String(input || '').trim();
+    if (!raw) return { ok: false };
+    if (hasHebrew(raw)) {
+      if (item.kind !== 'words') return { ok: false };
+      const a = stripPunct(stripNikud(raw)), b = stripPunct(stripNikud(item.he));
+      return { ok: a === b };
+    }
+    const a = normTr(raw), b = normTr(item.tr);
+    if (!a) return { ok: false };
+    if (a === b) return { ok: true };
+    if (b.length >= 5 && distance(a, b) <= 1) return { ok: true, typo: true };
+    return { ok: false };
+  }
+
+  // ── Randomness (seedable so tests are stable) ────────────────
+  function rng(seed) {
+    let s = (seed >>> 0) || 0x9e3779b9;
+    return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
+  }
+  function shuffle(arr, rand) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  const sample = (arr, n, rand) => shuffle(arr, rand).slice(0, n);
+
+  // Wrong answers for a multiple-choice question: same unit first, then same kind & level, then the rest.
+  function distractors(item, field, rand, n = 3) {
+    const u = unitById(item.unit);
+    const seen = new Set([field(item)]);
+    const out = [];
+    const take = (pool) => {
+      for (const it of shuffle(pool, rand)) {
+        if (out.length >= n) return;
+        const key = field(it);
+        if (it.id === item.id || seen.has(key)) continue;
+        seen.add(key); out.push(it);
+      }
+    };
+    take(u.items);
+    take(ALL_ITEMS.filter((it) => it.kind === item.kind && unitById(it.unit).level === u.level));
+    take(ALL_ITEMS.filter((it) => it.kind === item.kind));
+    return out;
+  }
+
+  // ── Exercise generation ──────────────────────────────────────
+  // opts: { rand, canListen }
+  function mc(item, dir, rand) {
+    // dir: 'show' (see Hebrew, pick label) or 'pick' (see label, pick Hebrew)
+    const field = dir === 'show' ? label : (it) => it.he;
+    const options = shuffle([item, ...distractors(item, field, rand)], rand);
+    return { type: 'mc', dir, item, options };
+  }
+  function listen(item, rand) {
+    const options = shuffle([item, ...distractors(item, (it) => it.he, rand)], rand);
+    return { type: 'listen', item, options };
+  }
+  function build(item, rand) {
+    const tokens = item.he.trim().split(/\s+/);
+    // Add a couple of decoy words taken from other sentences in the unit.
+    const others = unitById(item.unit).items.filter((it) => it.id !== item.id && isSentence(it))
+      .flatMap((it) => it.he.trim().split(/\s+/)).filter((t) => !tokens.includes(t));
+    const decoys = sample([...new Set(others)], tokens.length > 3 ? 2 : 1, rand);
+    const bank = shuffle([...tokens, ...decoys].map((text, i) => ({ text, key: i })), rand);
+    return { type: 'build', item, tokens, bank };
+  }
+  const type = (item) => ({ type: 'type', item });
+  const match = (items, rand) => ({ type: 'match', items, right: shuffle(items, rand) });
+  const card = (item) => ({ type: 'card', item });
+
+  function lessonExercises(unit, partIndex, opts = {}) {
+    const rand = opts.rand || Math.random;
+    const items = unit.parts[partIndex];
+    const speakable = opts.canListen !== false;
+    const ex = [];
+    ex.push(...items.map(card));
+    ex.push(...shuffle(items, rand).map((it) => mc(it, 'show', rand)));
+    if (items.length >= 3) ex.push(match(items.slice(0, 5), rand));
+    shuffle(items, rand).forEach((it, i) => {
+      if (speakable && canSpeak(it) && i % 2 === 0) ex.push(listen(it, rand));
+      else ex.push(mc(it, 'pick', rand));
+    });
+    sample(items.filter(isSentence), 2, rand).forEach((it) => ex.push(build(it, rand)));
+    sample(items, Math.min(2, items.length), rand).forEach((it) => ex.push(type(it)));
+    return ex;
+  }
+
+  function checkpointExercises(unit, opts = {}) {
+    const rand = opts.rand || Math.random;
+    const items = unit.items;
+    const speakable = opts.canListen !== false;
+    const ex = [];
+    shuffle(items, rand).forEach((it, i) => {
+      if (speakable && canSpeak(it) && i % 3 === 2) ex.push(listen(it, rand));
+      else ex.push(mc(it, i % 2 ? 'pick' : 'show', rand));
+    });
+    sample(items.filter(isSentence), 3, rand).forEach((it) => ex.push(build(it, rand)));
+    sample(items, 3, rand).forEach((it) => ex.push(type(it)));
+    ex.push(match(sample(items, 5, rand), rand));
+    return shuffle(ex, rand);
+  }
+
+  // Practice: a mixed set from everything the learner has finished, favouring words they get wrong.
+  function practiceExercises(unitIds, weak = {}, opts = {}) {
+    const rand = opts.rand || Math.random;
+    const pool = ALL_ITEMS.filter((it) => unitIds.includes(it.unit));
+    if (!pool.length) return [];
+    const weighted = shuffle(pool, rand).sort((a, b) => (weak[b.id] || 0) - (weak[a.id] || 0) + (rand() - 0.5));
+    const picks = weighted.slice(0, Math.min(10, weighted.length));
+    const speakable = opts.canListen !== false;
+    const ex = picks.map((it, i) => {
+      if (speakable && canSpeak(it) && i % 3 === 2) return listen(it, rand);
+      return mc(it, i % 2 ? 'pick' : 'show', rand);
+    });
+    picks.filter(isSentence).slice(0, 2).forEach((it) => ex.push(build(it, rand)));
+    picks.slice(0, 2).forEach((it) => ex.push(type(it)));
+    return shuffle(ex, rand);
+  }
+
+  // ── Progress rules ───────────────────────────────────────────
+  // progress: { lessons: { 'a1:0': stars, 'a1:1': stars, 'a1:cp': stars }, startUnit: n }
+  const keyOf = (unitId, step) => unitId + ':' + step; // step: 0, 1 or 'cp'
+  const stepsOf = (unitId) => [0, 1, 'cp'].map((s) => keyOf(unitId, s));
+  const unitDone = (progress, unit) => progress.lessons[keyOf(unit.id, 'cp')] > 0 || unit.index < (progress.startUnit || 0);
+  const unitUnlocked = (progress, unit) => unit.index === 0 || unit.index <= (progress.startUnit || 0) || unitDone(progress, UNITS[unit.index - 1]);
+  function stepState(progress, unit, step) {
+    const stars = progress.lessons[keyOf(unit.id, step)] || 0;
+    if (unit.index < (progress.startUnit || 0)) return { stars: Math.max(stars, 0), done: true, locked: false, skipped: !stars };
+    if (!unitUnlocked(progress, unit)) return { stars, done: stars > 0, locked: true };
+    const order = [0, 1, 'cp'];
+    const i = order.indexOf(step);
+    const prevDone = i === 0 || progress.lessons[keyOf(unit.id, order[i - 1])] > 0;
+    return { stars, done: stars > 0, locked: !prevDone };
+  }
+  // First unit that still needs work.
+  const currentUnit = (progress) => UNITS.find((u) => !unitDone(progress, u)) || null;
+  // The level the learner is working on, as { n, code, name }.
+  function currentLevel(progress) {
+    const u = currentUnit(progress);
+    return LEVELS[u ? u.level : LEVELS.length - 1];
+  }
+  // Stars from the number of mistakes: 3 = at most one, 2 = at most three, otherwise 1.
+  const starsFor = (mistakes) => (mistakes <= 1 ? 3 : mistakes <= 3 ? 2 : 1);
+  const xpFor = (step, stars) => (step === 'cp' ? 20 : 10) + (stars === 3 ? 5 : 0);
+
+  const api = {
+    NIKUD, stripNikud, hasHebrew, stripPunct, normTr, distance,
+    parseItem, UNITS, LEVELS, ALL_ITEMS, ITEM_BY_ID, unitById,
+    label, isSentence, canSpeak, checkTyped,
+    rng, shuffle, distractors,
+    lessonExercises, checkpointExercises, practiceExercises,
+    keyOf, stepsOf, unitDone, unitUnlocked, stepState, currentUnit, currentLevel, starsFor, xpFor
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.HebEngine = api;
+})(typeof self !== 'undefined' ? self : this);
+
+</script>
+  <script>
+/* Saved progress. Lives in the browser's localStorage; nothing leaves the device. */
+(function (root) {
+  const KEY = 'ivrit.v1';
+
+  const DEFAULTS = () => ({
+    v: 1,
+    onboarded: false,
+    name: '',
+    settings: { nikud: true, translit: true, dailyGoal: 20, rate: 0.85 },
+    progress: { lessons: {}, startUnit: 0 },
+    xp: 0,
+    days: {},      // 'YYYY-MM-DD' -> XP earned that day
+    weak: {},      // item id -> times answered wrongly
+    seen: {}       // item id -> 1 once shown in a finished lesson
+  });
+
+  // Local calendar day, not UTC, so a late-evening lesson counts for "today".
+  const dayKey = (d = new Date()) =>
+    d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const addDays = (d, n) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); return x; };
+
+  // Streak = consecutive days that reached the daily goal. Today doesn't break it while still in progress.
+  function streak(days, goal, today = new Date()) {
+    const met = (d) => (days[dayKey(d)] || 0) >= goal;
+    let d = today;
+    if (!met(d)) d = addDays(d, -1);
+    let n = 0;
+    while (met(d)) { n++; d = addDays(d, -1); }
+    return n;
+  }
+
+  function merge(base, saved) {
+    const out = base;
+    if (!saved || typeof saved !== 'object') return out;
+    for (const k of Object.keys(out)) {
+      if (!(k in saved)) continue;
+      if (out[k] && typeof out[k] === 'object' && !Array.isArray(out[k])) out[k] = Object.assign(out[k], saved[k]);
+      else out[k] = saved[k];
+    }
+    return out;
+  }
+
+  // Combine two saved states: best stars per step, most XP, best XP per day, every word either side has met.
+  function combine(a, b) {
+    const out = DEFAULTS();
+    out.onboarded = !!(a.onboarded || b.onboarded);
+    out.name = a.name || b.name || '';
+    out.settings = Object.assign({}, b.settings, a.settings);
+    const keys = new Set([...Object.keys(a.progress.lessons), ...Object.keys(b.progress.lessons)]);
+    keys.forEach((k) => { out.progress.lessons[k] = Math.max(a.progress.lessons[k] || 0, b.progress.lessons[k] || 0); });
+    out.progress.startUnit = Math.min(a.progress.startUnit || 0, b.progress.startUnit || 0);
+    out.xp = Math.max(a.xp || 0, b.xp || 0);
+    new Set([...Object.keys(a.days), ...Object.keys(b.days)]).forEach((d) => { out.days[d] = Math.max(a.days[d] || 0, b.days[d] || 0); });
+    new Set([...Object.keys(a.weak), ...Object.keys(b.weak)]).forEach((id) => { out.weak[id] = Math.max(a.weak[id] || 0, b.weak[id] || 0); });
+    out.seen = Object.assign({}, b.seen, a.seen);
+    return out;
+  }
+
+  function createStore(storage) {
+    let mem = null;
+    const read = () => { try { return storage ? storage.getItem(KEY) : mem; } catch { return mem; } };
+    const write = (s) => { try { if (storage) storage.setItem(KEY, s); else mem = s; } catch { mem = s; } };
+    let state;
+    try { state = merge(DEFAULTS(), JSON.parse(read() || 'null')); } catch { state = DEFAULTS(); }
+    const listeners = [];
+    const save = () => { write(JSON.stringify(state)); listeners.forEach((f) => f(state)); };
+    // Views keep a reference to `state`, so replace its contents instead of the object itself.
+    const replace = (next) => { Object.keys(state).forEach((k) => delete state[k]); Object.assign(state, next); };
+    return {
+      get state() { return state; },
+      save,
+      onChange(f) { listeners.push(f); },
+      today() { return state.days[dayKey()] || 0; },
+      streak() { return streak(state.days, state.settings.dailyGoal); },
+      addXp(n) { state.xp += n; const k = dayKey(); state.days[k] = (state.days[k] || 0) + n; },
+      recordStep(key, stars) { const p = state.progress.lessons; p[key] = Math.max(p[key] || 0, stars); },
+      noteWrong(id) { state.weak[id] = (state.weak[id] || 0) + 1; },
+      noteRight(id) { if (state.weak[id]) { state.weak[id] = Math.max(0, state.weak[id] - 1); if (!state.weak[id]) delete state.weak[id]; } },
+      markSeen(ids) { ids.forEach((id) => { state.seen[id] = 1; }); },
+      exportJSON() { return JSON.stringify(state, null, 2); },
+      importJSON(text) {
+        const parsed = JSON.parse(text);
+        if (!parsed || typeof parsed !== 'object' || !parsed.progress || typeof parsed.progress.lessons !== 'object') throw new Error('This file is not a saved Ivrit progress file.');
+        replace(merge(DEFAULTS(), parsed)); state.onboarded = true; save();
+      },
+      // Fold in progress saved elsewhere (another device) without losing anything either side has.
+      mergeRemote(remote) {
+        if (!remote || typeof remote !== 'object' || !remote.progress) return false;
+        replace(combine(state, merge(DEFAULTS(), remote))); save(); return true;
+      },
+      reset() { replace(DEFAULTS()); save(); }
+    };
+  }
+
+  const api = { KEY, DEFAULTS, dayKey, addDays, streak, combine, createStore };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.HebStore = api;
+})(typeof self !== 'undefined' ? self : this);
+
+</script>
+  <script>
+/* Ivrit — the interface. Plain DOM, no framework, no build step needed to run. */
+(function () {
+  const E = window.HebEngine;
+  const store = window.HebStore.createStore((() => { try { return window.localStorage; } catch { return null; } })());
+  const S = store.state;
+  const $app = document.getElementById('app');
+  const $sr = document.getElementById('sr');
+
+  // ── tiny DOM helper ──────────────────────────────────────────
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    if (attrs && typeof attrs === 'object' && !(attrs instanceof Node) && !Array.isArray(attrs)) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v == null || v === false) continue;
+        if (k === 'class') el.className = v;
+        else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+        else if (k === 'text') el.textContent = v;
+        else el.setAttribute(k, v === true ? '' : v);
+      }
+    } else if (attrs != null) kids.unshift(attrs);
+    for (const k of kids.flat(Infinity)) if (k != null && k !== false) el.append(k.nodeType ? k : document.createTextNode(String(k)));
+    return el;
+  }
+  const say = (msg) => { $sr.textContent = ''; setTimeout(() => { $sr.textContent = msg; }, 30); };
+  const toast = (msg) => {
+    const t = h('div', { class: 'toast', role: 'status' }, msg);
+    document.body.append(t); setTimeout(() => t.remove(), 3200);
+  };
+
+  // In-page replacement for confirm(), which embedded/sandboxed hosts silently block.
+  function ask(message, okLabel = 'OK', danger = false) {
+    return new Promise((resolve) => {
+      const done = (v) => { dlg.remove(); document.removeEventListener('keydown', onKey); resolve(v); };
+      const onKey = (e) => { if (e.key === 'Escape') done(false); };
+      const ok = h('button', { class: 'btn ' + (danger ? 'danger' : 'primary'), onclick: () => done(true) }, okLabel);
+      const dlg = h('div', { class: 'overlay', onclick: (e) => { if (e.target === dlg) done(false); } },
+        h('div', { class: 'dialog card', role: 'alertdialog', 'aria-modal': 'true', 'aria-label': message }, h('p', { class: 'ask' }, message),
+          h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => done(false) }, 'Cancel'), ok)));
+      document.body.append(dlg); document.addEventListener('keydown', onKey); ok.focus();
+    });
+  }
+
+  // ── Hebrew text display ──────────────────────────────────────
+  // Letters and vowel signs always keep their points; words follow the "vowel points" setting.
+  function heSpan(item, cls = '') {
+    const text = item.kind === 'words' && !S.settings.nikud ? E.stripNikud(item.he) : item.he;
+    return h('span', { class: 'he ' + cls, lang: 'he', dir: 'rtl' }, text);
+  }
+  const heText = (item) => (item.kind === 'words' && !S.settings.nikud ? E.stripNikud(item.he) : item.he);
+  const trSpan = (item, cls = '') => (S.settings.translit ? h('span', { class: 'tr ' + cls }, item.tr) : null);
+
+  // ── Speech (device voices) ───────────────────────────────────
+  const Speech = {
+    voice: null,
+    cloud: null, // a hosted voice, when the page runs somewhere that offers one
+    init() {
+      if (!('speechSynthesis' in window)) return;
+      const pick = () => { this.voice = speechSynthesis.getVoices().find((v) => /^(he|iw)\b/i.test(v.lang)) || null; };
+      pick();
+      speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', () => { pick(); });
+    },
+    get available() { return !!(this.voice || this.cloud); },
+    get name() { return this.voice ? this.voice.name : 'a Claude voice'; },
+    say(text, rate) {
+      if (!this.voice && this.cloud) { try { Promise.resolve(this.cloud.speak(E.stripNikud(text), { language: 'he', rate: Math.max(0.7, rate || S.settings.rate) })).catch(() => {}); } catch { /* optional */ } return; }
+      if (!this.voice) return;
+      try {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(E.stripNikud(text));
+        u.lang = 'he-IL'; u.voice = this.voice; u.rate = rate || S.settings.rate;
+        speechSynthesis.speak(u);
+      } catch { /* speech is a bonus, never an error */ }
+    }
+  };
+  Speech.init();
+  let cloud = false; // true once progress is syncing to the viewer's account
+  if (window.claude && typeof window.claude.use === 'function') {
+    window.claude.use('tts').then((t) => { if (t) { Speech.cloud = t; if (!player) render(); } }).catch(() => {});
+  }
+  async function initCloud() {
+    try {
+      const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+      if (!db || !user) return;
+      const id = await user.id(); if (!id) return;
+      const ref = db.doc('data/users/' + id + '/progress');
+      const snap = await ref.get();
+      if (snap.metadata && snap.metadata.fromCache) return; // not a trustworthy read; stay local-only this visit
+      if (snap.exists) { const d = snap.data(); if (d && d.json) store.mergeRemote(JSON.parse(d.json)); }
+      cloud = true;
+      let timer = null;
+      const push = () => { clearTimeout(timer); timer = setTimeout(() => { ref.set({ json: JSON.stringify(S), updated: Date.now() }).catch(() => {}); }, 1500); };
+      store.onChange(push); push();
+      if (!player) render();
+    } catch { /* sync is a bonus: the app keeps working from this browser */ }
+  }
+  if (window.claude && typeof window.claude.use === 'function') initCloud();
+  const speakBtn = (item, cls = '') => (Speech.available && E.canSpeak(item)
+    ? h('button', { class: 'icon-btn ' + cls, type: 'button', 'aria-label': 'Play pronunciation', onclick: (e) => { e.stopPropagation(); Speech.say(item.speak); } }, '🔊')
+    : null);
+
+  // ── Navigation ───────────────────────────────────────────────
+  let route = 'learn';
+  let player = null; // active lesson, if any
+  function go(r) { route = r; render(); window.scrollTo(0, 0); }
+
+  function render() {
+    $app.textContent = '';
+    if (player) { $app.append(playerView()); return; }
+    if (!S.onboarded) { $app.append(welcomeView()); return; }
+    $app.append(topBar(), h('main', { id: 'view', tabindex: '-1' }, { learn: learnView, letters: lettersView, practice: practiceView, profile: profileView }[route]()));
+  }
+  store.onChange(() => { /* views re-render explicitly */ });
+
+  function topBar() {
+    const goal = S.settings.dailyGoal, today = store.today();
+    const pct = Math.min(100, Math.round((today / goal) * 100));
+    const lvl = E.currentLevel(S.progress);
+    const nav = [['learn', 'Learn', '🧭'], ['letters', 'Letters', 'א'], ['practice', 'Practice', '🎯'], ['profile', 'Profile', '👤']];
+    return h('header', { class: 'top' },
+      h('div', { class: 'brand' }, h('span', { class: 'he brand-he', lang: 'he', dir: 'rtl' }, 'עברית'), h('span', { class: 'brand-en' }, 'Ivrit')),
+      h('nav', { 'aria-label': 'Main' }, nav.map(([id, name, ic]) => h('button', { class: 'nav-btn' + (route === id ? ' on' : ''), 'aria-current': route === id ? 'page' : null, onclick: () => go(id) }, h('span', { class: 'nav-ic', 'aria-hidden': 'true' }, ic), name))),
+      h('div', { class: 'stats', 'aria-label': 'Your stats' },
+        h('span', { class: 'chip', title: 'Days in a row you reached your daily goal' }, '🔥 ', h('b', store.streak()), ' day streak'),
+        h('span', { class: 'chip', title: 'Total experience points' }, '⭐ ', h('b', S.xp), ' XP'),
+        h('span', { class: 'chip goal', title: 'Today’s progress toward your daily goal' },
+          h('span', { class: 'bar' }, h('span', { class: 'bar-fill', style: `width:${pct}%` })), h('span', `${Math.min(today, goal)}/${goal} XP today`)),
+        h('span', { class: 'chip lvl' }, lvl.code)));
+  }
+
+  // ── Welcome / placement ──────────────────────────────────────
+  function welcomeView() {
+    const first = (lv) => E.UNITS.findIndex((u) => u.level === lv);
+    let start = 0, goal = 20, name = '';
+    const choices = [
+      ['I’m brand new to Hebrew', 'Start with the alphabet and read your first words.', 0],
+      ['I can read the letters', 'Skip the Alef-Bet; start with greetings and basics (A1).', first(1)],
+      ['I know some everyday Hebrew', 'Start at A2 — shopping, routines, the past and future.', first(2)],
+      ['I can hold a simple conversation', 'Start at B1 — work, travel, opinions (no vowel points).', first(3)]
+    ];
+    const opts = choices.map(([t, d, idx], i) => h('label', { class: 'choice' }, h('input', { type: 'radio', name: 'start', value: idx, checked: i === 0, onchange: () => { start = idx; } }), h('span', h('b', t), h('small', d))));
+    const goals = [[10, 'Light', '10 XP · about one lesson'], [20, 'Steady', '20 XP · about two lessons'], [40, 'Serious', '40 XP · about three lessons']];
+    const gopts = goals.map(([g, t, d]) => h('label', { class: 'choice' }, h('input', { type: 'radio', name: 'goal', value: g, checked: g === 20, onchange: () => { goal = g; } }), h('span', h('b', t), h('small', d))));
+    return h('main', { class: 'welcome', id: 'view' },
+      h('div', { class: 'hero' }, h('div', { class: 'he hero-he', lang: 'he', dir: 'rtl' }, 'שלום!'), h('h1', 'Learn Hebrew'), h('p', 'Short lessons from the alphabet to advanced Hebrew — with vowel points, transliteration and audio from your device. Free, private, and it works offline.')),
+      h('form', { class: 'card form', onsubmit: (e) => {
+        e.preventDefault();
+        S.name = name.trim().slice(0, 30); S.settings.dailyGoal = goal; S.progress.startUnit = start; S.onboarded = true; store.save(); render(); window.scrollTo(0, 0);
+      } },
+        h('h2', 'Where are you starting?'), h('div', { class: 'choices' }, opts),
+        h('h2', 'Daily goal'), h('div', { class: 'choices' }, gopts),
+        h('label', { class: 'field' }, h('span', 'What should we call you? (optional)'), h('input', { type: 'text', maxlength: '30', autocomplete: 'given-name', oninput: (e) => { name = e.target.value; } })),
+        h('button', { class: 'btn primary big', type: 'submit' }, 'Start learning'),
+        h('p', { class: 'fine' }, 'You can change all of this later. Progress is saved only in this browser.')));
+  }
+
+  // ── Learn path ───────────────────────────────────────────────
+  function learnView() {
+    const cur = E.currentUnit(S.progress);
+    const wrap = h('div', { class: 'page' });
+    if (cur) {
+      const step = [0, 1, 'cp'].find((s) => !E.stepState(S.progress, cur, s).done);
+      const stepName = step === 'cp' ? 'Checkpoint' : 'Lesson ' + (step + 1);
+      wrap.append(h('section', { class: 'next card' },
+        h('div', { class: 'next-ic', 'aria-hidden': 'true', lang: 'he' }, cur.emoji),
+        h('div', { class: 'next-txt' }, h('small', (S.name ? S.name + ', up' : 'Up') + ' next'), h('h2', cur.title), h('p', `${stepName} · ${cur.blurb}`)),
+        h('button', { class: 'btn primary', onclick: () => startStep(cur, step) }, 'Continue')));
+    } else {
+      wrap.append(h('section', { class: 'next card' }, h('div', { class: 'next-txt' }, h('h2', 'You finished the whole course! 🎉'), h('p', 'Keep it fresh with Practice, or replay any lesson below.'))));
+    }
+    if (!Speech.available) wrap.append(h('p', { class: 'note-bar' }, 'ℹ️ No Hebrew voice was found on this device, so listening exercises are switched off. Everything else works. (Chrome, Edge and Safari on most phones and computers have one.)'));
+    for (const lv of E.LEVELS) {
+      const units = E.UNITS.filter((u) => u.level === lv.n);
+      const done = units.filter((u) => E.unitDone(S.progress, u)).length;
+      wrap.append(h('section', { class: 'level' },
+        h('h2', { class: 'level-h' }, h('span', { class: 'lv-code' }, lv.code), lv.name, h('small', `${done}/${units.length} units`)),
+        h('div', { class: 'units' }, units.map(unitCard))));
+    }
+    return wrap;
+  }
+
+  function unitCard(unit) {
+    const locked = !E.unitUnlocked(S.progress, unit);
+    const tiles = [0, 1, 'cp'].map((s) => {
+      const st = E.stepState(S.progress, unit, s);
+      const name = s === 'cp' ? 'Checkpoint' : 'Lesson ' + (s + 1);
+      const stars = st.locked ? '' : '★'.repeat(st.stars) + '☆'.repeat(3 - st.stars);
+      return h('button', { class: 'tile' + (st.done ? ' done' : '') + (s === 'cp' ? ' cp' : ''), disabled: st.locked, 'aria-label': `${unit.title}, ${name}${st.locked ? ', locked' : st.done ? ', ' + st.stars + ' stars' : ''}`, onclick: () => startStep(unit, s) },
+        h('span', { class: 'tile-n' }, st.locked ? '🔒' : s === 'cp' ? '🏁' : String(s + 1)),
+        h('span', { class: 'tile-l' }, name),
+        h('span', { class: 'tile-s', 'aria-hidden': 'true' }, st.skipped ? 'skipped' : stars));
+    });
+    return h('article', { class: 'unit' + (locked ? ' locked' : '') },
+      h('div', { class: 'unit-h' }, h('span', { class: 'unit-ic', 'aria-hidden': 'true', lang: 'he' }, unit.emoji), h('div', h('h3', unit.title), h('p', unit.blurb))),
+      h('div', { class: 'tiles' }, tiles));
+  }
+
+  // ── Letters reference ────────────────────────────────────────
+  function lettersView() {
+    const groups = [['Letters', ['l1', 'l2', 'l3']], ['Vowel signs', ['l4']]];
+    const wrap = h('div', { class: 'page' },
+      h('section', { class: 'card tips' }, h('h2', 'How Hebrew is written'), h('ul',
+        h('li', h('b', 'Right to left. '), 'Lines start on the right and run left. Books open from what English-speakers call the back.'),
+        h('li', h('b', 'No capitals. '), 'Each letter has one form — except five that change shape at the end of a word (ך ם ן ף ץ).'),
+        h('li', h('b', 'Vowels are tiny. '), 'Dots and dashes under the letters. Everyday Hebrew leaves most of them out, so you learn to read without them (switch them off in Profile).'),
+        h('li', h('b', 'Some letters share a sound. '), 'ט and ת both say “t”; כּ and ק both say “k”; ס and שׂ both say “s”; and א and ע are both silent for most speakers.'))));
+    for (const [title, ids] of groups) {
+      const items = ids.flatMap((id) => E.unitById(id).items);
+      wrap.append(h('section', { class: 'level' }, h('h2', { class: 'level-h' }, title),
+        h('div', { class: 'letter-grid' }, items.map((it) => h('button', { class: 'letter', onclick: () => letterDialog(it) },
+          h('span', { class: 'he big-he', lang: 'he', dir: 'rtl' }, it.he), h('span', { class: 'letter-n' }, it.tr))))));
+    }
+    return wrap;
+  }
+  function letterDialog(it) {
+    const close = () => { dlg.remove(); document.removeEventListener('keydown', onKey); };
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    const dlg = h('div', { class: 'overlay', onclick: (e) => { if (e.target === dlg) close(); } },
+      h('div', { class: 'dialog card', role: 'dialog', 'aria-modal': 'true', 'aria-label': it.tr },
+        h('div', { class: 'he huge-he', lang: 'he', dir: 'rtl' }, it.he),
+        h('h2', it.kind === 'letters' ? it.tr : it.tr.toUpperCase()), h('p', { class: 'sound' }, it.en), it.note ? h('p', { class: 'note' }, it.note) : null,
+        h('div', { class: 'row' }, speakBtn(it, 'labelled'), h('button', { class: 'btn', onclick: close }, 'Close'))));
+    document.body.append(dlg); document.addEventListener('keydown', onKey); dlg.querySelector('.btn').focus();
+  }
+
+  // ── Practice ─────────────────────────────────────────────────
+  function practiceView() {
+    const ids = E.UNITS.filter((u) => u.items.some((it) => S.seen[it.id])).map((u) => u.id);
+    const weak = Object.entries(S.weak).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([id]) => E.ITEM_BY_ID[id]).filter(Boolean);
+    return h('div', { class: 'page' },
+      h('section', { class: 'card' }, h('h2', 'Practice'), h('p', 'A mixed set of questions from everything you’ve learned so far. Words you’ve missed come up more often.'),
+        ids.length ? h('button', { class: 'btn primary big', onclick: () => startPractice(ids) }, 'Start practice') : h('p', { class: 'note' }, 'Finish your first lesson to unlock practice.')),
+      weak.length ? h('section', { class: 'card' }, h('h2', 'Tricky for you'), h('ul', { class: 'weak' }, weak.map((it) => h('li', heSpan(it, 'weak-he'), h('span', { class: 'weak-m' }, it.kind === 'words' ? it.en : it.tr + ' — ' + it.en)))) ) : null);
+  }
+
+  // ── Profile & settings ───────────────────────────────────────
+  function profileView() {
+    const lessons = Object.keys(S.progress.lessons).length;
+    const words = Object.keys(S.seen).length;
+    const stat = (n, l) => h('div', { class: 'stat' }, h('b', n), h('span', l));
+    const toggle = (label, hint, key) => h('label', { class: 'switch' }, h('input', { type: 'checkbox', checked: S.settings[key], onchange: (e) => { S.settings[key] = e.target.checked; store.save(); } }), h('span', h('b', label), h('small', hint)));
+    return h('div', { class: 'page' },
+      h('section', { class: 'card' }, h('h2', S.name ? S.name + '’s progress' : 'Your progress'),
+        h('div', { class: 'stats-grid' }, stat(E.currentLevel(S.progress).code, 'current level'), stat(S.xp, 'total XP'), stat(store.streak(), 'day streak'), stat(lessons, 'lessons & checkpoints'), stat(words, 'words & letters met'))),
+      h('section', { class: 'card' }, h('h2', 'Settings'),
+        toggle('Vowel points (nikud)', 'The dots and dashes under letters. Turn off to read Hebrew as it appears in newspapers.', 'nikud'),
+        toggle('Transliteration', 'Show the sound in English letters under Hebrew.', 'translit'),
+        h('label', { class: 'field' }, h('span', 'Daily goal'), h('select', { onchange: (e) => { S.settings.dailyGoal = +e.target.value; store.save(); render(); } }, [10, 20, 40, 60].map((g) => h('option', { value: g, selected: g === S.settings.dailyGoal }, g + ' XP')))),
+        h('label', { class: 'field' }, h('span', 'Speech speed'), h('select', { onchange: (e) => { S.settings.rate = +e.target.value; store.save(); } }, [[0.6, 'Slow'], [0.85, 'Normal'], [1.05, 'Fast']].map(([r, n]) => h('option', { value: r, selected: r === S.settings.rate }, n)))),
+        h('label', { class: 'field' }, h('span', 'Your name'), h('input', { type: 'text', value: S.name, maxlength: '30', onchange: (e) => { S.name = e.target.value.trim().slice(0, 30); store.save(); render(); } })),
+        h('p', { class: 'note' }, Speech.available ? '🔊 Audio: ' + Speech.name + '.' : 'No Hebrew voice found on this device, so listening exercises are off.')),
+      h('section', { class: 'card' }, h('h2', 'Your data'), h('p', cloud ? 'Your progress is saved in this browser and synced to your account, so it follows you between devices.' : 'Everything is stored in this browser only. Save a backup to move to another device.'),
+        h('div', { class: 'row' },
+          h('button', { class: 'btn', onclick: backupDialog }, 'Backup & restore'),
+          h('button', { class: 'btn danger', onclick: async () => { if (await ask('Erase all progress and start over?', 'Erase everything', true)) { store.reset(); route = 'learn'; render(); } } }, 'Start over'))));
+  }
+
+  function backupDialog() {
+    const close = () => { dlg.remove(); document.removeEventListener('keydown', onKey); };
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    const box = h('textarea', { class: 'backup', rows: '7', spellcheck: 'false', 'aria-label': 'Backup text' });
+    box.value = store.exportJSON();
+    const restore = (text) => { try { store.importJSON(text); close(); toast('Progress restored.'); render(); } catch (err) { toast(err.message === 'nope' ? 'That is not a backup.' : (err instanceof SyntaxError ? 'That text is not a backup.' : err.message)); } };
+    const file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async (e) => { const f = e.target.files[0]; if (f) restore(await f.text()); } });
+    const dlg = h('div', { class: 'overlay', onclick: (e) => { if (e.target === dlg) close(); } },
+      h('div', { class: 'dialog card wide', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Backup and restore' },
+        h('h2', 'Backup & restore'),
+        h('p', { class: 'note' }, 'To save: copy this text somewhere safe. To restore: paste a saved backup over it and press Restore.'),
+        box,
+        h('div', { class: 'row' },
+          h('button', { class: 'btn', onclick: async () => { try { await navigator.clipboard.writeText(box.value); toast('Copied.'); } catch { box.select(); toast('Press copy on your keyboard to copy the selected text.'); } } }, 'Copy'),
+          h('button', { class: 'btn', onclick: () => { const a = h('a', { href: URL.createObjectURL(new Blob([box.value], { type: 'application/json' })), download: 'ivrit-progress.json' }); document.body.append(a); a.click(); a.remove(); } }, 'Download file'),
+          h('button', { class: 'btn primary', onclick: () => restore(box.value) }, 'Restore'),
+          h('button', { class: 'btn', onclick: () => file.click() }, 'Choose file…'), file,
+          h('button', { class: 'btn', onclick: close }, 'Close'))));
+    document.body.append(dlg); document.addEventListener('keydown', onKey);
+  }
+
+  // ── Starting a session ───────────────────────────────────────
+  function startStep(unit, step) {
+    const opts = { canListen: Speech.available };
+    const exercises = step === 'cp' ? E.checkpointExercises(unit, opts) : E.lessonExercises(unit, step, opts);
+    player = newPlayer(exercises, { title: unit.title, unit, step, key: E.keyOf(unit.id, step) });
+    render();
+  }
+  function startPractice(unitIds) {
+    const exercises = E.practiceExercises(unitIds, S.weak, { canListen: Speech.available });
+    player = newPlayer(exercises, { title: 'Practice', practice: true });
+    render();
+  }
+  function newPlayer(exercises, meta) {
+    return { meta, queue: exercises.slice(), i: 0, focus: 5, mistakes: 0, answered: 0, correct: 0, retried: new Set(), state: 'idle', result: null, started: Date.now(), touched: new Set(), missed: new Set() };
+  }
+
+  // ── Lesson player ────────────────────────────────────────────
+  function playerView() {
+    const p = player;
+    if (p.result) return resultView(p);
+    const ex = p.queue[p.i];
+    const total = p.queue.length;
+    const root = h('div', { class: 'player' });
+    const body = h('div', { class: 'ex-body' });
+    const footer = h('footer', { class: 'ex-foot' });
+    root.append(
+      h('div', { class: 'p-top' },
+        h('button', { class: 'icon-btn', 'aria-label': 'Quit lesson', onclick: async () => { if (p.i === 0 || await ask('Quit this lesson? Your progress in it will be lost.', 'Quit', true)) { player = null; render(); } } }, '✕'),
+        h('div', { class: 'progress', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(p.i) }, h('div', { class: 'progress-fill', style: `width:${Math.round((p.i / total) * 100)}%` })),
+        h('div', { class: 'pips', role: 'img', 'aria-label': `${p.focus} of 5 focus left` }, Array.from({ length: 5 }, (_, k) => h('span', { class: 'pip' + (k < p.focus ? ' on' : '') })))),
+      body, footer);
+    drawExercise(ex, body, footer);
+    return root;
+  }
+
+  function drawExercise(ex, body, footer) {
+    const p = player;
+    const handlers = { card: exCard, mc: exMc, listen: exListen, build: exBuild, type: exType, match: exMatch };
+    const api = handlers[ex.type](ex, body);
+    // api: { check(): {ok, typo?, answer?}|null, ready(): bool, onReady(cb), auto }
+    const fb = h('div', { class: 'feedback', role: 'status', 'aria-live': 'assertive' });
+    const btn = h('button', { class: 'btn primary big', type: 'button' }, ex.type === 'card' ? 'Got it' : 'Check');
+    footer.append(fb, btn);
+    btn.disabled = ex.type !== 'card' && !(api.ready && api.ready());
+    api.onReady && api.onReady((r) => { if (p.state === 'idle') btn.disabled = !r; });
+    p.state = 'idle';
+
+    const advance = () => {
+      p.i++;
+      if (p.i >= p.queue.length) return finish();
+      render();
+    };
+    const submit = () => {
+      if (p.state === 'checked') return advance();
+      if (btn.disabled) return;
+      if (ex.type === 'card') { p.touched.add(ex.item.id); return advance(); }
+      const r = api.check();
+      if (!r) return;
+      if (r.quiet) { if (p.focus === 0) return finish(); return advance(); }
+      p.state = 'checked';
+      p.answered++;
+      footer.classList.add(r.ok ? 'good' : 'bad');
+      const item = ex.item || null;
+      if (r.ok) {
+        p.correct++; if (item && ex.type !== 'match') { store.noteRight(item.id); }
+        fb.append(h('b', r.typo ? 'Right — watch the spelling' : pick(['Correct!', 'Nice!', 'Well done!', 'Yes!'])));
+        if (r.typo) fb.append(h('span', ' It’s ' + item.tr + '.'));
+        say('Correct');
+      } else {
+        p.mistakes++; p.focus = Math.max(0, p.focus - 1);
+        if (item && ex.type !== 'match') { store.noteWrong(item.id); p.missed.add(item.id); }
+        const shown = item ? h('span', { class: 'ans' }, heSpan(item), item.kind === 'words' ? ' — ' + item.en : ' — ' + item.tr) : null;
+        fb.append(h('b', 'Not quite. '), item ? h('span', 'Answer: ') : null, shown);
+        // Give the learner a second go at what they missed, later in the same lesson.
+        if (item && !p.retried.has(item.id) && ex.type !== 'match') { p.retried.add(item.id); p.queue.push(retryOf(ex)); }
+        say('Not quite. The answer is ' + (item ? item.tr : ''));
+      }
+      if (item && ex.type !== 'match') p.touched.add(item.id);
+      if (item && E.canSpeak(item) && Speech.available && ex.type !== 'listen') setTimeout(() => Speech.say(item.speak), 150);
+      btn.textContent = 'Continue'; btn.disabled = false; btn.focus();
+      if (p.focus === 0) { btn.textContent = 'See results'; p.outOfFocus = true; }
+    };
+    btn.addEventListener('click', () => { if (p.outOfFocus && p.state === 'checked') return finish(); submit(); });
+    api.submit = submit;
+    // Keyboard: Enter checks / continues. Number keys pick options.
+    const onKey = (e) => {
+      if (!document.body.contains(btn)) { document.removeEventListener('keydown', onKey); return; }
+      const a = document.activeElement, tag = a ? a.tagName : '';
+      if (e.key === 'Enter') {
+        if (tag === 'BUTTON') return; // buttons handle Enter natively
+        e.preventDefault(); btn.click();
+      } else if (/^[1-9]$/.test(e.key) && api.pickIndex && p.state === 'idle' && tag !== 'INPUT') api.pickIndex(+e.key - 1);
+    };
+    document.addEventListener('keydown', onKey);
+  }
+  const mc = (item, dir) => ({ type: 'mc', dir, item, options: E.shuffle([item, ...E.distractors(item, dir === 'pick' ? (it) => it.he : E.label, Math.random)], Math.random) });
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  function retryOf(ex) {
+    // A fresh multiple-choice on the same item (a typing/building slip becomes an easier recognise-it question).
+    const item = ex.item;
+    return { type: 'mc', dir: ex.dir || 'show', item, options: E.shuffle([item, ...E.distractors(item, ex.dir === 'pick' ? (it) => it.he : E.label, Math.random)], Math.random) };
+  }
+
+  // Prompt wording depends on what is being asked about.
+  const askShow = (item) => ({ words: 'What does this mean?', letters: 'What is this letter called?', syllables: 'What sound does this make?' }[item.kind]);
+  const askPick = (item) => ({ words: 'Which one means', letters: 'Which letter is called', syllables: 'Which one sounds like' }[item.kind]);
+
+  function exCard(ex, body) {
+    const it = ex.item;
+    body.append(h('p', { class: 'kicker' }, it.kind === 'words' ? 'New word' : it.kind === 'letters' ? 'New letter' : 'New vowel sign'),
+      h('div', { class: 'big-card' },
+        heSpan(it, 'huge-he'),
+        it.kind === 'words' ? trSpan(it, 'tr-big') : h('span', { class: 'tr tr-big' }, it.tr),
+        h('div', { class: 'meaning' }, it.en),
+        it.note ? h('p', { class: 'note' }, it.note) : null,
+        speakBtn(it, 'labelled')));
+    if (Speech.available && E.canSpeak(it)) setTimeout(() => Speech.say(it.speak), 250);
+    return { ready: () => true };
+  }
+
+  function optionButtons(ex, body, render1, onSelect) {
+    let sel = -1; const btns = [];
+    const list = h('div', { class: 'options', role: 'radiogroup' });
+    ex.options.forEach((o, i) => {
+      const b = h('button', { class: 'opt', type: 'button', role: 'radio', 'aria-checked': 'false', onclick: () => choose(i) }, h('span', { class: 'opt-k', 'aria-hidden': 'true' }, String(i + 1)), render1(o));
+      btns.push(b); list.append(b);
+    });
+    let readyCb = null;
+    function choose(i) {
+      if (player.state !== 'idle') return;
+      sel = i; btns.forEach((b, k) => { b.classList.toggle('sel', k === i); b.setAttribute('aria-checked', String(k === i)); });
+      onSelect && onSelect(ex.options[i]); readyCb && readyCb(true);
+    }
+    body.append(list);
+    return {
+      pickIndex: (i) => { if (i < ex.options.length) choose(i); },
+      ready: () => sel >= 0,
+      onReady: (cb) => { readyCb = cb; },
+      check() {
+        const ok = ex.options[sel].id === ex.item.id;
+        btns.forEach((b, k) => { if (ex.options[k].id === ex.item.id) b.classList.add('right'); else if (k === sel) b.classList.add('wrong'); b.disabled = true; });
+        return { ok };
+      }
+    };
+  }
+
+  function exMc(ex, body) {
+    const it = ex.item;
+    if (ex.dir === 'show') {
+      body.append(h('p', { class: 'kicker' }, askShow(it)), h('div', { class: 'prompt-card' }, heSpan(it, 'huge-he'), it.kind === 'words' ? trSpan(it, 'tr-big') : null, speakBtn(it)));
+      return optionButtons(ex, body, (o) => h('span', { class: 'opt-t' }, E.label(o)));
+    }
+    body.append(h('p', { class: 'kicker' }, askPick(it)), h('div', { class: 'prompt-card' }, h('span', { class: 'prompt-en' }, '“' + E.label(it) + '”')));
+    return optionButtons(ex, body, (o) => h('span', { class: 'opt-t he-opt' }, heSpan(o, 'opt-he'), o.kind === 'words' ? trSpan(o, 'opt-tr') : null));
+  }
+
+  function exListen(ex, body) {
+    const it = ex.item;
+    body.append(h('p', { class: 'kicker' }, 'Tap what you hear'),
+      h('div', { class: 'prompt-card' }, h('button', { class: 'listen-btn', type: 'button', 'aria-label': 'Play the audio', onclick: () => Speech.say(it.speak) }, '🔊'),
+        h('button', { class: 'link', type: 'button', onclick: () => Speech.say(it.speak, 0.7) }, '🐢 Slower'),
+        h('button', { class: 'link', type: 'button', onclick: () => { player.queue[player.i] = mc(it, 'show'); render(); } }, 'Can’t listen now? Show me the word')));
+    setTimeout(() => Speech.say(it.speak), 250);
+    return optionButtons(ex, body, (o) => h('span', { class: 'opt-t he-opt' }, heSpan(o, 'opt-he'), trSpan(o, 'opt-tr')));
+  }
+
+  function exBuild(ex, body) {
+    const it = ex.item;
+    const answer = []; // bank keys, in order
+    const bankEl = h('div', { class: 'bank', dir: 'rtl' });
+    const ansEl = h('div', { class: 'answer-line', dir: 'rtl', 'aria-label': 'Your sentence' });
+    let readyCb = null;
+    const tile = (t, inAnswer) => h('button', { class: 'word-tile he', lang: 'he', type: 'button', onclick: () => { if (player.state !== 'idle') return; if (inAnswer) answer.splice(answer.indexOf(t.key), 1); else answer.push(t.key); draw(); readyCb && readyCb(answer.length > 0); } }, S.settings.nikud ? t.text : E.stripNikud(t.text));
+    function draw() {
+      ansEl.textContent = ''; bankEl.textContent = '';
+      answer.forEach((k) => ansEl.append(tile(ex.bank.find((b) => b.key === k), true)));
+      ex.bank.filter((b) => !answer.includes(b.key)).forEach((b) => bankEl.append(tile(b, false)));
+    }
+    draw();
+    body.append(h('p', { class: 'kicker' }, 'Build this in Hebrew'), h('div', { class: 'prompt-card' }, h('span', { class: 'prompt-en' }, '“' + it.en + '”')), ansEl, bankEl,
+      h('p', { class: 'hint' }, 'Tip: Hebrew reads right to left — your first word goes on the right.'));
+    return {
+      ready: () => answer.length > 0,
+      onReady: (cb) => { readyCb = cb; },
+      check() {
+        const got = answer.map((k) => ex.bank.find((b) => b.key === k).text);
+        const ok = got.length === ex.tokens.length && got.every((t, i) => t === ex.tokens[i]);
+        ansEl.classList.add(ok ? 'right' : 'wrong');
+        return { ok };
+      }
+    };
+  }
+
+  const HE_KEYS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט', 'י', 'כ', 'ך', 'ל', 'מ', 'ם', 'נ', 'ן', 'ס', 'ע', 'פ', 'ף', 'צ', 'ץ', 'ק', 'ר', 'ש', 'ת'];
+  function exType(ex, body) {
+    const it = ex.item;
+    const words = it.kind === 'words';
+    const input = h('input', { class: 'type-in', type: 'text', autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', 'aria-label': 'Your answer', dir: 'auto', placeholder: words ? 'Hebrew letters or transliteration' : 'Type it in English letters' });
+    let readyCb = null;
+    input.addEventListener('input', () => readyCb && readyCb(input.value.trim().length > 0));
+    const kb = words ? h('div', { class: 'kbd', dir: 'rtl' }, HE_KEYS.map((k) => h('button', { type: 'button', class: 'key he', lang: 'he', tabindex: '-1', onclick: () => { input.value += k; input.focus(); input.dispatchEvent(new Event('input')); } }, k)),
+      h('button', { type: 'button', class: 'key wide', tabindex: '-1', onclick: () => { input.value += ' '; input.focus(); input.dispatchEvent(new Event('input')); } }, 'space'),
+      h('button', { type: 'button', class: 'key wide', tabindex: '-1', 'aria-label': 'Backspace', onclick: () => { input.value = input.value.slice(0, -1); input.focus(); input.dispatchEvent(new Event('input')); } }, '⌫')) : null;
+    const showKb = words ? h('button', { class: 'link', type: 'button', onclick: () => { kb.hidden = !kb.hidden; } }, '⌨️ Hebrew keyboard') : null;
+    if (kb) kb.hidden = true;
+    body.append(
+      h('p', { class: 'kicker' }, words ? 'Write this in Hebrew' : it.kind === 'letters' ? 'What is this letter called?' : 'What sound does this make?'),
+      h('div', { class: 'prompt-card' }, words ? h('span', { class: 'prompt-en' }, '“' + it.en + '”') : heSpan(it, 'huge-he')),
+      input, showKb, kb);
+    if (words) body.append(h('p', { class: 'hint' }, 'Type Hebrew letters (vowel points not needed) or the sound in English letters, like “toda”.'));
+    setTimeout(() => input.focus(), 50);
+    return {
+      ready: () => false,
+      onReady: (cb) => { readyCb = cb; },
+      check() { const r = E.checkTyped(it, input.value); input.disabled = true; input.classList.add(r.ok ? 'right' : 'wrong'); return r; }
+    };
+  }
+
+  function exMatch(ex, body) {
+    const left = ex.items, right = ex.right;
+    let selL = null, matched = 0, wrong = 0; const done = new Set();
+    let readyCb = null;
+    const lb = left.map((it) => h('button', { class: 'pair he-pair', type: 'button', onclick: () => pickSide('L', it, lb[left.indexOf(it)]) }, heSpan(it, 'pair-he'), it.kind === 'words' ? trSpan(it, 'opt-tr') : null));
+    const rb = right.map((it) => h('button', { class: 'pair', type: 'button', onclick: () => pickSide('R', it, rb[right.indexOf(it)]) }, E.label(it)));
+    function pickSide(side, it, el) {
+      if (player.state !== 'idle' || done.has(it.id)) return;
+      if (side === 'L') { lb.forEach((b) => b.classList.remove('sel')); selL = { it, el }; el.classList.add('sel'); return; }
+      if (!selL) { el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 300); return; }
+      if (selL.it.id === it.id) {
+        done.add(it.id); matched++; selL.el.classList.remove('sel'); selL.el.classList.add('right'); el.classList.add('right'); selL.el.disabled = el.disabled = true; selL = null;
+        if (matched === left.length) readyCb && readyCb(true);
+      } else {
+        wrong++; player.mistakes++; player.focus = Math.max(0, player.focus - 1); store.noteWrong(selL.it.id); player.missed.add(selL.it.id);
+        el.classList.add('wrong'); setTimeout(() => el.classList.remove('wrong'), 450);
+        const on = [...document.querySelectorAll('.pip.on')]; if (on.length) on[on.length - 1].classList.remove('on');
+        if (player.focus === 0) { player.outOfFocus = true; readyCb && readyCb(true); }
+      }
+    }
+    body.append(h('p', { class: 'kicker' }, 'Match the pairs'), h('div', { class: 'match' }, h('div', { class: 'col' }, lb), h('div', { class: 'col' }, rb)));
+    return {
+      ready: () => false,
+      onReady: (cb) => { readyCb = cb; },
+      // Mistakes were already counted as they happened, so the final check is always "ok".
+      check() { left.forEach((it) => player.touched.add(it.id)); return { ok: true, match: true, quiet: true }; }
+    };
+  }
+
+  // ── Finishing ────────────────────────────────────────────────
+  function finish() {
+    const p = player;
+    const failed = p.focus === 0;
+    const m = p.meta;
+    const stars = failed ? 0 : E.starsFor(p.mistakes);
+    let xp = 0;
+    if (!failed) {
+      if (m.practice) xp = 5 + (stars === 3 ? 3 : 0);
+      else {
+        xp = E.xpFor(m.step, stars);
+        store.recordStep(m.key, stars);
+        store.markSeen(m.unit.items.filter((it) => m.step === 'cp' || m.unit.parts[m.step].includes(it)).map((it) => it.id));
+      }
+      store.addXp(xp);
+    }
+    store.save();
+    const acc = p.answered ? Math.round((p.correct / p.answered) * 100) : 100;
+    p.result = { failed, stars, xp, acc, secs: Math.round((Date.now() - p.started) / 1000) };
+    render();
+  }
+
+  function resultView(p) {
+    const r = p.result, m = p.meta;
+    const learned = (m.practice ? [] : (m.step === 'cp' ? m.unit.items : m.unit.parts[m.step]));
+    const missed = [...p.missed].map((id) => E.ITEM_BY_ID[id]).filter(Boolean);
+    const next = !m.practice && !r.failed && nextStepAfter(m.unit, m.step);
+    const metGoal = store.today() >= S.settings.dailyGoal && store.today() - r.xp < S.settings.dailyGoal;
+    return h('div', { class: 'player result' },
+      h('div', { class: 'result-body' },
+        r.failed
+          ? [h('div', { class: 'big-emoji', 'aria-hidden': 'true' }, '😮‍💨'), h('h1', 'Out of focus'), h('p', 'Too many slips this time — that’s normal! Have another go; the words will stick.')]
+          : [h('div', { class: 'stars', 'aria-label': r.stars + ' of 3 stars' }, [1, 2, 3].map((n) => h('span', { class: 'star' + (n <= r.stars ? ' on' : '') }, '★'))),
+            h('h1', m.practice ? 'Practice complete' : m.step === 'cp' ? 'Checkpoint passed!' : 'Lesson complete!'), h('p', { class: 'xp' }, '+' + r.xp + ' XP')],
+        metGoal ? h('p', { class: 'goal-hit' }, '🔥 Daily goal reached! Streak: ' + store.streak() + (store.streak() === 1 ? ' day' : ' days')) : null,
+        h('div', { class: 'stats-grid small' }, h('div', { class: 'stat' }, h('b', r.acc + '%'), h('span', 'accuracy')), h('div', { class: 'stat' }, h('b', p.mistakes), h('span', 'mistakes')), h('div', { class: 'stat' }, h('b', Math.max(1, Math.round(r.secs / 60)) + ' min'), h('span', 'time'))),
+        !r.failed && learned.length ? h('section', { class: 'recap' }, h('h2', 'In this lesson'), h('ul', learned.map((it) => h('li', heSpan(it), h('span', { class: 'recap-m' }, (it.kind === 'words' ? '' : it.tr + ' · ') + it.en))))) : null,
+        missed.length ? h('section', { class: 'recap' }, h('h2', 'Worth another look'), h('ul', missed.map((it) => h('li', heSpan(it), h('span', { class: 'recap-m' }, it.tr + ' · ' + it.en))))) : null),
+      h('footer', { class: 'ex-foot result-foot' },
+        r.failed ? h('button', { class: 'btn primary big', onclick: () => { restart(m); } }, 'Try again') : next ? h('button', { class: 'btn primary big', onclick: () => { player = null; startStep(next.unit, next.step); } }, 'Next: ' + next.label) : null,
+        h('button', { class: 'btn big', onclick: () => { player = null; render(); } }, m.practice || !next || r.failed ? 'Back to path' : 'Back to path')));
+  }
+  function restart(m) { player = null; if (m.practice) { const ids = E.UNITS.filter((u) => u.items.some((it) => S.seen[it.id])).map((u) => u.id); startPractice(ids); } else startStep(m.unit, m.step); }
+  function nextStepAfter(unit, step) {
+    const order = [0, 1, 'cp'], i = order.indexOf(step);
+    if (i < 2) return { unit, step: order[i + 1], label: order[i + 1] === 'cp' ? 'Checkpoint' : 'Lesson ' + (order[i + 1] + 1) };
+    const nu = E.UNITS[unit.index + 1];
+    return nu ? { unit: nu, step: 0, label: nu.title } : null;
+  }
+
+  // Test hook (used by the browser tests, harmless in production).
+  window.__ivrit = { store, E, go, startStep, startPractice, get player() { return player; }, Speech };
+  document.addEventListener('visibilitychange', () => {});
+  render();
+})();
+
+</script>
+</body>
+</html>
