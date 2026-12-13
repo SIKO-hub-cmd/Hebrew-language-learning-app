@@ -1,0 +1,11 @@
+{
+  "name": "ivrit-learn-hebrew",
+  "version": "1.0.0",
+  "description": "Ivrit — short Hebrew lessons from the Alef-Bet to advanced (A1–C2). Static, offline, no dependencies.",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test \"test/*.test.js\""
+  }
+}

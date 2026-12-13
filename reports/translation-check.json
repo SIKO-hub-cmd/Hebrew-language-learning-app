@@ -1,0 +1,3023 @@
+{
+ "checked": 390,
+ "languages": [
+  "en",
+  "de",
+  "es",
+  "fr",
+  "pt",
+  "ru"
+ ],
+ "flagged": [
+  {
+   "lang": "en",
+   "id": "a1:7",
+   "he": "סליחה",
+   "ours": "Sorry; excuse me",
+   "google": "forgiveness"
+  },
+  {
+   "lang": "en",
+   "id": "a1:9",
+   "he": "להתראות",
+   "ours": "See you; goodbye",
+   "google": "To show off"
+  },
+  {
+   "lang": "en",
+   "id": "a2:8",
+   "he": "נעים מאוד.",
+   "ours": "Nice to meet you.",
+   "google": "Very pleasant."
+  },
+  {
+   "lang": "en",
+   "id": "a4:0",
+   "he": "אמא",
+   "ours": "mum",
+   "google": "mother"
+  },
+  {
+   "lang": "en",
+   "id": "a4:1",
+   "he": "אבא",
+   "ours": "dad",
+   "google": "father"
+  },
+  {
+   "lang": "en",
+   "id": "a5:6",
+   "he": "שדה תעופה",
+   "ours": "airport",
+   "google": "Aviation field"
+  },
+  {
+   "lang": "en",
+   "id": "b1:5",
+   "he": "מדה",
+   "ours": "size",
+   "google": "footage"
+  },
+  {
+   "lang": "en",
+   "id": "b1:7",
+   "he": "קפה",
+   "ours": "checkout; cash desk",
+   "google": "coffee"
+  },
+  {
+   "lang": "en",
+   "id": "b1:8",
+   "he": "מבצע",
+   "ours": "sale; special offer",
+   "google": "operation"
+  },
+  {
+   "lang": "en",
+   "id": "b2:1",
+   "he": "ארוחת בקר",
+   "ours": "breakfast",
+   "google": "Morning rest"
+  },
+  {
+   "lang": "en",
+   "id": "b3:0",
+   "he": "מזג אוויר",
+   "ours": "weather",
+   "google": "Air conditioning"
+  },
+  {
+   "lang": "en",
+   "id": "b3:6",
+   "he": "חרף",
+   "ours": "winter",
+   "google": "despite"
+  },
+  {
+   "lang": "en",
+   "id": "b4:6",
+   "he": "כואב לי הראש.",
+   "ours": "I have a headache.",
+   "google": "My head hurts."
+  },
+  {
+   "lang": "en",
+   "id": "b4:8",
+   "he": "תרופה",
+   "ours": "medicine",
+   "google": "drug"
+  },
+  {
+   "lang": "en",
+   "id": "c2:6",
+   "he": "חופשה",
+   "ours": "holiday; vacation",
+   "google": "freedom"
+  },
+  {
+   "lang": "en",
+   "id": "c3:8",
+   "he": "נמאס לי.",
+   "ours": "I’m fed up.",
+   "google": "I'm tired."
+  },
+  {
+   "lang": "en",
+   "id": "c4:7",
+   "he": "כתבה",
+   "ours": "article; news report",
+   "google": "story"
+  },
+  {
+   "lang": "en",
+   "id": "c5:1",
+   "he": "בכיף",
+   "ours": "gladly; with pleasure",
+   "google": "Have fun"
+  },
+  {
+   "lang": "en",
+   "id": "c6:5",
+   "he": "אני אוהב לרוץ.",
+   "ours": "I love running. (a man speaking)",
+   "google": "I like to run."
+  },
+  {
+   "lang": "en",
+   "id": "c6:7",
+   "he": "חוף הים",
+   "ours": "the beach",
+   "google": "seaside"
+  },
+  {
+   "lang": "en",
+   "id": "d2:3",
+   "he": "לעומת זאת",
+   "ours": "by contrast",
+   "google": "On the other hand"
+  },
+  {
+   "lang": "en",
+   "id": "d4:2",
+   "he": "יום כיפור",
+   "ours": "Day of Atonement",
+   "google": "Yom Kippur"
+  },
+  {
+   "lang": "en",
+   "id": "d4:4",
+   "he": "חנוכה",
+   "ours": "Hanukkah",
+   "google": "inauguration"
+  },
+  {
+   "lang": "en",
+   "id": "d4:5",
+   "he": "סופגנייה",
+   "ours": "jelly doughnut",
+   "google": "Donut"
+  },
+  {
+   "lang": "en",
+   "id": "e1:0",
+   "he": "אולי",
+   "ours": "maybe",
+   "google": "perhaps"
+  },
+  {
+   "lang": "en",
+   "id": "e1:8",
+   "he": "אם אפשר לומר כך",
+   "ours": "if one can put it that way",
+   "google": "If I may say so"
+  },
+  {
+   "lang": "en",
+   "id": "e2:2",
+   "he": "בכבוד רב",
+   "ours": "Yours sincerely",
+   "google": "With great respect"
+  },
+  {
+   "lang": "en",
+   "id": "e2:5",
+   "he": "אודה לכם על תשובתכם.",
+   "ours": "I would be grateful for your reply.",
+   "google": "Thank you for your response."
+  },
+  {
+   "lang": "en",
+   "id": "f1:3",
+   "he": "על הפנים",
+   "ours": "awful",
+   "google": "On the face"
+  },
+  {
+   "lang": "en",
+   "id": "f1:4",
+   "he": "חבל על הזמן",
+   "ours": "amazing; top quality",
+   "google": "A waste of time"
+  },
+  {
+   "lang": "en",
+   "id": "f1:5",
+   "he": "לשבור את הראש",
+   "ours": "to rack one’s brain",
+   "google": "To break your head"
+  },
+  {
+   "lang": "en",
+   "id": "f1:6",
+   "he": "ירד לי האסימון",
+   "ours": "the penny dropped",
+   "google": "I lost my token."
+  },
+  {
+   "lang": "en",
+   "id": "f1:7",
+   "he": "אין לי כוח",
+   "ours": "I can’t be bothered",
+   "google": "I have no strength."
+  },
+  {
+   "lang": "en",
+   "id": "f1:8",
+   "he": "דווקא",
+   "ours": "specifically; on purpose; actually",
+   "google": "Exactly"
+  },
+  {
+   "lang": "en",
+   "id": "f1:9",
+   "he": "תכלס",
+   "ours": "to be frank; bottom line",
+   "google": "All right."
+  },
+  {
+   "lang": "en",
+   "id": "f2:0",
+   "he": "בראשית",
+   "ours": "in the beginning",
+   "google": "Genesis"
+  },
+  {
+   "lang": "en",
+   "id": "f2:4",
+   "he": "עין תחת עין",
+   "ours": "an eye for an eye",
+   "google": "tit for tat"
+  },
+  {
+   "lang": "en",
+   "id": "f2:8",
+   "he": "דרך ארץ",
+   "ours": "good manners; decency",
+   "google": "Derech Eretz"
+  },
+  {
+   "lang": "en",
+   "id": "f2:9",
+   "he": "תיקון עולם",
+   "ours": "repairing the world",
+   "google": "Tikun Olam (Repair of the World)"
+  },
+  {
+   "lang": "en",
+   "id": "f3:6",
+   "he": "אין זה מובן מאליו.",
+   "ours": "That is not self-evident.",
+   "google": "This is not obvious."
+  },
+  {
+   "lang": "en",
+   "id": "wk1:2",
+   "he": "צות",
+   "ours": "team",
+   "google": "crew"
+  },
+  {
+   "lang": "en",
+   "id": "wk2:3",
+   "he": "משרה",
+   "ours": "position; post",
+   "google": "job"
+  },
+  {
+   "lang": "en",
+   "id": "wk2:7",
+   "he": "שכר",
+   "ours": "pay; salary",
+   "google": "wage"
+  },
+  {
+   "lang": "en",
+   "id": "fm1:7",
+   "he": "אני מתגעגע אליך.",
+   "ours": "I miss you. (a man to a man)",
+   "google": "I am stuttering to you."
+  },
+  {
+   "lang": "en",
+   "id": "fa1:2",
+   "he": "אמן",
+   "ours": "amen",
+   "google": "artist"
+  },
+  {
+   "lang": "en",
+   "id": "fa1:6",
+   "he": "נרות שבת",
+   "ours": "Shabbat candles",
+   "google": "Sabbath lights"
+  },
+  {
+   "lang": "en",
+   "id": "fa1:8",
+   "he": "חלה",
+   "ours": "challah",
+   "google": "Sick"
+  },
+  {
+   "lang": "en",
+   "id": "fa1:9",
+   "he": "קדוש",
+   "ours": "kiddush; the blessing over wine",
+   "google": "holy"
+  },
+  {
+   "lang": "en",
+   "id": "fa2:3",
+   "he": "פרשה",
+   "ours": "weekly Torah portion",
+   "google": "affair"
+  },
+  {
+   "lang": "en",
+   "id": "fa2:6",
+   "he": "בניין",
+   "ours": "verb pattern",
+   "google": "Building"
+  },
+  {
+   "lang": "en",
+   "id": "fa2:8",
+   "he": "פירוש",
+   "ours": "commentary; explanation",
+   "google": "Interpretation"
+  },
+  {
+   "lang": "en",
+   "id": "mv1:7",
+   "he": "תור",
+   "ours": "queue; appointment",
+   "google": "turn"
+  },
+  {
+   "lang": "en",
+   "id": "mv2:0",
+   "he": "אולפן",
+   "ours": "intensive Hebrew course",
+   "google": "studio"
+  },
+  {
+   "lang": "en",
+   "id": "mv2:1",
+   "he": "עולה חדש",
+   "ours": "new immigrant (male)",
+   "google": "newcomer"
+  },
+  {
+   "lang": "en",
+   "id": "cu1:6",
+   "he": "כתוביות",
+   "ours": "subtitles",
+   "google": "Writings"
+  },
+  {
+   "lang": "en",
+   "id": "cu1:8",
+   "he": "הופעה",
+   "ours": "concert; performance",
+   "google": "appearance"
+  },
+  {
+   "lang": "en",
+   "id": "cu2:5",
+   "he": "דוגרי",
+   "ours": "straight talk",
+   "google": "forthright"
+  },
+  {
+   "lang": "en",
+   "id": "cu2:6",
+   "he": "חוצפה",
+   "ours": "chutzpah; audacity",
+   "google": "gall"
+  },
+  {
+   "lang": "en",
+   "id": "cu2:8",
+   "he": "לא נורא.",
+   "ours": "No big deal.",
+   "google": "Not bad."
+  },
+  {
+   "lang": "de",
+   "id": "a1:7",
+   "he": "סליחה",
+   "ours": "Entschuldigung",
+   "google": "Vergebung"
+  },
+  {
+   "lang": "de",
+   "id": "a1:9",
+   "he": "להתראות",
+   "ours": "Bis dann; auf Wiedersehen",
+   "google": "Um anzugeben"
+  },
+  {
+   "lang": "de",
+   "id": "a2:8",
+   "he": "נעים מאוד.",
+   "ours": "Freut mich.",
+   "google": "Sehr angenehm."
+  },
+  {
+   "lang": "de",
+   "id": "a4:0",
+   "he": "אמא",
+   "ours": "Mama",
+   "google": "Mutter"
+  },
+  {
+   "lang": "de",
+   "id": "a4:1",
+   "he": "אבא",
+   "ours": "Papa",
+   "google": "Vater"
+  },
+  {
+   "lang": "de",
+   "id": "a5:0",
+   "he": "איפה התחנה?",
+   "ours": "Wo ist der Bahnhof?",
+   "google": "Wo befinden sich die Parkplätze?"
+  },
+  {
+   "lang": "de",
+   "id": "a5:6",
+   "he": "שדה תעופה",
+   "ours": "Flughafen",
+   "google": "Luftfahrtbereich"
+  },
+  {
+   "lang": "de",
+   "id": "b1:5",
+   "he": "מדה",
+   "ours": "Größe",
+   "google": "Filmmaterial"
+  },
+  {
+   "lang": "de",
+   "id": "b1:7",
+   "he": "קפה",
+   "ours": "Kasse",
+   "google": "Kaffee"
+  },
+  {
+   "lang": "de",
+   "id": "b1:8",
+   "he": "מבצע",
+   "ours": "Angebot; Sonderaktion",
+   "google": "Betrieb"
+  },
+  {
+   "lang": "de",
+   "id": "b2:1",
+   "he": "ארוחת בקר",
+   "ours": "Frühstück",
+   "google": "Morgenruhe"
+  },
+  {
+   "lang": "de",
+   "id": "b3:0",
+   "he": "מזג אוויר",
+   "ours": "Wetter",
+   "google": "Klimaanlage"
+  },
+  {
+   "lang": "de",
+   "id": "b3:6",
+   "he": "חרף",
+   "ours": "Winter",
+   "google": "trotz"
+  },
+  {
+   "lang": "de",
+   "id": "b4:6",
+   "he": "כואב לי הראש.",
+   "ours": "Ich habe Kopfschmerzen.",
+   "google": "Mir tut der Kopf weh."
+  },
+  {
+   "lang": "de",
+   "id": "b4:8",
+   "he": "תרופה",
+   "ours": "Medikament",
+   "google": "Arzneimittel"
+  },
+  {
+   "lang": "de",
+   "id": "c1:9",
+   "he": "קורות חיים",
+   "ours": "Lebenslauf",
+   "google": "wieder aufnehmen"
+  },
+  {
+   "lang": "de",
+   "id": "c2:5",
+   "he": "תחנה מרכזית",
+   "ours": "zentraler Busbahnhof",
+   "google": "Hauptbahnhof"
+  },
+  {
+   "lang": "de",
+   "id": "c2:6",
+   "he": "חופשה",
+   "ours": "Urlaub; Ferien",
+   "google": "Freiheit"
+  },
+  {
+   "lang": "de",
+   "id": "c3:5",
+   "he": "אני מסכים.",
+   "ours": "Ich bin einverstanden. (ein Mann spricht)",
+   "google": "Ich stimme zu."
+  },
+  {
+   "lang": "de",
+   "id": "c3:8",
+   "he": "נמאס לי.",
+   "ours": "Ich habe die Nase voll.",
+   "google": "Ich bin müde."
+  },
+  {
+   "lang": "de",
+   "id": "c3:9",
+   "he": "אכפת לי.",
+   "ours": "Es ist mir wichtig.",
+   "google": "Ich kümmere mich."
+  },
+  {
+   "lang": "de",
+   "id": "c4:7",
+   "he": "כתבה",
+   "ours": "Artikel; Bericht",
+   "google": "Geschichte"
+  },
+  {
+   "lang": "de",
+   "id": "c5:1",
+   "he": "בכיף",
+   "ours": "gern; mit Vergnügen",
+   "google": "Viel Spaß"
+  },
+  {
+   "lang": "de",
+   "id": "c6:7",
+   "he": "חוף הים",
+   "ours": "der Strand",
+   "google": "Küste"
+  },
+  {
+   "lang": "de",
+   "id": "d1:0",
+   "he": "חברה",
+   "ours": "Gesellschaft; Firma",
+   "google": "Unternehmen"
+  },
+  {
+   "lang": "de",
+   "id": "d2:2",
+   "he": "בנוסף",
+   "ours": "außerdem",
+   "google": "Zusätzlich"
+  },
+  {
+   "lang": "de",
+   "id": "d2:3",
+   "he": "לעומת זאת",
+   "ours": "im Gegensatz dazu",
+   "google": "Auf der anderen Seite"
+  },
+  {
+   "lang": "de",
+   "id": "d2:8",
+   "he": "צריך להוכיח את זה.",
+   "ours": "Das muss bewiesen werden.",
+   "google": "Du musst es beweisen."
+  },
+  {
+   "lang": "de",
+   "id": "d2:9",
+   "he": "לסיכום",
+   "ours": "zusammenfassend",
+   "google": "Abschließend"
+  },
+  {
+   "lang": "de",
+   "id": "d3:0",
+   "he": "ישיבה",
+   "ours": "Besprechung",
+   "google": "treffen"
+  },
+  {
+   "lang": "de",
+   "id": "d3:5",
+   "he": "מועד אחרון",
+   "ours": "Abgabetermin; Deadline",
+   "google": "Frist"
+  },
+  {
+   "lang": "de",
+   "id": "d4:0",
+   "he": "שבת",
+   "ours": "Schabbat; Samstag",
+   "google": "Sabbat"
+  },
+  {
+   "lang": "de",
+   "id": "d4:2",
+   "he": "יום כיפור",
+   "ours": "Versöhnungstag (Jom Kippur)",
+   "google": "Jom Kippur"
+  },
+  {
+   "lang": "de",
+   "id": "d4:3",
+   "he": "פסח",
+   "ours": "Pessach",
+   "google": "Passah"
+  },
+  {
+   "lang": "de",
+   "id": "d4:4",
+   "he": "חנוכה",
+   "ours": "Chanukka",
+   "google": "Amtseinführung"
+  },
+  {
+   "lang": "de",
+   "id": "d4:5",
+   "he": "סופגנייה",
+   "ours": "Berliner (Krapfen mit Marmelade)",
+   "google": "Krapfen"
+  },
+  {
+   "lang": "de",
+   "id": "e1:2",
+   "he": "בהחלט",
+   "ours": "auf jeden Fall",
+   "google": "definitiv"
+  },
+  {
+   "lang": "de",
+   "id": "e2:1",
+   "he": "הנדון",
+   "ours": "Betreff:; die vorliegende Angelegenheit",
+   "google": "Das Thema"
+  },
+  {
+   "lang": "de",
+   "id": "e2:2",
+   "he": "בכבוד רב",
+   "ours": "Mit freundlichen Grüßen",
+   "google": "Mit großem Respekt"
+  },
+  {
+   "lang": "de",
+   "id": "e3:6",
+   "he": "אלמלא",
+   "ours": "wäre nicht … gewesen",
+   "google": "wenn es nicht"
+  },
+  {
+   "lang": "de",
+   "id": "f1:0",
+   "he": "סבבה",
+   "ours": "cool; passt; okay",
+   "google": "Gut"
+  },
+  {
+   "lang": "de",
+   "id": "f1:3",
+   "he": "על הפנים",
+   "ours": "furchtbar; mies",
+   "google": "Im Gesicht"
+  },
+  {
+   "lang": "de",
+   "id": "f1:4",
+   "he": "חבל על הזמן",
+   "ours": "genial; spitze",
+   "google": "Zeitverschwendung"
+  },
+  {
+   "lang": "de",
+   "id": "f1:6",
+   "he": "ירד לי האסימון",
+   "ours": "der Groschen ist gefallen",
+   "google": "Ich habe meine Wertmarke verloren."
+  },
+  {
+   "lang": "de",
+   "id": "f1:8",
+   "he": "דווקא",
+   "ours": "gerade; absichtlich; eigentlich",
+   "google": "genau"
+  },
+  {
+   "lang": "de",
+   "id": "f1:9",
+   "he": "תכלס",
+   "ours": "unterm Strich; mal ehrlich",
+   "google": "In Ordnung."
+  },
+  {
+   "lang": "de",
+   "id": "f2:0",
+   "he": "בראשית",
+   "ours": "im Anfang",
+   "google": "Genesis"
+  },
+  {
+   "lang": "de",
+   "id": "f2:4",
+   "he": "עין תחת עין",
+   "ours": "Auge um Auge",
+   "google": "wie du mir so ich dir"
+  },
+  {
+   "lang": "de",
+   "id": "f2:8",
+   "he": "דרך ארץ",
+   "ours": "Anstand; gute Manieren",
+   "google": "Derech Eretz"
+  },
+  {
+   "lang": "de",
+   "id": "f2:9",
+   "he": "תיקון עולם",
+   "ours": "die Welt verbessern (Tikkun Olam)",
+   "google": "Tikun Olam (Reparatur der Welt)"
+  },
+  {
+   "lang": "de",
+   "id": "f3:6",
+   "he": "אין זה מובן מאליו.",
+   "ours": "Das ist nicht selbstverständlich.",
+   "google": "Das ist nicht offensichtlich."
+  },
+  {
+   "lang": "de",
+   "id": "tr1:3",
+   "he": "אני אבוד.",
+   "ours": "Ich habe mich verlaufen. (ein Mann spricht)",
+   "google": "Ich bin verloren."
+  },
+  {
+   "lang": "de",
+   "id": "wk1:2",
+   "he": "צות",
+   "ours": "Team",
+   "google": "Crew"
+  },
+  {
+   "lang": "de",
+   "id": "wk1:5",
+   "he": "פגישה",
+   "ours": "Meeting",
+   "google": "treffen"
+  },
+  {
+   "lang": "de",
+   "id": "wk1:6",
+   "he": "שעות עבודה",
+   "ours": "Arbeitszeiten",
+   "google": "Geschäftszeiten"
+  },
+  {
+   "lang": "de",
+   "id": "wk2:1",
+   "he": "מכתב מקדים",
+   "ours": "Anschreiben",
+   "google": "Motivationsschreiben"
+  },
+  {
+   "lang": "de",
+   "id": "wk2:3",
+   "he": "משרה",
+   "ours": "Stelle; Position",
+   "google": "Arbeit"
+  },
+  {
+   "lang": "de",
+   "id": "wk2:7",
+   "he": "שכר",
+   "ours": "Gehalt; Bezahlung",
+   "google": "Lohn"
+  },
+  {
+   "lang": "de",
+   "id": "fm1:0",
+   "he": "סבא",
+   "ours": "Opa",
+   "google": "Großvater"
+  },
+  {
+   "lang": "de",
+   "id": "fm1:1",
+   "he": "סבתא",
+   "ours": "Oma",
+   "google": "Großmutter"
+  },
+  {
+   "lang": "de",
+   "id": "fm1:7",
+   "he": "אני מתגעגע אליך.",
+   "ours": "Ich vermisse dich. (ein Mann zu einem Mann)",
+   "google": "Ich stottere vor Ihnen."
+  },
+  {
+   "lang": "de",
+   "id": "fm2:4",
+   "he": "מה קורה?",
+   "ours": "Wie läuft’s?",
+   "google": "Was ist los?"
+  },
+  {
+   "lang": "de",
+   "id": "fa1:2",
+   "he": "אמן",
+   "ours": "Amen",
+   "google": "Künstler"
+  },
+  {
+   "lang": "de",
+   "id": "fa1:6",
+   "he": "נרות שבת",
+   "ours": "Schabbatkerzen",
+   "google": "Sabbatlichter"
+  },
+  {
+   "lang": "de",
+   "id": "fa1:8",
+   "he": "חלה",
+   "ours": "Challa (Zopfbrot)",
+   "google": "Krank"
+  },
+  {
+   "lang": "de",
+   "id": "fa1:9",
+   "he": "קדוש",
+   "ours": "Kiddusch; der Segen über den Wein",
+   "google": "heilig"
+  },
+  {
+   "lang": "de",
+   "id": "fa2:3",
+   "he": "פרשה",
+   "ours": "Wochenabschnitt der Tora",
+   "google": "Affäre"
+  },
+  {
+   "lang": "de",
+   "id": "fa2:6",
+   "he": "בניין",
+   "ours": "Verbstamm (Binjan)",
+   "google": "Gebäude"
+  },
+  {
+   "lang": "de",
+   "id": "fa2:8",
+   "he": "פירוש",
+   "ours": "Kommentar; Auslegung",
+   "google": "Interpretation"
+  },
+  {
+   "lang": "de",
+   "id": "mv1:0",
+   "he": "תעודת זהות",
+   "ours": "Personalausweis",
+   "google": "Ausweis"
+  },
+  {
+   "lang": "de",
+   "id": "mv1:7",
+   "he": "תור",
+   "ours": "Warteschlange; Termin",
+   "google": "drehen"
+  },
+  {
+   "lang": "de",
+   "id": "mv2:0",
+   "he": "אולפן",
+   "ours": "Hebräisch-Intensivkurs",
+   "google": "Studio"
+  },
+  {
+   "lang": "de",
+   "id": "mv2:1",
+   "he": "עולה חדש",
+   "ours": "Neueinwanderer",
+   "google": "Neuling"
+  },
+  {
+   "lang": "de",
+   "id": "mv2:4",
+   "he": "ארנונה",
+   "ours": "kommunale Grundsteuer (Arnona)",
+   "google": "Vermögenssteuer"
+  },
+  {
+   "lang": "de",
+   "id": "mv2:6",
+   "he": "ביטוח לאומי",
+   "ours": "Nationalversicherung (Bituach Leumi)",
+   "google": "Sozialversicherung"
+  },
+  {
+   "lang": "de",
+   "id": "cu1:6",
+   "he": "כתוביות",
+   "ours": "Untertitel",
+   "google": "Schriften"
+  },
+  {
+   "lang": "de",
+   "id": "cu1:8",
+   "he": "הופעה",
+   "ours": "Konzert; Auftritt",
+   "google": "Aussehen"
+  },
+  {
+   "lang": "de",
+   "id": "cu2:5",
+   "he": "דוגרי",
+   "ours": "Klartext; Direktheit",
+   "google": "offen"
+  },
+  {
+   "lang": "de",
+   "id": "cu2:6",
+   "he": "חוצפה",
+   "ours": "Chuzpe; Dreistigkeit",
+   "google": "Galle"
+  },
+  {
+   "lang": "de",
+   "id": "cu2:8",
+   "he": "לא נורא.",
+   "ours": "Nicht so schlimm.",
+   "google": "Nicht schlecht."
+  },
+  {
+   "lang": "es",
+   "id": "a1:1",
+   "he": "בקר טוב",
+   "ours": "Buenos días",
+   "google": "Buen día"
+  },
+  {
+   "lang": "es",
+   "id": "a1:8",
+   "he": "מה נשמע?",
+   "ours": "¿Qué tal? ¿Cómo estás?",
+   "google": "¿Qué escuchamos?"
+  },
+  {
+   "lang": "es",
+   "id": "a1:9",
+   "he": "להתראות",
+   "ours": "Hasta luego; adiós",
+   "google": "Para presumir"
+  },
+  {
+   "lang": "es",
+   "id": "a2:8",
+   "he": "נעים מאוד.",
+   "ours": "Mucho gusto.",
+   "google": "Muy agradable."
+  },
+  {
+   "lang": "es",
+   "id": "a4:0",
+   "he": "אמא",
+   "ours": "mamá",
+   "google": "madre"
+  },
+  {
+   "lang": "es",
+   "id": "a4:1",
+   "he": "אבא",
+   "ours": "papá",
+   "google": "padre"
+  },
+  {
+   "lang": "es",
+   "id": "a5:1",
+   "he": "ימינה",
+   "ours": "a la derecha",
+   "google": "bien"
+  },
+  {
+   "lang": "es",
+   "id": "a5:3",
+   "he": "ישר",
+   "ours": "todo recto",
+   "google": "derecho"
+  },
+  {
+   "lang": "es",
+   "id": "a5:6",
+   "he": "שדה תעופה",
+   "ours": "aeropuerto",
+   "google": "campo de la aviación"
+  },
+  {
+   "lang": "es",
+   "id": "b1:3",
+   "he": "שקל",
+   "ours": "shéquel",
+   "google": "siclo"
+  },
+  {
+   "lang": "es",
+   "id": "b1:5",
+   "he": "מדה",
+   "ours": "talla",
+   "google": "imágenes"
+  },
+  {
+   "lang": "es",
+   "id": "b1:7",
+   "he": "קפה",
+   "ours": "caja (para pagar)",
+   "google": "café"
+  },
+  {
+   "lang": "es",
+   "id": "b1:8",
+   "he": "מבצע",
+   "ours": "oferta; rebajas",
+   "google": "operación"
+  },
+  {
+   "lang": "es",
+   "id": "b2:1",
+   "he": "ארוחת בקר",
+   "ours": "desayuno",
+   "google": "Descanso matutino"
+  },
+  {
+   "lang": "es",
+   "id": "b2:8",
+   "he": "כל יום",
+   "ours": "todos los días",
+   "google": "Todo el día"
+  },
+  {
+   "lang": "es",
+   "id": "b3:0",
+   "he": "מזג אוויר",
+   "ours": "el tiempo (clima)",
+   "google": "Aire acondicionado"
+  },
+  {
+   "lang": "es",
+   "id": "b3:1",
+   "he": "חם",
+   "ours": "caluroso; calor",
+   "google": "caliente"
+  },
+  {
+   "lang": "es",
+   "id": "b3:6",
+   "he": "חרף",
+   "ours": "invierno",
+   "google": "a pesar de"
+  },
+  {
+   "lang": "es",
+   "id": "b4:4",
+   "he": "רופא",
+   "ours": "médico",
+   "google": "doctor"
+  },
+  {
+   "lang": "es",
+   "id": "b4:8",
+   "he": "תרופה",
+   "ours": "medicamento",
+   "google": "droga"
+  },
+  {
+   "lang": "es",
+   "id": "b5:3",
+   "he": "בשבוע הבא",
+   "ours": "la semana que viene",
+   "google": "El sábado próximo"
+  },
+  {
+   "lang": "es",
+   "id": "c1:2",
+   "he": "מורה",
+   "ours": "profesor; profesora",
+   "google": "maestro"
+  },
+  {
+   "lang": "es",
+   "id": "c1:3",
+   "he": "סטודנט",
+   "ours": "estudiante (hombre)",
+   "google": "alumno"
+  },
+  {
+   "lang": "es",
+   "id": "c1:8",
+   "he": "משכורת",
+   "ours": "sueldo",
+   "google": "salario"
+  },
+  {
+   "lang": "es",
+   "id": "c1:9",
+   "he": "קורות חיים",
+   "ours": "currículum",
+   "google": "reanudar"
+  },
+  {
+   "lang": "es",
+   "id": "c2:6",
+   "he": "חופשה",
+   "ours": "vacaciones",
+   "google": "libertad"
+  },
+  {
+   "lang": "es",
+   "id": "c4:7",
+   "he": "כתבה",
+   "ours": "artículo; reportaje",
+   "google": "historia"
+  },
+  {
+   "lang": "es",
+   "id": "c5:1",
+   "he": "בכיף",
+   "ours": "con gusto; encantado",
+   "google": "Divertirse"
+  },
+  {
+   "lang": "es",
+   "id": "c5:2",
+   "he": "לצערי, לא אוכל.",
+   "ours": "Lo siento, no podré.",
+   "google": "Lamentablemente, no puedo."
+  },
+  {
+   "lang": "es",
+   "id": "c6:0",
+   "he": "תחביב",
+   "ours": "afición",
+   "google": "pasatiempo"
+  },
+  {
+   "lang": "es",
+   "id": "d1:0",
+   "he": "חברה",
+   "ours": "sociedad; empresa",
+   "google": "compañía"
+  },
+  {
+   "lang": "es",
+   "id": "d2:3",
+   "he": "לעומת זאת",
+   "ours": "en cambio",
+   "google": "Por otro lado"
+  },
+  {
+   "lang": "es",
+   "id": "d3:1",
+   "he": "מנהל",
+   "ours": "gerente; jefe",
+   "google": "gestión"
+  },
+  {
+   "lang": "es",
+   "id": "d4:2",
+   "he": "יום כיפור",
+   "ours": "Día del Perdón (Yom Kipur)",
+   "google": "Yom Kippur"
+  },
+  {
+   "lang": "es",
+   "id": "d4:3",
+   "he": "פסח",
+   "ours": "Pésaj (Pascua judía)",
+   "google": "Pascua"
+  },
+  {
+   "lang": "es",
+   "id": "d4:4",
+   "he": "חנוכה",
+   "ours": "Janucá",
+   "google": "inauguración"
+  },
+  {
+   "lang": "es",
+   "id": "d4:5",
+   "he": "סופגנייה",
+   "ours": "buñuelo relleno de mermelada",
+   "google": "Rosquilla"
+  },
+  {
+   "lang": "es",
+   "id": "e1:0",
+   "he": "אולי",
+   "ours": "quizás",
+   "google": "tal vez"
+  },
+  {
+   "lang": "es",
+   "id": "e2:0",
+   "he": "לכבוד",
+   "ours": "A la atención de (encabezado de una carta formal)",
+   "google": "en honor de"
+  },
+  {
+   "lang": "es",
+   "id": "e2:2",
+   "he": "בכבוד רב",
+   "ours": "Atentamente",
+   "google": "Con gran respeto"
+  },
+  {
+   "lang": "es",
+   "id": "e3:6",
+   "he": "אלמלא",
+   "ours": "de no ser por",
+   "google": "si no fuera por"
+  },
+  {
+   "lang": "es",
+   "id": "f1:3",
+   "he": "על הפנים",
+   "ours": "fatal; horrible",
+   "google": "En la cara"
+  },
+  {
+   "lang": "es",
+   "id": "f1:4",
+   "he": "חבל על הזמן",
+   "ours": "increíble; de lo mejor",
+   "google": "Una pérdida de tiempo"
+  },
+  {
+   "lang": "es",
+   "id": "f1:6",
+   "he": "ירד לי האסימון",
+   "ours": "caer en la cuenta",
+   "google": "Perdí mi ficha."
+  },
+  {
+   "lang": "es",
+   "id": "f1:8",
+   "he": "דווקא",
+   "ours": "precisamente; a propósito; en realidad",
+   "google": "Exactamente"
+  },
+  {
+   "lang": "es",
+   "id": "f1:9",
+   "he": "תכלס",
+   "ours": "en resumen; sin rodeos",
+   "google": "Está bien."
+  },
+  {
+   "lang": "es",
+   "id": "f2:0",
+   "he": "בראשית",
+   "ours": "en el principio",
+   "google": "Génesis"
+  },
+  {
+   "lang": "es",
+   "id": "f2:4",
+   "he": "עין תחת עין",
+   "ours": "ojo por ojo",
+   "google": "tal para cual"
+  },
+  {
+   "lang": "es",
+   "id": "f2:8",
+   "he": "דרך ארץ",
+   "ours": "buenos modales; decencia",
+   "google": "Derech Eretz"
+  },
+  {
+   "lang": "es",
+   "id": "f2:9",
+   "he": "תיקון עולם",
+   "ours": "reparar el mundo",
+   "google": "Tikun Olam (Reparación del Mundo)"
+  },
+  {
+   "lang": "es",
+   "id": "f3:6",
+   "he": "אין זה מובן מאליו.",
+   "ours": "Eso no es evidente.",
+   "google": "Esto no es obvio."
+  },
+  {
+   "lang": "es",
+   "id": "wk1:2",
+   "he": "צות",
+   "ours": "equipo",
+   "google": "multitud"
+  },
+  {
+   "lang": "es",
+   "id": "wk1:3",
+   "he": "מחשב",
+   "ours": "ordenador",
+   "google": "computadora"
+  },
+  {
+   "lang": "es",
+   "id": "wk1:9",
+   "he": "סליחה על האחור.",
+   "ours": "Perdón por el retraso.",
+   "google": "Pido disculpas por la demora."
+  },
+  {
+   "lang": "es",
+   "id": "wk2:3",
+   "he": "משרה",
+   "ours": "puesto",
+   "google": "trabajo"
+  },
+  {
+   "lang": "es",
+   "id": "fm1:6",
+   "he": "אני אוהב אותך.",
+   "ours": "Te quiero. (un hombre a un hombre)",
+   "google": "Te amo."
+  },
+  {
+   "lang": "es",
+   "id": "fm1:7",
+   "he": "אני מתגעגע אליך.",
+   "ours": "Te echo de menos. (un hombre a un hombre)",
+   "google": "Estoy tartamudeando al hablar contigo."
+  },
+  {
+   "lang": "es",
+   "id": "fm2:0",
+   "he": "מזל טוב!",
+   "ours": "¡Enhorabuena!",
+   "google": "¡Felicidades!"
+  },
+  {
+   "lang": "es",
+   "id": "fm2:4",
+   "he": "מה קורה?",
+   "ours": "¿Qué tal va todo?",
+   "google": "¿Qué está sucediendo?"
+  },
+  {
+   "lang": "es",
+   "id": "fa1:1",
+   "he": "ברוך",
+   "ours": "bendito",
+   "google": "bendecido"
+  },
+  {
+   "lang": "es",
+   "id": "fa1:2",
+   "he": "אמן",
+   "ours": "amén",
+   "google": "artista"
+  },
+  {
+   "lang": "es",
+   "id": "fa1:6",
+   "he": "נרות שבת",
+   "ours": "velas de Shabat",
+   "google": "luces del Sabbat"
+  },
+  {
+   "lang": "es",
+   "id": "fa1:8",
+   "he": "חלה",
+   "ours": "jalá (pan trenzado)",
+   "google": "Enfermo"
+  },
+  {
+   "lang": "es",
+   "id": "fa1:9",
+   "he": "קדוש",
+   "ours": "kidush; la bendición sobre el vino",
+   "google": "santo"
+  },
+  {
+   "lang": "es",
+   "id": "fa2:3",
+   "he": "פרשה",
+   "ours": "porción semanal de la Torá",
+   "google": "amorío"
+  },
+  {
+   "lang": "es",
+   "id": "fa2:6",
+   "he": "בניין",
+   "ours": "patrón verbal",
+   "google": "Edificio"
+  },
+  {
+   "lang": "es",
+   "id": "fa2:8",
+   "he": "פירוש",
+   "ours": "comentario; explicación",
+   "google": "Interpretación"
+  },
+  {
+   "lang": "es",
+   "id": "mv1:3",
+   "he": "דירה",
+   "ours": "piso; apartamento",
+   "google": "departamento"
+  },
+  {
+   "lang": "es",
+   "id": "mv1:6",
+   "he": "קופת חולים",
+   "ours": "mutua de salud",
+   "google": "seguro médico"
+  },
+  {
+   "lang": "es",
+   "id": "mv1:7",
+   "he": "תור",
+   "ours": "cola; cita",
+   "google": "doblar"
+  },
+  {
+   "lang": "es",
+   "id": "mv2:0",
+   "he": "אולפן",
+   "ours": "curso intensivo de hebreo",
+   "google": "estudio"
+  },
+  {
+   "lang": "es",
+   "id": "mv2:1",
+   "he": "עולה חדש",
+   "ours": "nuevo inmigrante (hombre)",
+   "google": "recién llegado"
+  },
+  {
+   "lang": "es",
+   "id": "mv2:3",
+   "he": "אשרה",
+   "ours": "visado",
+   "google": "visa"
+  },
+  {
+   "lang": "es",
+   "id": "mv2:8",
+   "he": "מה צריך להביא?",
+   "ours": "¿Qué hay que traer?",
+   "google": "¿Qué debo llevar?"
+  },
+  {
+   "lang": "es",
+   "id": "cu1:6",
+   "he": "כתוביות",
+   "ours": "subtítulos",
+   "google": "Escritos"
+  },
+  {
+   "lang": "es",
+   "id": "cu1:8",
+   "he": "הופעה",
+   "ours": "concierto; actuación",
+   "google": "apariencia"
+  },
+  {
+   "lang": "es",
+   "id": "cu2:5",
+   "he": "דוגרי",
+   "ours": "hablar sin rodeos",
+   "google": "directo"
+  },
+  {
+   "lang": "es",
+   "id": "cu2:6",
+   "he": "חוצפה",
+   "ours": "jutspá; descaro",
+   "google": "hiel"
+  },
+  {
+   "lang": "fr",
+   "id": "a1:2",
+   "he": "ערב טוב",
+   "ours": "Bonsoir",
+   "google": "Bonne soirée"
+  },
+  {
+   "lang": "fr",
+   "id": "a1:8",
+   "he": "מה נשמע?",
+   "ours": "Ça va ? Quoi de neuf ?",
+   "google": "Qu'avons-nous entendu ?"
+  },
+  {
+   "lang": "fr",
+   "id": "a1:9",
+   "he": "להתראות",
+   "ours": "À bientôt ; au revoir",
+   "google": "Pour se montrer"
+  },
+  {
+   "lang": "fr",
+   "id": "a2:6",
+   "he": "מה שמך?",
+   "ours": "Comment tu t’appelles ? (à un homme)",
+   "google": "Quel est ton nom?"
+  },
+  {
+   "lang": "fr",
+   "id": "a2:8",
+   "he": "נעים מאוד.",
+   "ours": "Enchanté.",
+   "google": "Très agréable."
+  },
+  {
+   "lang": "fr",
+   "id": "a4:0",
+   "he": "אמא",
+   "ours": "maman",
+   "google": "mère"
+  },
+  {
+   "lang": "fr",
+   "id": "a4:1",
+   "he": "אבא",
+   "ours": "papa",
+   "google": "père"
+  },
+  {
+   "lang": "fr",
+   "id": "a5:0",
+   "he": "איפה התחנה?",
+   "ours": "Où est la gare ?",
+   "google": "Où se trouve le parking ?"
+  },
+  {
+   "lang": "fr",
+   "id": "a5:5",
+   "he": "רכבת",
+   "ours": "train",
+   "google": "former"
+  },
+  {
+   "lang": "fr",
+   "id": "a5:6",
+   "he": "שדה תעופה",
+   "ours": "aéroport",
+   "google": "domaine de l'aviation"
+  },
+  {
+   "lang": "fr",
+   "id": "b1:5",
+   "he": "מדה",
+   "ours": "taille",
+   "google": "images"
+  },
+  {
+   "lang": "fr",
+   "id": "b1:7",
+   "he": "קפה",
+   "ours": "caisse",
+   "google": "café"
+  },
+  {
+   "lang": "fr",
+   "id": "b1:8",
+   "he": "מבצע",
+   "ours": "promotion ; soldes",
+   "google": "opération"
+  },
+  {
+   "lang": "fr",
+   "id": "b2:1",
+   "he": "ארוחת בקר",
+   "ours": "petit-déjeuner",
+   "google": "Repos du matin"
+  },
+  {
+   "lang": "fr",
+   "id": "b2:8",
+   "he": "כל יום",
+   "ours": "tous les jours",
+   "google": "Toute la journée"
+  },
+  {
+   "lang": "fr",
+   "id": "b3:0",
+   "he": "מזג אוויר",
+   "ours": "météo ; temps",
+   "google": "Climatisation"
+  },
+  {
+   "lang": "fr",
+   "id": "b3:6",
+   "he": "חרף",
+   "ours": "hiver",
+   "google": "malgré"
+  },
+  {
+   "lang": "fr",
+   "id": "c2:6",
+   "he": "חופשה",
+   "ours": "vacances",
+   "google": "liberté"
+  },
+  {
+   "lang": "fr",
+   "id": "c3:8",
+   "he": "נמאס לי.",
+   "ours": "J’en ai marre.",
+   "google": "Je suis fatigué."
+  },
+  {
+   "lang": "fr",
+   "id": "c3:9",
+   "he": "אכפת לי.",
+   "ours": "Ça compte pour moi.",
+   "google": "Je m'en soucie."
+  },
+  {
+   "lang": "fr",
+   "id": "c4:6",
+   "he": "חדשות",
+   "ours": "actualités ; informations",
+   "google": "nouvelles"
+  },
+  {
+   "lang": "fr",
+   "id": "c4:7",
+   "he": "כתבה",
+   "ours": "article ; reportage",
+   "google": "histoire"
+  },
+  {
+   "lang": "fr",
+   "id": "c5:1",
+   "he": "בכיף",
+   "ours": "avec plaisir",
+   "google": "Amusez-vous"
+  },
+  {
+   "lang": "fr",
+   "id": "c6:7",
+   "he": "חוף הים",
+   "ours": "la plage",
+   "google": "bord de la mer"
+  },
+  {
+   "lang": "fr",
+   "id": "d2:3",
+   "he": "לעומת זאת",
+   "ours": "en revanche",
+   "google": "D'autre part"
+  },
+  {
+   "lang": "fr",
+   "id": "d3:1",
+   "he": "מנהל",
+   "ours": "directeur ; responsable",
+   "google": "gestion"
+  },
+  {
+   "lang": "fr",
+   "id": "d4:0",
+   "he": "שבת",
+   "ours": "shabbat ; samedi",
+   "google": "Sabbat"
+  },
+  {
+   "lang": "fr",
+   "id": "d4:2",
+   "he": "יום כיפור",
+   "ours": "le Grand Pardon (Yom Kippour)",
+   "google": "Yom Kippour"
+  },
+  {
+   "lang": "fr",
+   "id": "d4:4",
+   "he": "חנוכה",
+   "ours": "Hanoukka",
+   "google": "inauguration"
+  },
+  {
+   "lang": "fr",
+   "id": "d4:5",
+   "he": "סופגנייה",
+   "ours": "beignet à la confiture",
+   "google": "Donut"
+  },
+  {
+   "lang": "fr",
+   "id": "d4:6",
+   "he": "חג שמח!",
+   "ours": "Bonne fête !",
+   "google": "Joyeuses fêtes !"
+  },
+  {
+   "lang": "fr",
+   "id": "e1:3",
+   "he": "לא בהכרח",
+   "ours": "pas forcément",
+   "google": "Pas nécessairement"
+  },
+  {
+   "lang": "fr",
+   "id": "e2:0",
+   "he": "לכבוד",
+   "ours": "À l’attention de (en-tête d’une lettre formelle)",
+   "google": "en l'honneur de"
+  },
+  {
+   "lang": "fr",
+   "id": "e2:2",
+   "he": "בכבוד רב",
+   "ours": "Veuillez agréer mes salutations distinguées",
+   "google": "Avec tout mon respect"
+  },
+  {
+   "lang": "fr",
+   "id": "f1:2",
+   "he": "אין מצב",
+   "ours": "pas question ; impossible",
+   "google": "Certainement pas"
+  },
+  {
+   "lang": "fr",
+   "id": "f1:3",
+   "he": "על הפנים",
+   "ours": "nul ; horrible",
+   "google": "Sur le visage"
+  },
+  {
+   "lang": "fr",
+   "id": "f1:4",
+   "he": "חבל על הזמן",
+   "ours": "génial ; top",
+   "google": "Une perte de temps"
+  },
+  {
+   "lang": "fr",
+   "id": "f1:6",
+   "he": "ירד לי האסימון",
+   "ours": "le déclic s’est fait",
+   "google": "J'ai perdu mon jeton."
+  },
+  {
+   "lang": "fr",
+   "id": "f1:7",
+   "he": "אין לי כוח",
+   "ours": "j’ai la flemme",
+   "google": "Je n'ai plus de force."
+  },
+  {
+   "lang": "fr",
+   "id": "f1:8",
+   "he": "דווקא",
+   "ours": "justement ; exprès ; en fait",
+   "google": "Exactement"
+  },
+  {
+   "lang": "fr",
+   "id": "f1:9",
+   "he": "תכלס",
+   "ours": "concrètement ; pour faire court",
+   "google": "D'accord."
+  },
+  {
+   "lang": "fr",
+   "id": "f2:0",
+   "he": "בראשית",
+   "ours": "au commencement",
+   "google": "Genèse"
+  },
+  {
+   "lang": "fr",
+   "id": "f2:8",
+   "he": "דרך ארץ",
+   "ours": "politesse ; savoir-vivre",
+   "google": "Derech Eretz"
+  },
+  {
+   "lang": "fr",
+   "id": "f2:9",
+   "he": "תיקון עולם",
+   "ours": "réparation du monde",
+   "google": "Tikoun Olam (Réparation du monde)"
+  },
+  {
+   "lang": "fr",
+   "id": "f3:6",
+   "he": "אין זה מובן מאליו.",
+   "ours": "Cela ne va pas de soi.",
+   "google": "Ce n'est pas évident."
+  },
+  {
+   "lang": "fr",
+   "id": "tr1:6",
+   "he": "יש מקום פנוי?",
+   "ours": "Il y a une place libre ?",
+   "google": "Y a-t-il un siège vacant ?"
+  },
+  {
+   "lang": "fr",
+   "id": "wk2:3",
+   "he": "משרה",
+   "ours": "poste",
+   "google": "emploi"
+  },
+  {
+   "lang": "fr",
+   "id": "fm1:7",
+   "he": "אני מתגעגע אליך.",
+   "ours": "Tu me manques. (un homme à un homme)",
+   "google": "Je bégaye devant vous."
+  },
+  {
+   "lang": "fr",
+   "id": "fm1:9",
+   "he": "בוא לבקר.",
+   "ours": "Viens nous voir. (à un homme)",
+   "google": "Venez nous rendre visite."
+  },
+  {
+   "lang": "fr",
+   "id": "fm2:4",
+   "he": "מה קורה?",
+   "ours": "Comment ça va ?",
+   "google": "Que se passe-t-il?"
+  },
+  {
+   "lang": "fr",
+   "id": "fa1:2",
+   "he": "אמן",
+   "ours": "amen",
+   "google": "artiste"
+  },
+  {
+   "lang": "fr",
+   "id": "fa1:6",
+   "he": "נרות שבת",
+   "ours": "bougies de shabbat",
+   "google": "lumières du sabbat"
+  },
+  {
+   "lang": "fr",
+   "id": "fa1:8",
+   "he": "חלה",
+   "ours": "hallah (pain tressé)",
+   "google": "Malade"
+  },
+  {
+   "lang": "fr",
+   "id": "fa1:9",
+   "he": "קדוש",
+   "ours": "kiddouch ; la bénédiction sur le vin",
+   "google": "saint"
+  },
+  {
+   "lang": "fr",
+   "id": "fa2:3",
+   "he": "פרשה",
+   "ours": "section hebdomadaire de la Torah (paracha)",
+   "google": "affaire"
+  },
+  {
+   "lang": "fr",
+   "id": "fa2:6",
+   "he": "בניין",
+   "ours": "schème verbal",
+   "google": "Bâtiment"
+  },
+  {
+   "lang": "fr",
+   "id": "fa2:8",
+   "he": "פירוש",
+   "ours": "commentaire ; explication",
+   "google": "Interprétation"
+  },
+  {
+   "lang": "fr",
+   "id": "mv1:2",
+   "he": "דואר",
+   "ours": "poste ; courrier",
+   "google": "mail"
+  },
+  {
+   "lang": "fr",
+   "id": "mv1:5",
+   "he": "שכר דירה",
+   "ours": "loyer",
+   "google": "louer"
+  },
+  {
+   "lang": "fr",
+   "id": "mv1:7",
+   "he": "תור",
+   "ours": "file d’attente ; rendez-vous",
+   "google": "tourner"
+  },
+  {
+   "lang": "fr",
+   "id": "mv2:0",
+   "he": "אולפן",
+   "ours": "cours intensif d’hébreu",
+   "google": "studio"
+  },
+  {
+   "lang": "fr",
+   "id": "mv2:4",
+   "he": "ארנונה",
+   "ours": "taxe d’habitation municipale",
+   "google": "impôt foncier"
+  },
+  {
+   "lang": "fr",
+   "id": "mv2:6",
+   "he": "ביטוח לאומי",
+   "ours": "Sécurité sociale (Bitouah Léoumi)",
+   "google": "Assurance nationale"
+  },
+  {
+   "lang": "fr",
+   "id": "cu1:6",
+   "he": "כתוביות",
+   "ours": "sous-titres",
+   "google": "Écrits"
+  },
+  {
+   "lang": "fr",
+   "id": "cu1:8",
+   "he": "הופעה",
+   "ours": "concert ; spectacle",
+   "google": "apparence"
+  },
+  {
+   "lang": "fr",
+   "id": "cu2:6",
+   "he": "חוצפה",
+   "ours": "houtspa ; culot",
+   "google": "fiel"
+  },
+  {
+   "lang": "fr",
+   "id": "cu2:7",
+   "he": "יהיה בסדר.",
+   "ours": "Ça va aller.",
+   "google": "Tout ira bien."
+  },
+  {
+   "lang": "fr",
+   "id": "cu2:8",
+   "he": "לא נורא.",
+   "ours": "Ce n’est pas grave.",
+   "google": "Pas mal."
+  },
+  {
+   "lang": "pt",
+   "id": "a1:7",
+   "he": "סליחה",
+   "ours": "Desculpe; com licença",
+   "google": "perdão"
+  },
+  {
+   "lang": "pt",
+   "id": "a1:8",
+   "he": "מה נשמע?",
+   "ours": "E aí? Tudo bem?",
+   "google": "O que ouvimos?"
+  },
+  {
+   "lang": "pt",
+   "id": "a1:9",
+   "he": "להתראות",
+   "ours": "Até logo; tchau",
+   "google": "Para se exibir"
+  },
+  {
+   "lang": "pt",
+   "id": "a3:7",
+   "he": "טעים",
+   "ours": "gostoso",
+   "google": "saboroso"
+  },
+  {
+   "lang": "pt",
+   "id": "a4:0",
+   "he": "אמא",
+   "ours": "mamãe",
+   "google": "mãe"
+  },
+  {
+   "lang": "pt",
+   "id": "a4:1",
+   "he": "אבא",
+   "ours": "papai",
+   "google": "pai"
+  },
+  {
+   "lang": "pt",
+   "id": "a5:1",
+   "he": "ימינה",
+   "ours": "à direita",
+   "google": "certo"
+  },
+  {
+   "lang": "pt",
+   "id": "a5:3",
+   "he": "ישר",
+   "ours": "em frente",
+   "google": "direto"
+  },
+  {
+   "lang": "pt",
+   "id": "a5:6",
+   "he": "שדה תעופה",
+   "ours": "aeroporto",
+   "google": "Campo da aviação"
+  },
+  {
+   "lang": "pt",
+   "id": "b1:5",
+   "he": "מדה",
+   "ours": "tamanho",
+   "google": "imagens de vídeo"
+  },
+  {
+   "lang": "pt",
+   "id": "b1:7",
+   "he": "קפה",
+   "ours": "caixa (para pagar)",
+   "google": "café"
+  },
+  {
+   "lang": "pt",
+   "id": "b1:8",
+   "he": "מבצע",
+   "ours": "promoção; liquidação",
+   "google": "operação"
+  },
+  {
+   "lang": "pt",
+   "id": "b2:1",
+   "he": "ארוחת בקר",
+   "ours": "café da manhã",
+   "google": "Descanso matinal"
+  },
+  {
+   "lang": "pt",
+   "id": "b3:0",
+   "he": "מזג אוויר",
+   "ours": "tempo (clima)",
+   "google": "Ar condicionado"
+  },
+  {
+   "lang": "pt",
+   "id": "b3:6",
+   "he": "חרף",
+   "ours": "inverno",
+   "google": "apesar de"
+  },
+  {
+   "lang": "pt",
+   "id": "b4:4",
+   "he": "רופא",
+   "ours": "médico",
+   "google": "doutor"
+  },
+  {
+   "lang": "pt",
+   "id": "b4:8",
+   "he": "תרופה",
+   "ours": "remédio",
+   "google": "medicamento"
+  },
+  {
+   "lang": "pt",
+   "id": "b5:3",
+   "he": "בשבוע הבא",
+   "ours": "na semana que vem",
+   "google": "Próximo sábado"
+  },
+  {
+   "lang": "pt",
+   "id": "b5:6",
+   "he": "למדתי עברית.",
+   "ours": "Estudei hebraico.",
+   "google": "Eu sou hebreu."
+  },
+  {
+   "lang": "pt",
+   "id": "c1:9",
+   "he": "קורות חיים",
+   "ours": "currículo",
+   "google": "retomar"
+  },
+  {
+   "lang": "pt",
+   "id": "c2:1",
+   "he": "כרטיס טיסה",
+   "ours": "passagem aérea",
+   "google": "Bilhete aéreo"
+  },
+  {
+   "lang": "pt",
+   "id": "c2:6",
+   "he": "חופשה",
+   "ours": "férias",
+   "google": "liberdade"
+  },
+  {
+   "lang": "pt",
+   "id": "c4:7",
+   "he": "כתבה",
+   "ours": "matéria; reportagem",
+   "google": "história"
+  },
+  {
+   "lang": "pt",
+   "id": "c5:1",
+   "he": "בכיף",
+   "ours": "com prazer; claro",
+   "google": "Divirta-se"
+  },
+  {
+   "lang": "pt",
+   "id": "c6:0",
+   "he": "תחביב",
+   "ours": "hobby",
+   "google": "passatempo"
+  },
+  {
+   "lang": "pt",
+   "id": "c6:7",
+   "he": "חוף הים",
+   "ours": "a praia",
+   "google": "beira-mar"
+  },
+  {
+   "lang": "pt",
+   "id": "c6:8",
+   "he": "קונצרט",
+   "ours": "show",
+   "google": "concerto"
+  },
+  {
+   "lang": "pt",
+   "id": "d2:4",
+   "he": "למרות שהוא צודק",
+   "ours": "embora ele tenha razão",
+   "google": "Mesmo que ele esteja certo"
+  },
+  {
+   "lang": "pt",
+   "id": "d4:2",
+   "he": "יום כיפור",
+   "ours": "Dia do Perdão (Yom Kipur)",
+   "google": "Yom Kippur"
+  },
+  {
+   "lang": "pt",
+   "id": "d4:3",
+   "he": "פסח",
+   "ours": "Pessach (Páscoa judaica)",
+   "google": "Páscoa"
+  },
+  {
+   "lang": "pt",
+   "id": "d4:4",
+   "he": "חנוכה",
+   "ours": "Chanucá",
+   "google": "inauguração"
+  },
+  {
+   "lang": "pt",
+   "id": "d4:5",
+   "he": "סופגנייה",
+   "ours": "sonho recheado de geleia",
+   "google": "Rosquinha"
+  },
+  {
+   "lang": "pt",
+   "id": "e1:5",
+   "he": "במידה מסוימת",
+   "ours": "até certo ponto",
+   "google": "Em certa medida"
+  },
+  {
+   "lang": "pt",
+   "id": "e1:9",
+   "he": "בקושי",
+   "ours": "mal; a duras penas",
+   "google": "por muito pouco"
+  },
+  {
+   "lang": "pt",
+   "id": "e2:2",
+   "he": "בכבוד רב",
+   "ours": "Atenciosamente",
+   "google": "Com o máximo respeito."
+  },
+  {
+   "lang": "pt",
+   "id": "e3:7",
+   "he": "אפילו אם",
+   "ours": "mesmo que",
+   "google": "Ainda que"
+  },
+  {
+   "lang": "pt",
+   "id": "f1:2",
+   "he": "אין מצב",
+   "ours": "de jeito nenhum",
+   "google": "Sem chance"
+  },
+  {
+   "lang": "pt",
+   "id": "f1:3",
+   "he": "על הפנים",
+   "ours": "péssimo; horrível",
+   "google": "No rosto"
+  },
+  {
+   "lang": "pt",
+   "id": "f1:4",
+   "he": "חבל על הזמן",
+   "ours": "incrível; top",
+   "google": "Uma perda de tempo"
+  },
+  {
+   "lang": "pt",
+   "id": "f1:8",
+   "he": "דווקא",
+   "ours": "justamente; de propósito; na verdade",
+   "google": "Exatamente"
+  },
+  {
+   "lang": "pt",
+   "id": "f1:9",
+   "he": "תכלס",
+   "ours": "resumindo; papo reto",
+   "google": "Tudo bem."
+  },
+  {
+   "lang": "pt",
+   "id": "f2:0",
+   "he": "בראשית",
+   "ours": "no princípio",
+   "google": "Gênese"
+  },
+  {
+   "lang": "pt",
+   "id": "f2:8",
+   "he": "דרך ארץ",
+   "ours": "boas maneiras; decência",
+   "google": "Derech Eretz"
+  },
+  {
+   "lang": "pt",
+   "id": "f2:9",
+   "he": "תיקון עולם",
+   "ours": "consertar o mundo",
+   "google": "Tikun Olam (Reparação do Mundo)"
+  },
+  {
+   "lang": "pt",
+   "id": "wk2:3",
+   "he": "משרה",
+   "ours": "vaga; cargo",
+   "google": "trabalho"
+  },
+  {
+   "lang": "pt",
+   "id": "fm1:0",
+   "he": "סבא",
+   "ours": "vovô",
+   "google": "avô"
+  },
+  {
+   "lang": "pt",
+   "id": "fm1:1",
+   "he": "סבתא",
+   "ours": "vovó",
+   "google": "avó"
+  },
+  {
+   "lang": "pt",
+   "id": "fm1:7",
+   "he": "אני מתגעגע אליך.",
+   "ours": "Sinto sua falta. (um homem para um homem)",
+   "google": "Estou gaguejando para você."
+  },
+  {
+   "lang": "pt",
+   "id": "fm2:4",
+   "he": "מה קורה?",
+   "ours": "Como vão as coisas?",
+   "google": "O que está acontecendo?"
+  },
+  {
+   "lang": "pt",
+   "id": "fa1:1",
+   "he": "ברוך",
+   "ours": "bendito",
+   "google": "abençoado"
+  },
+  {
+   "lang": "pt",
+   "id": "fa1:2",
+   "he": "אמן",
+   "ours": "amém",
+   "google": "artista"
+  },
+  {
+   "lang": "pt",
+   "id": "fa1:6",
+   "he": "נרות שבת",
+   "ours": "velas de shabat",
+   "google": "Luzes do Sabá"
+  },
+  {
+   "lang": "pt",
+   "id": "fa1:8",
+   "he": "חלה",
+   "ours": "chalá (pão trançado)",
+   "google": "Doente"
+  },
+  {
+   "lang": "pt",
+   "id": "fa1:9",
+   "he": "קדוש",
+   "ours": "kidush; a bênção sobre o vinho",
+   "google": "sagrado"
+  },
+  {
+   "lang": "pt",
+   "id": "fa2:3",
+   "he": "פרשה",
+   "ours": "porção semanal da Torá",
+   "google": "assunto"
+  },
+  {
+   "lang": "pt",
+   "id": "fa2:4",
+   "he": "פסוק",
+   "ours": "versículo",
+   "google": "verso"
+  },
+  {
+   "lang": "pt",
+   "id": "fa2:6",
+   "he": "בניין",
+   "ours": "padrão verbal",
+   "google": "Prédio"
+  },
+  {
+   "lang": "pt",
+   "id": "fa2:8",
+   "he": "פירוש",
+   "ours": "comentário; explicação",
+   "google": "Interpretação"
+  },
+  {
+   "lang": "pt",
+   "id": "mv1:7",
+   "he": "תור",
+   "ours": "fila; consulta marcada",
+   "google": "vez"
+  },
+  {
+   "lang": "pt",
+   "id": "mv2:0",
+   "he": "אולפן",
+   "ours": "curso intensivo de hebraico",
+   "google": "estúdio"
+  },
+  {
+   "lang": "pt",
+   "id": "mv2:1",
+   "he": "עולה חדש",
+   "ours": "novo imigrante",
+   "google": "recém-chegado"
+  },
+  {
+   "lang": "pt",
+   "id": "mv2:3",
+   "he": "אשרה",
+   "ours": "visto",
+   "google": "Visa"
+  },
+  {
+   "lang": "pt",
+   "id": "mv2:4",
+   "he": "ארנונה",
+   "ours": "IPTU (imposto municipal sobre imóveis)",
+   "google": "imposto predial"
+  },
+  {
+   "lang": "pt",
+   "id": "mv2:6",
+   "he": "ביטוח לאומי",
+   "ours": "Previdência Social (Bituach Leumi)",
+   "google": "Seguro Nacional"
+  },
+  {
+   "lang": "pt",
+   "id": "cu1:6",
+   "he": "כתוביות",
+   "ours": "legendas",
+   "google": "Escritos"
+  },
+  {
+   "lang": "pt",
+   "id": "cu1:8",
+   "he": "הופעה",
+   "ours": "show; apresentação",
+   "google": "aparência"
+  },
+  {
+   "lang": "pt",
+   "id": "cu2:3",
+   "he": "חומוס",
+   "ours": "homus",
+   "google": "Hummus"
+  },
+  {
+   "lang": "pt",
+   "id": "cu2:5",
+   "he": "דוגרי",
+   "ours": "franqueza; papo reto",
+   "google": "franco"
+  },
+  {
+   "lang": "pt",
+   "id": "cu2:6",
+   "he": "חוצפה",
+   "ours": "chutzpá; atrevimento",
+   "google": "bílis"
+  },
+  {
+   "lang": "ru",
+   "id": "a1:7",
+   "he": "סליחה",
+   "ours": "Извини; простите",
+   "google": "прощение"
+  },
+  {
+   "lang": "ru",
+   "id": "a1:8",
+   "he": "מה נשמע?",
+   "ours": "Как дела? Что слышно?",
+   "google": "Что мы услышали?"
+  },
+  {
+   "lang": "ru",
+   "id": "a1:9",
+   "he": "להתראות",
+   "ours": "До встречи; пока",
+   "google": "Чтобы похвастаться"
+  },
+  {
+   "lang": "ru",
+   "id": "a3:5",
+   "he": "אני רוצה מים.",
+   "ours": "Я хочу воды. (говорит мужчина)",
+   "google": "Мне нужна вода."
+  },
+  {
+   "lang": "ru",
+   "id": "a4:0",
+   "he": "אמא",
+   "ours": "мама",
+   "google": "мать"
+  },
+  {
+   "lang": "ru",
+   "id": "a4:1",
+   "he": "אבא",
+   "ours": "папа",
+   "google": "отец"
+  },
+  {
+   "lang": "ru",
+   "id": "a5:1",
+   "he": "ימינה",
+   "ours": "направо",
+   "google": "верно"
+  },
+  {
+   "lang": "ru",
+   "id": "a5:2",
+   "he": "שמאלה",
+   "ours": "налево",
+   "google": "Слева"
+  },
+  {
+   "lang": "ru",
+   "id": "a5:5",
+   "he": "רכבת",
+   "ours": "поезд",
+   "google": "тренироваться"
+  },
+  {
+   "lang": "ru",
+   "id": "a5:6",
+   "he": "שדה תעופה",
+   "ours": "аэропорт",
+   "google": "Авиационная сфера"
+  },
+  {
+   "lang": "ru",
+   "id": "a5:7",
+   "he": "מלון",
+   "ours": "гостиница",
+   "google": "отель"
+  },
+  {
+   "lang": "ru",
+   "id": "b1:5",
+   "he": "מדה",
+   "ours": "размер",
+   "google": "отснятый материал"
+  },
+  {
+   "lang": "ru",
+   "id": "b1:7",
+   "he": "קפה",
+   "ours": "касса",
+   "google": "кофе"
+  },
+  {
+   "lang": "ru",
+   "id": "b1:8",
+   "he": "מבצע",
+   "ours": "распродажа; акция",
+   "google": "операция"
+  },
+  {
+   "lang": "ru",
+   "id": "b2:1",
+   "he": "ארוחת בקר",
+   "ours": "завтрак",
+   "google": "Утренний отдых"
+  },
+  {
+   "lang": "ru",
+   "id": "b2:9",
+   "he": "אני מתקלח בבקר.",
+   "ours": "Я принимаю душ утром. (говорит мужчина)",
+   "google": "Я промокаю по утрам."
+  },
+  {
+   "lang": "ru",
+   "id": "b3:0",
+   "he": "מזג אוויר",
+   "ours": "погода",
+   "google": "Кондиционер"
+  },
+  {
+   "lang": "ru",
+   "id": "b3:6",
+   "he": "חרף",
+   "ours": "зима",
+   "google": "несмотря на"
+  },
+  {
+   "lang": "ru",
+   "id": "b4:3",
+   "he": "בטן",
+   "ours": "живот",
+   "google": "желудок"
+  },
+  {
+   "lang": "ru",
+   "id": "b5:6",
+   "he": "למדתי עברית.",
+   "ours": "Я учил иврит.",
+   "google": "Я еврей."
+  },
+  {
+   "lang": "ru",
+   "id": "b5:8",
+   "he": "מה עשית אתמול?",
+   "ours": "Что ты делал вчера? (мужчине)",
+   "google": "Что ты сделал, Этмол?"
+  },
+  {
+   "lang": "ru",
+   "id": "c2:1",
+   "he": "כרטיס טיסה",
+   "ours": "билет на самолёт",
+   "google": "авиабилет"
+  },
+  {
+   "lang": "ru",
+   "id": "c2:6",
+   "he": "חופשה",
+   "ours": "отпуск; каникулы",
+   "google": "свобода"
+  },
+  {
+   "lang": "ru",
+   "id": "c3:0",
+   "he": "אני שמח.",
+   "ours": "Я рад. (говорит мужчина)",
+   "google": "Я счастлив."
+  },
+  {
+   "lang": "ru",
+   "id": "c3:2",
+   "he": "אני מתרגש.",
+   "ours": "Я волнуюсь; я тронут. (говорит мужчина)",
+   "google": "Я взволнован."
+  },
+  {
+   "lang": "ru",
+   "id": "c3:8",
+   "he": "נמאס לי.",
+   "ours": "Мне надоело.",
+   "google": "Я устал."
+  },
+  {
+   "lang": "ru",
+   "id": "c4:7",
+   "he": "כתבה",
+   "ours": "статья; репортаж",
+   "google": "история"
+  },
+  {
+   "lang": "ru",
+   "id": "c5:1",
+   "he": "בכיף",
+   "ours": "с удовольствием",
+   "google": "Веселиться"
+  },
+  {
+   "lang": "ru",
+   "id": "c5:3",
+   "he": "אפשר לדחות?",
+   "ours": "Можно перенести?",
+   "google": "Могу ли я отложить?"
+  },
+  {
+   "lang": "ru",
+   "id": "c6:7",
+   "he": "חוף הים",
+   "ours": "пляж",
+   "google": "приморский"
+  },
+  {
+   "lang": "ru",
+   "id": "d2:3",
+   "he": "לעומת זאת",
+   "ours": "напротив; зато",
+   "google": "С другой стороны"
+  },
+  {
+   "lang": "ru",
+   "id": "d3:0",
+   "he": "ישיבה",
+   "ours": "совещание",
+   "google": "встреча"
+  },
+  {
+   "lang": "ru",
+   "id": "d3:1",
+   "he": "מנהל",
+   "ours": "руководитель",
+   "google": "управление"
+  },
+  {
+   "lang": "ru",
+   "id": "d4:2",
+   "he": "יום כיפור",
+   "ours": "Судный день (Йом Кипур)",
+   "google": "Йом Киппур"
+  },
+  {
+   "lang": "ru",
+   "id": "d4:4",
+   "he": "חנוכה",
+   "ours": "Ханука",
+   "google": "инаугурация"
+  },
+  {
+   "lang": "ru",
+   "id": "d4:7",
+   "he": "ארוחת שבת",
+   "ours": "субботний ужин",
+   "google": "Шаббатняя трапеза"
+  },
+  {
+   "lang": "ru",
+   "id": "e1:0",
+   "he": "אולי",
+   "ours": "может быть",
+   "google": "возможно"
+  },
+  {
+   "lang": "ru",
+   "id": "e1:2",
+   "he": "בהחלט",
+   "ours": "безусловно",
+   "google": "определенно"
+  },
+  {
+   "lang": "ru",
+   "id": "e1:5",
+   "he": "במידה מסוימת",
+   "ours": "в определённой мере",
+   "google": "В некоторой степени"
+  },
+  {
+   "lang": "ru",
+   "id": "e2:0",
+   "he": "לכבוד",
+   "ours": "Кому (обращение в официальном письме)",
+   "google": "в честь"
+  },
+  {
+   "lang": "ru",
+   "id": "e2:8",
+   "he": "תוקף",
+   "ours": "срок действия; сила (закона)",
+   "google": "достоверность"
+  },
+  {
+   "lang": "ru",
+   "id": "f1:0",
+   "he": "סבבה",
+   "ours": "класс; ладно; окей",
+   "google": "Хороший"
+  },
+  {
+   "lang": "ru",
+   "id": "f1:3",
+   "he": "על הפנים",
+   "ours": "ужасно; отвратительно",
+   "google": "На лице"
+  },
+  {
+   "lang": "ru",
+   "id": "f1:4",
+   "he": "חבל על הזמן",
+   "ours": "потрясающе; высший класс",
+   "google": "Пустая трата времени"
+  },
+  {
+   "lang": "ru",
+   "id": "f1:6",
+   "he": "ירד לי האסימון",
+   "ours": "до меня дошло",
+   "google": "Я потерял свой жетон."
+  },
+  {
+   "lang": "ru",
+   "id": "f1:8",
+   "he": "דווקא",
+   "ours": "именно; назло; как раз",
+   "google": "Точно"
+  },
+  {
+   "lang": "ru",
+   "id": "f1:9",
+   "he": "תכלס",
+   "ours": "короче; по сути",
+   "google": "Все в порядке."
+  },
+  {
+   "lang": "ru",
+   "id": "f2:0",
+   "he": "בראשית",
+   "ours": "в начале",
+   "google": "Бытие"
+  },
+  {
+   "lang": "ru",
+   "id": "f2:6",
+   "he": "שמע ישראל",
+   "ours": "Слушай, Израиль",
+   "google": "Шема Исраэль"
+  },
+  {
+   "lang": "ru",
+   "id": "f2:8",
+   "he": "דרך ארץ",
+   "ours": "вежливость; порядочность",
+   "google": "Дерех Эрец"
+  },
+  {
+   "lang": "ru",
+   "id": "f2:9",
+   "he": "תיקון עולם",
+   "ours": "исправление мира",
+   "google": "Тикун Олам (Восстановление мира)"
+  },
+  {
+   "lang": "ru",
+   "id": "f3:6",
+   "he": "אין זה מובן מאליו.",
+   "ours": "Это не само собой разумеется.",
+   "google": "Это неочевидно."
+  },
+  {
+   "lang": "ru",
+   "id": "wk1:2",
+   "he": "צות",
+   "ours": "команда",
+   "google": "экипаж"
+  },
+  {
+   "lang": "ru",
+   "id": "wk2:3",
+   "he": "משרה",
+   "ours": "должность; вакансия",
+   "google": "работа"
+  },
+  {
+   "lang": "ru",
+   "id": "wk2:7",
+   "he": "שכר",
+   "ours": "зарплата; оплата",
+   "google": "заработная плата"
+  },
+  {
+   "lang": "ru",
+   "id": "fm1:7",
+   "he": "אני מתגעגע אליך.",
+   "ours": "Я по тебе скучаю. (мужчина мужчине)",
+   "google": "Я заикаюсь."
+  },
+  {
+   "lang": "ru",
+   "id": "fm2:4",
+   "he": "מה קורה?",
+   "ours": "Как дела?",
+   "google": "Что происходит?"
+  },
+  {
+   "lang": "ru",
+   "id": "fa1:2",
+   "he": "אמן",
+   "ours": "аминь",
+   "google": "художник"
+  },
+  {
+   "lang": "ru",
+   "id": "fa1:8",
+   "he": "חלה",
+   "ours": "хала",
+   "google": "Больной"
+  },
+  {
+   "lang": "ru",
+   "id": "fa1:9",
+   "he": "קדוש",
+   "ours": "кидуш; благословение над вином",
+   "google": "святой"
+  },
+  {
+   "lang": "ru",
+   "id": "fa2:3",
+   "he": "פרשה",
+   "ours": "недельная глава Торы",
+   "google": "роман"
+  },
+  {
+   "lang": "ru",
+   "id": "fa2:6",
+   "he": "בניין",
+   "ours": "глагольная модель (биньян)",
+   "google": "Здание"
+  },
+  {
+   "lang": "ru",
+   "id": "fa2:8",
+   "he": "פירוש",
+   "ours": "комментарий; толкование",
+   "google": "Интерпретация"
+  },
+  {
+   "lang": "ru",
+   "id": "fa2:9",
+   "he": "לימוד",
+   "ours": "изучение; учёба",
+   "google": "Изучать"
+  },
+  {
+   "lang": "ru",
+   "id": "mv1:6",
+   "he": "קופת חולים",
+   "ours": "больничная касса",
+   "google": "Медицинское страхование"
+  },
+  {
+   "lang": "ru",
+   "id": "mv1:7",
+   "he": "תור",
+   "ours": "очередь; запись на приём",
+   "google": "повернуть"
+  },
+  {
+   "lang": "ru",
+   "id": "mv2:0",
+   "he": "אולפן",
+   "ours": "интенсивный курс иврита",
+   "google": "студия"
+  },
+  {
+   "lang": "ru",
+   "id": "mv2:1",
+   "he": "עולה חדש",
+   "ours": "новый репатриант",
+   "google": "новичок"
+  },
+  {
+   "lang": "ru",
+   "id": "mv2:4",
+   "he": "ארנונה",
+   "ours": "арнона (муниципальный налог на жильё)",
+   "google": "налог на имущество"
+  },
+  {
+   "lang": "ru",
+   "id": "mv2:6",
+   "he": "ביטוח לאומי",
+   "ours": "Битуах леуми (Институт национального страхования)",
+   "google": "Национальное страхование"
+  },
+  {
+   "lang": "ru",
+   "id": "cu1:3",
+   "he": "קולנוע",
+   "ours": "кинотеатр",
+   "google": "кино"
+  },
+  {
+   "lang": "ru",
+   "id": "cu1:5",
+   "he": "סדרה",
+   "ours": "сериал",
+   "google": "ряд"
+  },
+  {
+   "lang": "ru",
+   "id": "cu1:6",
+   "he": "כתוביות",
+   "ours": "субтитры",
+   "google": "Сочинения"
+  },
+  {
+   "lang": "ru",
+   "id": "cu1:8",
+   "he": "הופעה",
+   "ours": "концерт; выступление",
+   "google": "появление"
+  },
+  {
+   "lang": "ru",
+   "id": "cu2:6",
+   "he": "חוצפה",
+   "ours": "хуцпа; наглость",
+   "google": "желчный"
+  },
+  {
+   "lang": "ru",
+   "id": "cu2:8",
+   "he": "לא נורא.",
+   "ours": "Ничего страшного.",
+   "google": "Неплохо."
+  }
+ ]
+}
