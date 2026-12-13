@@ -10,7 +10,7 @@
     goal: 'general', // what the learner wants to achieve — shapes the path and exercise mix
     pace: 'p10',     // time per day — shapes lesson length and the daily XP target
     settings: { nikud: true, translit: true, dailyGoal: 20, rate: 0.85, lang: null },
-    partner: { name: '', blocked: [] },
+    partner: { name: '', blocked: [], agreed: false },
     progress: { lessons: {}, startLevel: 0 }, // units below startLevel are skipped (placement)
     xp: 0,
     days: {},      // 'YYYY-MM-DD' -> XP earned that day
@@ -63,7 +63,7 @@
     out.seen = Object.assign({}, b.seen, a.seen);
     const obj = (x) => (x && typeof x === 'object' ? x : {}), list = (x) => (Array.isArray(x) ? x.filter((v) => typeof v === 'string') : []);
     const pa = obj(a.partner), pb = obj(b.partner);
-    out.partner = { name: String(pa.name || pb.name || ''), blocked: [...new Set([...list(pa.blocked), ...list(pb.blocked)])] };
+    out.partner = { name: String(pa.name || pb.name || ''), blocked: [...new Set([...list(pa.blocked), ...list(pb.blocked)])], agreed: pa.agreed === true || pb.agreed === true };
     return out;
   }
 

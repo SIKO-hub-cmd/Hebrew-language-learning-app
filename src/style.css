@@ -254,3 +254,16 @@ main#view { outline: none; }
 @media (max-width: 640px) {
   .nav-btn { font-size: .78rem; padding: 8px 2px; flex-direction: column; gap: 2px; }
 }
+
+/* reports & moderation */
+.field.col { flex-direction: column; align-items: stretch; gap: 6px; }
+.report-in { width: 100%; max-width: none; font: inherit; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; resize: vertical; }
+.report-list { display: grid; gap: 10px; margin-top: 8px; }
+.report { display: grid; gap: 6px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--paper); }
+.report.done { opacity: .75; }
+.report small { color: var(--muted); }
+.report-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mod { border-color: #c9b6ef; }
+.mod details { margin-top: 12px; }
+.rules ol.safety { color: var(--ink); }
+.field.col .field-hint { flex-basis: auto; }

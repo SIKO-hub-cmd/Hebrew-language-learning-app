@@ -8,6 +8,7 @@
     if (!Array.isArray(st.partner.blocked)) st.partner.blocked = [];
     st.partner.blocked = st.partner.blocked.filter((x) => typeof x === 'string').slice(-200);
     st.partner.name = String(st.partner.name || '').slice(0, 30);
+    st.partner.agreed = st.partner.agreed === true;
     if ('startUnit' in p) { p.startLevel = p.startUnit ? ((E.UNITS[p.startUnit] || {}).level || 0) : 0; delete p.startUnit; }
     if (!st.planned) {
       const near = E.PACES.reduce((best, x) => (Math.abs(x.goalXp - st.settings.dailyGoal) < Math.abs(best.goalXp - st.settings.dailyGoal) ? x : best));
@@ -225,6 +226,7 @@
   // level, course language). You see those at your level or higher and can invite one; an accepted invite gives both
   // of you the same Jitsi Meet link. The claude.ai viewer allows no microphone or WebRTC, so the call itself opens in
   // a new tab. Everything here is live only: nothing about partners is stored except your own block list.
+  const lvlCode = (n) => (E.LEVELS[n] || {}).code || '';
   const Partners = {
     room: null, peers: [], me: null, el: null,
     on: false, invite: null, accepted: null, declined: new Set(), call: null,
@@ -238,7 +240,7 @@
     id() { const a = new Uint8Array(8); crypto.getRandomValues(a); return Array.from(a, (b) => (b % 36).toString(36)).join(''); },
     level() { return plan.currentLevel(S.progress).n; },
     self() { return this.peers.find((p) => p.isMe && p.sameTab) || null; },
-    blocked(p) { return S.partner.blocked.includes(p.by || p.peer); },
+    blocked(p) { return S.partner.blocked.includes(p.by || p.peer) || Safety.isBanned(p.by); },
     // A presence record from someone else is untrusted: keep only well-formed fields.
     card(p) {
       const x = p.presence && p.presence.ivrit;
@@ -253,10 +255,10 @@
       const mine = this.on ? { on: true, name: (S.partner.name || S.name || '').slice(0, 30), lvl: this.level(), lang: t.code, inv: this.invite, acc: this.accepted, dec: null } : { on: false };
       this.room.presence({ ivrit: mine }).catch(() => {});
     },
-    setOn(v) { this.on = v; if (!v) { this.invite = null; this.accepted = null; } this.publish(); this.update(); },
+    setOn(v) { if (v && (Safety.isBanned() || !S.partner.agreed)) v = false; this.on = v; if (!v) { this.invite = null; this.accepted = null; } this.publish(); this.update(); },
     sendInvite(c) { this.invite = { to: c.peer, id: this.id(), at: Date.now() }; this.publish(); this.update(); },
     cancel() { this.invite = null; this.publish(); this.update(); },
-    accept(c) { this.accepted = { to: c.peer, id: c.inv.id }; this.call = { id: c.inv.id, name: c.name }; this.publish(); this.update(); },
+    accept(c) { this.accepted = { to: c.peer, id: c.inv.id }; this.call = { id: c.inv.id, name: c.name, card: c }; this.publish(); this.update(); },
     decline(c) { this.declined.add(c.inv.id); this.update(); },
     block(c) { S.partner.blocked.push(c.by || c.peer); store.save(); if (this.invite && this.invite.to === c.peer) this.invite = null; this.declined.add(c.inv && c.inv.id); this.publish(); this.update(); },
     endCall() { this.call = null; this.invite = null; this.accepted = null; this.publish(); this.update(); },
@@ -270,25 +272,26 @@
       if (this.invite) {
         const to = cards.find((c) => c.peer === this.invite.to);
         if (!to || now - this.invite.at > this.INVITE_MS) { this.invite = null; this.publish(); toast(t('partners.noAnswer')); }
-        else if (to.acc && to.acc.to === myPeer && to.acc.id === this.invite.id) { this.call = { id: this.invite.id, name: to.name }; this.invite = null; this.publish(); }
+        else if (to.acc && to.acc.to === myPeer && to.acc.id === this.invite.id) { this.call = { id: this.invite.id, name: to.name, card: to }; this.invite = null; this.publish(); }
       }
       const incoming = cards.filter((c) => c.inv && c.inv.to === myPeer && typeof c.inv.id === 'string' && /^[a-z0-9]{6,16}$/.test(c.inv.id)
         && !this.declined.has(c.inv.id) && !(this.call && this.call.id === c.inv.id) && now - (+c.inv.at || 0) < this.INVITE_MS);
       const mine = this.level();
       const list = cards.filter((c) => c.lvl >= mine).sort((a, b) => a.lvl - b.lvl);
-      const lvlCode = (n) => (E.LEVELS[n] || {}).code || '';
       const el = this.el; el.textContent = '';
       if (this.call) {
         el.append(h('section', { class: 'card call-ready' }, h('h2', '📞 ' + t('partners.ready', { name: this.call.name })),
           h('p', t('partners.readyText')),
           h('div', { class: 'row' }, h('a', { class: 'btn primary big', href: this.link(this.call.id), target: '_blank', rel: 'noopener noreferrer' }, t('partners.join')),
-            h('button', { class: 'btn', onclick: () => this.endCall() }, t('partners.done')))));
+            h('button', { class: 'btn', onclick: () => this.endCall() }, t('partners.done')),
+            this.call.card ? h('button', { class: 'link', onclick: () => reportDialog(this.call.card) }, '⚑ ' + t('partners.report')) : null)));
       }
       for (const c of incoming) {
         el.append(h('section', { class: 'card invite-in', role: 'alert' }, h('h2', t('partners.incoming', { name: c.name, level: lvlCode(c.lvl) })),
           h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: () => this.accept(c) }, t('partners.accept')),
             h('button', { class: 'btn', onclick: () => this.decline(c) }, t('partners.decline')),
-            h('button', { class: 'btn danger', onclick: () => this.block(c) }, t('partners.block')))));
+            h('button', { class: 'btn danger', onclick: () => this.block(c) }, t('partners.block')),
+            h('button', { class: 'link', onclick: () => reportDialog(c) }, '⚑ ' + t('partners.report')))));
       }
       if (!this.on) { el.append(h('p', { class: 'note' }, t('partners.offHint'))); return; }
       el.append(h('h2', { class: 'level-h' }, t('partners.online'), h('small', String(list.length))));
@@ -300,20 +303,130 @@
           h('div', { class: 'row' },
             waiting ? h('button', { class: 'btn', onclick: () => this.cancel() }, t('partners.waiting'))
               : h('button', { class: 'btn primary', disabled: !!this.invite || !!this.call, onclick: () => this.sendInvite(c) }, t('partners.invite')),
-            h('button', { class: 'link', onclick: () => this.block(c) }, t('partners.block'))));
+            h('button', { class: 'link', onclick: () => this.block(c) }, t('partners.block')),
+            h('button', { class: 'link', onclick: () => reportDialog(c) }, '⚑ ' + t('partners.report'))));
       })));
     }
   };
   if (window.claude && typeof window.claude.use === 'function') Partners.init();
 
+  // ── Reports, bans and moderation ─────────────────────────────
+  // A report goes to reports/<reporter id> (one document per reporter, newest 30 kept). Only the app's owner and
+  // editors can read reports; they can ban an account (bans/<id>, readable by everyone so every copy of the app hides
+  // that learner) and mark reports reviewed. Reporting also blocks the learner for the reporter straight away.
+  const REASONS = ['harass', 'sexual', 'spam', 'personal', 'other'];
+  const Safety = {
+    db: null, me: null, admin: false, ready: false, banned: new Set(), reports: [], reviews: {}, el: null,
+    async init() {
+      try {
+        const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+        if (!db || !user) return;
+        this.db = db;
+        this.me = await user.id().catch(() => null);
+        this.admin = !!(await Promise.resolve(user.canEdit()).catch(() => false));
+        db.collection('bans').onSnapshot((snap) => {
+          this.banned = new Set(snap.docs.map((d) => { const x = d.data(); return x && typeof x.uid === 'string' ? x.uid : null; }).filter(Boolean));
+          if (this.isBanned() && Partners.on) Partners.setOn(false);
+          this.ready = true; this.refresh();
+        }, () => {});
+        if (this.admin) {
+          db.collection('reports').onSnapshot((snap) => {
+            const out = [];
+            for (const d of snap.docs) {
+              const x = d.data(); if (!x || !Array.isArray(x.list)) continue;
+              for (const r of x.list) if (r && typeof r.id === 'string' && REASONS.includes(r.reason)) out.push({ ...r, from: typeof x.uid === 'string' ? x.uid : '' });
+            }
+            this.reports = out.sort((a, b) => (+b.at || 0) - (+a.at || 0)); this.refresh();
+          }, () => {});
+          db.collection('reviews').onSnapshot((snap) => {
+            const out = {}; for (const d of snap.docs) { const x = d.data(); if (x && typeof x.rid === 'string') out[x.rid] = x; }
+            this.reviews = out; this.refresh();
+          }, () => {});
+        }
+        this.refresh();
+      } catch { /* reporting needs the hosted version; blocking still works */ }
+    },
+    isBanned(id = this.me) { return !!id && this.banned.has(id); },
+    refresh() { if (route === 'partners' && !player) { if (this.el && document.body.contains(this.el)) this.drawMod(); Partners.update(); } },
+    async report(c, reason, details) {
+      if (!this.db || !this.me) return false;
+      const ref = this.db.doc('reports/' + this.me);
+      const snap = await ref.get();
+      const old = snap.exists && Array.isArray(snap.data().list) ? snap.data().list : [];
+      const entry = { id: Partners.id(), who: typeof c.by === 'string' ? c.by : null, name: c.name, lvl: c.lvl, reason, details: details.slice(0, 500), at: Date.now() };
+      await ref.set({ uid: this.me, list: [...old, entry].slice(-30) });
+      return true;
+    },
+    async ban(r) { await this.db.doc('bans/' + r.who).set({ uid: r.who, at: Date.now(), rid: r.id }); await this.review(r, 'banned'); },
+    async unban(who) { await this.db.doc('bans/' + who).delete(); },
+    async review(r, action) { await this.db.doc('reviews/' + r.id).set({ rid: r.id, action, at: Date.now() }); },
+    // The moderation list: only drawn for the owner and editors.
+    drawMod() {
+      const el = this.el; el.textContent = '';
+      if (!this.admin) return;
+      const open = this.reports.filter((r) => !this.reviews[r.id]), done = this.reports.filter((r) => this.reviews[r.id]);
+      const act = (fn) => async () => { try { await fn(); } catch { toast(t('mod.failed')); } };
+      const row = (r) => h('article', { class: 'report' + (this.reviews[r.id] ? ' done' : '') },
+        h('b', t('mod.item', { name: r.name || t('partners.anon'), level: Number.isInteger(r.lvl) ? lvlCode(r.lvl) : '?', reason: t('report.r_' + r.reason) })),
+        r.details ? h('p', { class: 'report-text' }, String(r.details).slice(0, 500)) : null,
+        h('small', t('mod.by', { id: String(r.from).slice(0, 8), when: new Date(+r.at || 0).toLocaleString(t.code) })),
+        h('div', { class: 'row' },
+          !r.who ? h('small', t('mod.noId'))
+            : this.banned.has(r.who) ? h('button', { class: 'btn', onclick: act(() => this.unban(r.who)) }, t('mod.unban'))
+              : h('button', { class: 'btn danger', onclick: act(async () => { if (await ask(t('mod.banAsk', { name: r.name || t('partners.anon') }), t('mod.ban'), true)) await this.ban(r); }) }, t('mod.ban')),
+          this.reviews[r.id] ? h('span', { class: 'chip' }, '✓ ' + (this.reviews[r.id].action === 'banned' ? t('mod.banned') : t('mod.reviewed')))
+            : h('button', { class: 'btn', onclick: act(() => this.review(r, 'reviewed')) }, t('mod.done'))));
+      el.append(h('section', { class: 'card mod' }, h('h2', '🛡️ ' + t('mod.title'), ' ', h('small', String(open.length))), h('p', { class: 'note' }, t('mod.hint')),
+        open.length ? h('div', { class: 'report-list' }, open.map(row)) : h('p', { class: 'note' }, t('mod.none')),
+        done.length ? h('details', h('summary', t('mod.history', { n: done.length })), h('div', { class: 'report-list' }, done.slice(0, 50).map(row))) : null));
+    }
+  };
+  if (window.claude && typeof window.claude.use === 'function') Safety.init();
+
+  function reportDialog(c) {
+    let reason = null;
+    const close = () => { dlg.remove(); document.removeEventListener('keydown', onKey); };
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    const details = h('textarea', { class: 'report-in', rows: '3', maxlength: '500', 'aria-label': t('report.details') });
+    const send = h('button', { class: 'btn danger', onclick: async () => {
+      if (!reason) { toast(t('report.pick')); return; }
+      send.disabled = true;
+      let ok = false;
+      try { ok = await Safety.report(c, reason, details.value.trim()); } catch { ok = false; }
+      Partners.block(c);
+      close();
+      toast(t(ok ? 'report.sent' : 'report.failed', { name: c.name }));
+    } }, t('report.send'));
+    const dlg = h('div', { class: 'overlay', onclick: (e) => { if (e.target === dlg) close(); } },
+      h('div', { class: 'dialog card wide scroll', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('report.title', { name: c.name }) },
+        h('h2', '⚑ ' + t('report.title', { name: c.name })),
+        h('p', h('b', t('report.why'))),
+        h('div', { class: 'choices', role: 'radiogroup' }, REASONS.map((r) => h('label', { class: 'choice' },
+          h('input', { type: 'radio', name: 'report-reason', value: r, onchange: () => { reason = r; } }), h('span', t('report.r_' + r))))),
+        h('label', { class: 'field col' }, h('span', t('report.details')), details, h('small', { class: 'field-hint' }, t('report.detailsHint'))),
+        h('p', { class: 'note' }, t('report.privacy', { name: c.name })),
+        h('div', { class: 'row' }, h('button', { class: 'btn', onclick: close }, t('common.cancel')), send)));
+    document.body.append(dlg); document.addEventListener('keydown', onKey);
+    dlg.querySelector('input').focus();
+  }
+
   function partnersView() {
     const wrap = h('div', { class: 'page' });
     wrap.append(h('section', { class: 'card' }, h('h2', '🗣️ ' + t('partners.title')), h('p', t('partners.intro', { level: plan.currentLevel(S.progress).code })),
       h('ul', { class: 'safety' }, h('li', t('partners.safe1')), h('li', t('partners.safe2')), h('li', t('partners.safe3')))));
+    wrap.append(h('section', { class: 'card rules' }, h('h2', '📜 ' + t('rules.title')),
+      h('ol', { class: 'safety' }, ['1', '2', '3', '4', '5'].map((n) => h('li', t('rules.' + n)))),
+      h('p', { class: 'note' }, t('rules.enforce')),
+      h('label', { class: 'switch' }, h('input', { type: 'checkbox', checked: S.partner.agreed, onchange: (e) => { S.partner.agreed = e.target.checked; store.save(); if (!S.partner.agreed) Partners.setOn(false); render(); } }),
+        h('span', h('b', t('rules.agree'))))));
+    Safety.el = h('div', { class: 'mod-live' });
+    const finish = () => { wrap.append(Safety.el); queueMicrotask(() => Safety.drawMod()); return wrap; };
     if (!Partners.room) {
       wrap.append(h('section', { class: 'card' }, h('p', { class: 'note' }, window.claude ? t('partners.connecting') : t('partners.unavailable'))));
-      return wrap;
+      return finish();
     }
+    if (Safety.isBanned()) { wrap.append(h('section', { class: 'card invite-in' }, h('p', t('partners.banned')))); return finish(); }
+    if (!S.partner.agreed) { wrap.append(h('section', { class: 'card' }, h('p', { class: 'note' }, t('rules.needAgree')))); return finish(); }
     wrap.append(h('section', { class: 'card' },
       h('label', { class: 'field' }, h('span', t('partners.name')), h('input', { type: 'text', maxlength: '30', value: S.partner.name || S.name, autocomplete: 'given-name',
         onchange: (e) => { S.partner.name = e.target.value.trim().slice(0, 30); store.save(); Partners.publish(); } })),
@@ -323,7 +436,7 @@
     Partners.el = h('div', { class: 'partners-live', 'aria-live': 'polite' });
     wrap.append(Partners.el);
     queueMicrotask(() => Partners.update());
-    return wrap;
+    return finish();
   }
   const speakBtn = (item, cls = '') => (Speech.available && E.canSpeak(item)
     ? h('button', { class: 'icon-btn ' + cls, type: 'button', 'aria-label': t('sound.play'), onclick: (e) => { e.stopPropagation(); Speech.play(item.speak, { user: true }); } }, '🔊')
@@ -860,7 +973,7 @@
 
   // Test hook (used by the browser tests, harmless in production).
   Speech.booted = true;
-  window.__ivrit = { store, E, I18N, Partners, go, toast, startStep, startPractice, setPlan, get plan() { return plan; }, get player() { return player; }, get t() { return t; }, Speech };
+  window.__ivrit = { store, E, I18N, Partners, Safety, go, toast, startStep, startPractice, setPlan, get plan() { return plan; }, get player() { return player; }, get t() { return t; }, Speech };
   document.addEventListener('visibilitychange', () => {});
   render();
 })();
