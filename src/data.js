@@ -437,7 +437,7 @@
       'אֲנִי עוֹבֵד בְּחֶבְרָה.|ani oved bekhevra.|I work for a company. (a man speaking)',
       'צֶוֶת|tsevet|team',
       'מַחְשֵׁב|makhshev|computer',
-      'אִימֵיְל|imeil|email',
+      'אִימֵייל|imeil|email',
       'פְּגִישָׁה|pgisha|meeting',
       'שְׁעוֹת עֲבוֹדָה|sha’ot avoda|working hours',
       'יֵשׁ לִי יוֹם עָמוּס.|yesh li yom amus.|I have a busy day.',
