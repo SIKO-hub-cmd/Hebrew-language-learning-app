@@ -8,6 +8,7 @@
     if (!Array.isArray(st.partner.blocked)) st.partner.blocked = [];
     st.partner.blocked = st.partner.blocked.filter((x) => typeof x === 'string').slice(-200);
     st.partner.name = String(st.partner.name || '').slice(0, 30);
+    st.partner.age = ['u13', 'teen', 'adult'].includes(st.partner.age) ? st.partner.age : '';
     st.partner.agreed = typeof st.partner.agreed === 'string' ? st.partner.agreed.slice(0, 20) : ''; // the Terms version agreed to
     if ('startUnit' in p) { p.startLevel = p.startUnit ? ((E.UNITS[p.startUnit] || {}).level || 0) : 0; delete p.startUnit; }
     if (!st.planned) {
@@ -227,6 +228,10 @@
   // of you the same Jitsi Meet link. The claude.ai viewer allows no microphone or WebRTC, so the call itself opens in
   // a new tab. Everything here is live only: nothing about partners is stored except your own block list.
   const lvlCode = (n) => (E.LEVELS[n] || {}).code || '';
+  // Display names can't carry contact details: links, e-mail addresses, @handles and phone numbers are removed.
+  const cleanName = (v) => String(v || '').replace(/https?:\/\/\S*|www\.\S*|\S+@\S+|@\w+|\S+\.(?:com|net|org|io|me|ly|gg)\b\S*/gi, '')
+    .replace(/[+(]?\d[\d\s().-]{4,}\d/g, '').replace(/\s+/g, ' ').trim().slice(0, 30);
+  const ageOk = () => S.partner.age === 'teen' || S.partner.age === 'adult';
   const Partners = {
     room: null, peers: [], me: null, el: null,
     on: false, invite: null, accepted: null, declined: new Set(), call: null,
@@ -247,27 +252,30 @@
       if (!x || typeof x !== 'object' || x.on !== true) return null;
       const lvl = Number.isInteger(x.lvl) && x.lvl >= 0 && x.lvl <= 6 ? x.lvl : null;
       if (lvl == null) return null;
+      if (x.age !== 'teen' && x.age !== 'adult') return null;
       const lang = I18N.LANGS.find((l) => l.code === x.lang);
-      return { peer: p.peer, by: p.by, guest: p.guest, name: String(x.name || '').slice(0, 30) || t('partners.anon'), lvl, lang: lang ? lang.name : '', inv: x.inv, acc: x.acc, dec: x.dec };
+      return { peer: p.peer, by: p.by, guest: p.guest, name: cleanName(x.name) || t('partners.anon'), lvl, age: x.age, lang: lang ? lang.name : '', inv: x.inv, acc: x.acc, dec: x.dec };
     },
     publish() {
       if (!this.room) return;
-      const mine = this.on ? { on: true, name: (S.partner.name || S.name || '').slice(0, 30), lvl: this.level(), lang: t.code, inv: this.invite, acc: this.accepted, dec: null } : { on: false };
+      const mine = this.on ? { on: true, name: cleanName(S.partner.name || S.name), age: S.partner.age, lvl: this.level(), lang: t.code, inv: this.invite, acc: this.accepted, dec: null } : { on: false };
       this.room.presence({ ivrit: mine }).catch(() => {});
     },
-    setOn(v) { if (v && (Safety.isBanned() || !agreedNow())) v = false; this.on = v; if (!v) { this.invite = null; this.accepted = null; } this.publish(); this.update(); },
+    setOn(v) { if (v && (Safety.isBanned() || !agreedNow() || !ageOk())) v = false; this.on = v; if (!v) { this.invite = null; this.accepted = null; } this.publish(); this.update(); },
     sendInvite(c) { this.invite = { to: c.peer, id: this.id(), at: Date.now() }; this.publish(); this.update(); },
     cancel() { this.invite = null; this.publish(); this.update(); },
     accept(c) { this.accepted = { to: c.peer, id: c.inv.id }; this.call = { id: c.inv.id, name: c.name, card: c }; this.publish(); this.update(); },
     decline(c) { this.declined.add(c.inv.id); this.update(); },
     block(c) { S.partner.blocked.push(c.by || c.peer); store.save(); if (this.invite && this.invite.to === c.peer) this.invite = null; this.declined.add(c.inv && c.inv.id); this.publish(); this.update(); },
     endCall() { this.call = null; this.invite = null; this.accepted = null; this.publish(); this.update(); },
-    link(id) { return 'https://meet.jit.si/IvritPractice-' + id; },
+    // Calls start voice-only (camera off); people can still turn video on in Jitsi themselves.
+    link(id) { return 'https://meet.jit.si/IvritPractice-' + id + '#config.startAudioOnly=true&config.startWithVideoMuted=true&config.prejoinConfig.enabled=true'; },
     // Redraw only the live part of the page, so typing in the name field isn't interrupted.
     update() {
       if (!this.el || !document.body.contains(this.el)) return;
       const me = this.self(), myPeer = me && me.peer, now = Date.now();
-      const cards = this.peers.filter((p) => !p.isMe && p.kind === 'viewer' && !this.blocked(p)).map((p) => this.card(p)).filter(Boolean);
+      // Teens (13–17) only ever see and hear from teens, adults only from adults.
+      const cards = this.peers.filter((p) => !p.isMe && p.kind === 'viewer' && !this.blocked(p)).map((p) => this.card(p)).filter((c) => c && c.age === S.partner.age);
       // My invite was answered?
       if (this.invite) {
         const to = cards.find((c) => c.peer === this.invite.to);
@@ -314,7 +322,8 @@
   // A report goes to reports/<reporter id> (one document per reporter, newest 30 kept). Only the app's owner and
   // editors can read reports; they can ban an account (bans/<id>, readable by everyone so every copy of the app hides
   // that learner) and mark reports reviewed. Reporting also blocks the learner for the reporter straight away.
-  const REASONS = ['harass', 'sexual', 'spam', 'personal', 'other'];
+  const REASONS = ['child', 'discrim', 'harass', 'sexual', 'spam', 'personal', 'other'];
+  const URGENT = ['child', 'discrim']; // shown first, marked urgent
   const Safety = {
     db: null, me: null, admin: false, ready: false, banned: new Set(), reports: [], reviews: {}, el: null,
     async init() {
@@ -353,7 +362,7 @@
       const ref = this.db.doc('reports/' + this.me);
       const snap = await ref.get();
       const old = snap.exists && Array.isArray(snap.data().list) ? snap.data().list : [];
-      const entry = { id: Partners.id(), who: typeof c.by === 'string' ? c.by : null, name: c.name, lvl: c.lvl, reason, details: details.slice(0, 500), at: Date.now() };
+      const entry = { id: Partners.id(), who: typeof c.by === 'string' ? c.by : null, name: c.name, lvl: c.lvl, age: c.age || '', myAge: S.partner.age, reason, details: details.slice(0, 500), at: Date.now() };
       await ref.set({ uid: this.me, list: [...old, entry].slice(-30) });
       return true;
     },
@@ -364,9 +373,12 @@
     drawMod() {
       const el = this.el; el.textContent = '';
       if (!this.admin) return;
-      const open = this.reports.filter((r) => !this.reviews[r.id]), done = this.reports.filter((r) => this.reviews[r.id]);
+      const urgentFirst = (a, b) => (URGENT.includes(b.reason) - URGENT.includes(a.reason)) || (+b.at || 0) - (+a.at || 0);
+      const open = this.reports.filter((r) => !this.reviews[r.id]).sort(urgentFirst), done = this.reports.filter((r) => this.reviews[r.id]);
       const act = (fn) => async () => { try { await fn(); } catch { toast(t('mod.failed')); } };
-      const row = (r) => h('article', { class: 'report' + (this.reviews[r.id] ? ' done' : '') },
+      const row = (r) => h('article', { class: 'report' + (this.reviews[r.id] ? ' done' : '') + (URGENT.includes(r.reason) ? ' urgent' : '') },
+        URGENT.includes(r.reason) && !this.reviews[r.id] ? h('span', { class: 'chip urgent' }, '🚨 ' + t('mod.urgent')) : null,
+        r.age === 'teen' || r.myAge === 'teen' ? h('small', t('mod.teens')) : null,
         h('b', t('mod.item', { name: r.name || t('partners.anon'), level: Number.isInteger(r.lvl) ? lvlCode(r.lvl) : '?', reason: t('report.r_' + r.reason) })),
         r.details ? h('p', { class: 'report-text' }, String(r.details).slice(0, 500)) : null,
         h('small', t('mod.by', { id: String(r.from).slice(0, 8), when: new Date(+r.at || 0).toLocaleString(t.code) })),
@@ -429,12 +441,32 @@
     dlg.querySelector('input').focus();
   }
 
+  // Age group: chosen once. 13–17 are matched only with 13–17, adults only with adults; under 13 can't use partners.
+  function ageCard() {
+    const label = { u13: t('age.u13'), teen: t('age.teen'), adult: t('age.adult') };
+    if (S.partner.age) {
+      return h('section', { class: 'card' + (S.partner.age === 'u13' ? ' invite-in' : '') },
+        h('p', h('b', t('age.locked', { group: label[S.partner.age] }))),
+        h('p', { class: 'note' }, t(S.partner.age === 'u13' ? 'age.u13Note' : S.partner.age === 'teen' ? 'age.teenNote' : 'age.adultNote')),
+        S.partner.age === 'teen' ? h('p', { class: 'note warn' }, t('partners.teenSafe')) : null);
+    }
+    let pick = '';
+    return h('section', { class: 'card' }, h('h2', t('age.q')), h('p', { class: 'note' }, t('age.why')),
+      h('div', { class: 'choices', role: 'radiogroup' }, ['u13', 'teen', 'adult'].map((a) => h('label', { class: 'choice' },
+        h('input', { type: 'radio', name: 'age', value: a, onchange: () => { pick = a; } }), h('span', label[a])))),
+      h('button', { class: 'btn primary', onclick: async () => {
+        if (!pick) { toast(t('age.pick')); return; }
+        if (!(await ask(t('age.confirm', { group: label[pick] }), t('common.ok')))) return;
+        S.partner.age = pick; store.save(); render();
+      } }, t('age.save')));
+  }
+
   function partnersView() {
     const wrap = h('div', { class: 'page' });
     wrap.append(h('section', { class: 'card' }, h('h2', '🗣️ ' + t('partners.title')), h('p', t('partners.intro', { level: plan.currentLevel(S.progress).code })),
       h('ul', { class: 'safety' }, h('li', t('partners.safe1')), h('li', t('partners.safe2')), h('li', t('partners.safe3')))));
     wrap.append(h('section', { class: 'card rules' }, h('h2', '📜 ' + t('rules.title')),
-      h('ol', { class: 'safety' }, ['1', '2', '3', '4', '5'].map((n) => h('li', t('rules.' + n)))),
+      h('ol', { class: 'safety' }, ['1', '6', '2', '3', '4', '5'].map((n) => h('li', t('rules.' + n)))),
       h('p', { class: 'note' }, t('rules.enforce')),
       S.partner.agreed && !agreedNow() ? h('p', { class: 'note warn' }, t('rules.changed')) : null,
       h('button', { class: 'link', onclick: termsDialog }, '📄 ' + t('terms.read')),
@@ -448,9 +480,11 @@
     }
     if (Safety.isBanned()) { wrap.append(h('section', { class: 'card invite-in' }, h('p', t('partners.banned')))); return finish(); }
     if (!agreedNow()) { wrap.append(h('section', { class: 'card' }, h('p', { class: 'note' }, t('rules.needAgree')))); return finish(); }
+    wrap.append(ageCard());
+    if (!ageOk()) return finish();
     wrap.append(h('section', { class: 'card' },
-      h('label', { class: 'field' }, h('span', t('partners.name')), h('input', { type: 'text', maxlength: '30', value: S.partner.name || S.name, autocomplete: 'given-name',
-        onchange: (e) => { S.partner.name = e.target.value.trim().slice(0, 30); store.save(); Partners.publish(); } })),
+      h('label', { class: 'field' }, h('span', t('partners.name')), h('input', { type: 'text', maxlength: '30', value: cleanName(S.partner.name || S.name), autocomplete: 'given-name',
+        onchange: (e) => { S.partner.name = cleanName(e.target.value); e.target.value = S.partner.name; store.save(); Partners.publish(); } }), h('small', { class: 'field-hint' }, t('partners.nameHint'))),
       h('label', { class: 'switch' }, h('input', { type: 'checkbox', checked: Partners.on, onchange: (e) => Partners.setOn(e.target.checked) }),
         h('span', h('b', t('partners.available')), h('small', t('partners.availableHint')))),
       S.partner.blocked.length ? h('button', { class: 'link', onclick: () => { S.partner.blocked = []; store.save(); Partners.update(); toast(t('partners.unblocked')); } }, t('partners.unblock', { n: S.partner.blocked.length })) : null));

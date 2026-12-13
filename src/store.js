@@ -10,7 +10,7 @@
     goal: 'general', // what the learner wants to achieve — shapes the path and exercise mix
     pace: 'p10',     // time per day — shapes lesson length and the daily XP target
     settings: { nikud: true, translit: true, dailyGoal: 20, rate: 0.85, lang: null },
-    partner: { name: '', blocked: [], agreed: '' },
+    partner: { name: '', blocked: [], agreed: '', age: '' },
     progress: { lessons: {}, startLevel: 0 }, // units below startLevel are skipped (placement)
     xp: 0,
     days: {},      // 'YYYY-MM-DD' -> XP earned that day
@@ -63,7 +63,9 @@
     out.seen = Object.assign({}, b.seen, a.seen);
     const obj = (x) => (x && typeof x === 'object' ? x : {}), list = (x) => (Array.isArray(x) ? x.filter((v) => typeof v === 'string') : []);
     const pa = obj(a.partner), pb = obj(b.partner);
-    out.partner = { name: String(pa.name || pb.name || ''), blocked: [...new Set([...list(pa.blocked), ...list(pb.blocked)])], agreed: [pa.agreed, pb.agreed].filter((x) => typeof x === 'string').sort().pop() || '' }; // newest Terms version either side agreed to
+    out.partner = { name: String(pa.name || pb.name || ''), blocked: [...new Set([...list(pa.blocked), ...list(pb.blocked)])], agreed: [pa.agreed, pb.agreed].filter((x) => typeof x === 'string').sort().pop() || '',
+      // An age group, once chosen, isn't changed by a sync; the younger group wins if two devices disagree.
+      age: ['u13', 'teen', 'adult'].find((g) => g === pa.age || g === pb.age) || '' }; // newest Terms version either side agreed to
     return out;
   }
 

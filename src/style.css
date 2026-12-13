@@ -277,3 +277,5 @@ main#view { outline: none; }
 .terms li { margin: 4px 0; }
 .fine .link { padding: 0; }
 .terms section p { margin: 0 0 8px; } .terms:focus { outline: none; }
+.report.urgent { border-color: #e39a9a; background: #fff4f4; }
+.chip.urgent { background: var(--red); color: #fff; border-color: var(--red); justify-self: start; font-weight: 700; }

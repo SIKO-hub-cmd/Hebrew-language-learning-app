@@ -5,7 +5,7 @@ const path = require('node:path');
 const T = require('../src/terms.js');
 
 test('terms have a version, every section has a heading and text, and TERMS.md matches', () => {
-  assert.match(T.version, /^\d{4}-\d{2}-\d{2}$/);
+  assert.match(T.version, /^\d{4}-\d{2}-\d{2}(\.\d+)?$/);
   assert.ok(T.sections.length >= 10);
   for (const s of T.sections) {
     assert.ok(s.h && s.body.length, s.h);
@@ -19,5 +19,5 @@ test('terms have a version, every section has a heading and text, and TERMS.md m
 
 test('the terms cover what the app actually does', () => {
   const md = T.markdown();
-  for (const must of ['18', 'Jitsi Meet', 'report', 'ban', 'block', 'Anthropic', 'machine', 'as is', 'English text applies']) assert.ok(md.includes(must), must);
+  for (const must of ['13–17', 'zero tolerance', 'antisemitism', 'police', 'Jitsi Meet', 'report', 'ban', 'block', 'Anthropic', 'machine', 'as is', 'English text applies']) assert.ok(md.includes(must), must);
 });
