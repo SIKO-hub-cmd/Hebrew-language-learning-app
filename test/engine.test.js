@@ -250,3 +250,22 @@ test('goal mix changes the exercise mix', () => {
   assert.ok(cnt('write', 'type') > cnt('balanced', 'type'), 'writing goal types more');
   assert.ok(cnt('read', 'match') > cnt('balanced', 'match'), 'reading goal gets an extra matching round');
 });
+
+test('everyday spelling (vowel points off) is well formed', () => {
+  for (const it of E.ALL_ITEMS.filter((x) => x.kind === 'words')) {
+    assert.ok(!/[֑-ֽֿ-ׇ]/.test(it.plain), it.id + ' plain has no points');
+    const a = it.he.trim().split(/\s+/), b = it.plain.trim().split(/\s+/);
+    assert.equal(b.length, a.length, it.id + ' same number of words');
+    // Unpointed spelling only ADDS vowel letters (ו, י) to the pointed word's letters.
+    a.forEach((w, i) => {
+      const base = E.stripNikud(w); let k = 0;
+      for (const ch of b[i]) { if (ch === base[k]) k++; else assert.ok('וי'.includes(ch), `${it.id}: ${b[i]} vs ${base}`); }
+      assert.equal(k, base.length, `${it.id}: ${b[i]} keeps every letter of ${base}`);
+    });
+  }
+  assert.equal(E.ITEM_BY_ID['a1:1'].plain, 'בוקר טוב');
+  assert.equal(E.checkTyped(E.ITEM_BY_ID['b3:6'], 'חורף').ok, true);
+  assert.equal(E.checkTyped(E.ITEM_BY_ID['b3:6'], 'חרף').ok, true);
+  const ex = E.lessonExercises(E.unitById('b2'), 0, { rand: E.rng(5), canListen: false, length: 'deep' }).find((x) => x.type === 'build');
+  if (ex) assert.ok(ex.bank.every((t) => t.plain && !/[ְ-ּ]/.test(t.plain)));
+});

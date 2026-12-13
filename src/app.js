@@ -4,6 +4,10 @@
   // Upgrade older saves: placement used to be a unit index, and there was no goal or time-per-day.
   const normalize = (st) => {
     const p = st.progress;
+    if (!st.partner || typeof st.partner !== 'object') st.partner = { name: '', blocked: [] };
+    if (!Array.isArray(st.partner.blocked)) st.partner.blocked = [];
+    st.partner.blocked = st.partner.blocked.filter((x) => typeof x === 'string').slice(-200);
+    st.partner.name = String(st.partner.name || '').slice(0, 30);
     if ('startUnit' in p) { p.startLevel = p.startUnit ? ((E.UNITS[p.startUnit] || {}).level || 0) : 0; delete p.startUnit; }
     if (!st.planned) {
       const near = E.PACES.reduce((best, x) => (Math.abs(x.goalXp - st.settings.dailyGoal) < Math.abs(best.goalXp - st.settings.dailyGoal) ? x : best));
@@ -22,7 +26,10 @@
     t = I18N.translator(code);
     E.setLanguage(code === 'en' ? null : I18N.PACKS[code]);
     document.documentElement.lang = code;
+    document.documentElement.dir = I18N.PACKS[code] && I18N.PACKS[code].rtl ? 'rtl' : 'ltr';
   }
+  // Course languages made with Google Translate say so wherever the language is picked.
+  const machineNote = () => (I18N.PACKS[t.code] && I18N.PACKS[t.code].machine ? h('small', { class: 'field-hint machine' }, '⚠️ ' + t('profile.machine')) : null);
   applyLang();
   const langSelect = (onpick) => h('select', { class: 'lang-select', 'aria-label': t('profile.lang'), onchange: (e) => onpick(e.target.value) },
     I18N.LANGS.map((l) => h('option', { value: l.code, selected: l.code === t.code }, l.name)));
@@ -75,10 +82,10 @@
   // ── Hebrew text display ──────────────────────────────────────
   // Letters and vowel signs always keep their points; words follow the "vowel points" setting.
   function heSpan(item, cls = '') {
-    const text = item.kind === 'words' && !S.settings.nikud ? E.stripNikud(item.he) : item.he;
+    const text = item.kind === 'words' && !S.settings.nikud ? item.plain : item.he;
     return h('span', { class: 'he ' + cls, lang: 'he', dir: 'rtl' }, text);
   }
-  const heText = (item) => (item.kind === 'words' && !S.settings.nikud ? E.stripNikud(item.he) : item.he);
+  const heText = (item) => (item.kind === 'words' && !S.settings.nikud ? item.plain : item.he);
   const trSpan = (item, cls = '') => (S.settings.translit ? h('span', { class: 'tr ' + cls }, item.tr) : null);
 
   // ── Speech ───────────────────────────────────────────────────
@@ -212,6 +219,112 @@
     } catch { /* sync is a bonus: the app keeps working from this browser */ }
   }
   if (window.claude && typeof window.claude.use === 'function') initCloud();
+
+  // ── Speaking partners ────────────────────────────────────────
+  // Learners who have the page open and say they're free to talk publish a small presence record (first name,
+  // level, course language). You see those at your level or higher and can invite one; an accepted invite gives both
+  // of you the same Jitsi Meet link. The claude.ai viewer allows no microphone or WebRTC, so the call itself opens in
+  // a new tab. Everything here is live only: nothing about partners is stored except your own block list.
+  const Partners = {
+    room: null, peers: [], me: null, el: null,
+    on: false, invite: null, accepted: null, declined: new Set(), call: null,
+    INVITE_MS: 120000,
+    async init() {
+      try { this.room = await window.claude.use('room'); } catch { this.room = null; }
+      if (!this.room) return;
+      this.room.onPeers(({ peers }) => { this.peers = peers; this.update(); });
+      if (route === 'partners' && !player) render();
+    },
+    id() { const a = new Uint8Array(8); crypto.getRandomValues(a); return Array.from(a, (b) => (b % 36).toString(36)).join(''); },
+    level() { return plan.currentLevel(S.progress).n; },
+    self() { return this.peers.find((p) => p.isMe && p.sameTab) || null; },
+    blocked(p) { return S.partner.blocked.includes(p.by || p.peer); },
+    // A presence record from someone else is untrusted: keep only well-formed fields.
+    card(p) {
+      const x = p.presence && p.presence.ivrit;
+      if (!x || typeof x !== 'object' || x.on !== true) return null;
+      const lvl = Number.isInteger(x.lvl) && x.lvl >= 0 && x.lvl <= 6 ? x.lvl : null;
+      if (lvl == null) return null;
+      const lang = I18N.LANGS.find((l) => l.code === x.lang);
+      return { peer: p.peer, by: p.by, guest: p.guest, name: String(x.name || '').slice(0, 30) || t('partners.anon'), lvl, lang: lang ? lang.name : '', inv: x.inv, acc: x.acc, dec: x.dec };
+    },
+    publish() {
+      if (!this.room) return;
+      const mine = this.on ? { on: true, name: (S.partner.name || S.name || '').slice(0, 30), lvl: this.level(), lang: t.code, inv: this.invite, acc: this.accepted, dec: null } : { on: false };
+      this.room.presence({ ivrit: mine }).catch(() => {});
+    },
+    setOn(v) { this.on = v; if (!v) { this.invite = null; this.accepted = null; } this.publish(); this.update(); },
+    sendInvite(c) { this.invite = { to: c.peer, id: this.id(), at: Date.now() }; this.publish(); this.update(); },
+    cancel() { this.invite = null; this.publish(); this.update(); },
+    accept(c) { this.accepted = { to: c.peer, id: c.inv.id }; this.call = { id: c.inv.id, name: c.name }; this.publish(); this.update(); },
+    decline(c) { this.declined.add(c.inv.id); this.update(); },
+    block(c) { S.partner.blocked.push(c.by || c.peer); store.save(); if (this.invite && this.invite.to === c.peer) this.invite = null; this.declined.add(c.inv && c.inv.id); this.publish(); this.update(); },
+    endCall() { this.call = null; this.invite = null; this.accepted = null; this.publish(); this.update(); },
+    link(id) { return 'https://meet.jit.si/IvritPractice-' + id; },
+    // Redraw only the live part of the page, so typing in the name field isn't interrupted.
+    update() {
+      if (!this.el || !document.body.contains(this.el)) return;
+      const me = this.self(), myPeer = me && me.peer, now = Date.now();
+      const cards = this.peers.filter((p) => !p.isMe && p.kind === 'viewer' && !this.blocked(p)).map((p) => this.card(p)).filter(Boolean);
+      // My invite was answered?
+      if (this.invite) {
+        const to = cards.find((c) => c.peer === this.invite.to);
+        if (!to || now - this.invite.at > this.INVITE_MS) { this.invite = null; this.publish(); toast(t('partners.noAnswer')); }
+        else if (to.acc && to.acc.to === myPeer && to.acc.id === this.invite.id) { this.call = { id: this.invite.id, name: to.name }; this.invite = null; this.publish(); }
+      }
+      const incoming = cards.filter((c) => c.inv && c.inv.to === myPeer && typeof c.inv.id === 'string' && /^[a-z0-9]{6,16}$/.test(c.inv.id)
+        && !this.declined.has(c.inv.id) && !(this.call && this.call.id === c.inv.id) && now - (+c.inv.at || 0) < this.INVITE_MS);
+      const mine = this.level();
+      const list = cards.filter((c) => c.lvl >= mine).sort((a, b) => a.lvl - b.lvl);
+      const lvlCode = (n) => (E.LEVELS[n] || {}).code || '';
+      const el = this.el; el.textContent = '';
+      if (this.call) {
+        el.append(h('section', { class: 'card call-ready' }, h('h2', '📞 ' + t('partners.ready', { name: this.call.name })),
+          h('p', t('partners.readyText')),
+          h('div', { class: 'row' }, h('a', { class: 'btn primary big', href: this.link(this.call.id), target: '_blank', rel: 'noopener noreferrer' }, t('partners.join')),
+            h('button', { class: 'btn', onclick: () => this.endCall() }, t('partners.done')))));
+      }
+      for (const c of incoming) {
+        el.append(h('section', { class: 'card invite-in', role: 'alert' }, h('h2', t('partners.incoming', { name: c.name, level: lvlCode(c.lvl) })),
+          h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: () => this.accept(c) }, t('partners.accept')),
+            h('button', { class: 'btn', onclick: () => this.decline(c) }, t('partners.decline')),
+            h('button', { class: 'btn danger', onclick: () => this.block(c) }, t('partners.block')))));
+      }
+      if (!this.on) { el.append(h('p', { class: 'note' }, t('partners.offHint'))); return; }
+      el.append(h('h2', { class: 'level-h' }, t('partners.online'), h('small', String(list.length))));
+      if (!list.length) el.append(h('p', { class: 'note' }, t('partners.nobody')));
+      el.append(h('div', { class: 'partner-list' }, list.map((c) => {
+        const waiting = this.invite && this.invite.to === c.peer;
+        return h('article', { class: 'partner' },
+          h('div', { class: 'partner-who' }, h('b', c.name), h('span', { class: 'chip lvl' }, lvlCode(c.lvl)), c.lang ? h('small', c.lang) : null),
+          h('div', { class: 'row' },
+            waiting ? h('button', { class: 'btn', onclick: () => this.cancel() }, t('partners.waiting'))
+              : h('button', { class: 'btn primary', disabled: !!this.invite || !!this.call, onclick: () => this.sendInvite(c) }, t('partners.invite')),
+            h('button', { class: 'link', onclick: () => this.block(c) }, t('partners.block'))));
+      })));
+    }
+  };
+  if (window.claude && typeof window.claude.use === 'function') Partners.init();
+
+  function partnersView() {
+    const wrap = h('div', { class: 'page' });
+    wrap.append(h('section', { class: 'card' }, h('h2', '🗣️ ' + t('partners.title')), h('p', t('partners.intro', { level: plan.currentLevel(S.progress).code })),
+      h('ul', { class: 'safety' }, h('li', t('partners.safe1')), h('li', t('partners.safe2')), h('li', t('partners.safe3')))));
+    if (!Partners.room) {
+      wrap.append(h('section', { class: 'card' }, h('p', { class: 'note' }, window.claude ? t('partners.connecting') : t('partners.unavailable'))));
+      return wrap;
+    }
+    wrap.append(h('section', { class: 'card' },
+      h('label', { class: 'field' }, h('span', t('partners.name')), h('input', { type: 'text', maxlength: '30', value: S.partner.name || S.name, autocomplete: 'given-name',
+        onchange: (e) => { S.partner.name = e.target.value.trim().slice(0, 30); store.save(); Partners.publish(); } })),
+      h('label', { class: 'switch' }, h('input', { type: 'checkbox', checked: Partners.on, onchange: (e) => Partners.setOn(e.target.checked) }),
+        h('span', h('b', t('partners.available')), h('small', t('partners.availableHint')))),
+      S.partner.blocked.length ? h('button', { class: 'link', onclick: () => { S.partner.blocked = []; store.save(); Partners.update(); toast(t('partners.unblocked')); } }, t('partners.unblock', { n: S.partner.blocked.length })) : null));
+    Partners.el = h('div', { class: 'partners-live', 'aria-live': 'polite' });
+    wrap.append(Partners.el);
+    queueMicrotask(() => Partners.update());
+    return wrap;
+  }
   const speakBtn = (item, cls = '') => (Speech.available && E.canSpeak(item)
     ? h('button', { class: 'icon-btn ' + cls, type: 'button', 'aria-label': t('sound.play'), onclick: (e) => { e.stopPropagation(); Speech.play(item.speak, { user: true }); } }, '🔊')
     : null);
@@ -227,7 +340,7 @@
     $app.textContent = '';
     if (player) { $app.append(playerView()); return; }
     if (!S.onboarded) { $app.append(welcomeView()); return; }
-    $app.append(topBar(), h('main', { id: 'view', tabindex: '-1' }, { learn: learnView, letters: lettersView, practice: practiceView, profile: profileView }[route]()));
+    $app.append(topBar(), h('main', { id: 'view', tabindex: '-1' }, { learn: learnView, letters: lettersView, practice: practiceView, partners: partnersView, profile: profileView }[route]()));
   }
   store.onChange(() => { /* views re-render explicitly */ });
 
@@ -235,7 +348,7 @@
     const goal = S.settings.dailyGoal, today = store.today();
     const pct = Math.min(100, Math.round((today / goal) * 100));
     const lvl = plan.currentLevel(S.progress);
-    const nav = [['learn', t('nav.learn'), '🧭'], ['letters', t('nav.letters'), 'א'], ['practice', t('nav.practice'), '🎯'], ['profile', t('nav.profile'), '👤']];
+    const nav = [['learn', t('nav.learn'), '🧭'], ['letters', t('nav.letters'), 'א'], ['practice', t('nav.practice'), '🎯'], ['partners', t('nav.partners'), '🗣️'], ['profile', t('nav.profile'), '👤']];
     return h('header', { class: 'top' },
       h('div', { class: 'brand' }, h('span', { class: 'he brand-he', lang: 'he', dir: 'rtl' }, 'עברית'), h('span', { class: 'brand-en' }, 'Ivrit')),
       h('nav', { 'aria-label': t('nav.aria') }, nav.map(([id, name, ic]) => h('button', { class: 'nav-btn' + (route === id ? ' on' : ''), 'aria-current': route === id ? 'page' : null, onclick: () => go(id) }, h('span', { class: 'nav-ic', 'aria-hidden': 'true' }, ic), name))),
@@ -293,7 +406,7 @@
     const opts = choices.map(([t, d, lvl], i) => h('label', { class: 'choice' }, h('input', { type: 'radio', name: 'start', value: lvl, checked: i === 0, onchange: () => { start = lvl; } }), h('span', h('b', t), h('small', d))));
     const fields = planFields(chosen, (v) => { chosen = v; });
     return h('main', { class: 'welcome', id: 'view' },
-      h('label', { class: 'lang-pick' }, h('span', '🌐 ' + t('welcome.lang')), langSelect((code) => { S.settings.lang = code; store.save(); render(); })),
+      h('label', { class: 'lang-pick' }, h('span', '🌐 ' + t('welcome.lang')), langSelect((code) => { S.settings.lang = code; store.save(); render(); }), machineNote()),
       h('div', { class: 'hero' }, h('div', { class: 'he hero-he', lang: 'he', dir: 'rtl' }, 'שלום!'), h('h1', t('welcome.title')), h('p', t('welcome.text'))),
       h('form', { class: 'card form', onsubmit: (e) => {
         e.preventDefault();
@@ -403,7 +516,7 @@
         h('p', { class: 'note' }, t('profile.planNote', { min: lessonMinutes(), xp: pace().goalXp, mix: t('mix.' + plan.goal.mix) })),
         h('button', { class: 'btn', onclick: planDialog }, t('profile.changePlan'))),
       h('section', { class: 'card' }, h('h2', t('profile.settings')),
-        h('label', { class: 'field' }, h('span', '🌐 ' + t('profile.lang')), langSelect((code) => { S.settings.lang = code; store.save(); render(); }), h('small', { class: 'field-hint' }, t('profile.langHint'))),
+        h('label', { class: 'field' }, h('span', '🌐 ' + t('profile.lang')), langSelect((code) => { S.settings.lang = code; store.save(); render(); }), h('small', { class: 'field-hint' }, t('profile.langHint')), machineNote()),
         toggle(t('profile.nikud'), t('profile.nikudHint'), 'nikud'),
         toggle(t('profile.translit'), t('profile.translitHint'), 'translit'),
         h('label', { class: 'field' }, h('span', t('profile.speed')), h('select', { onchange: (e) => { S.settings.rate = +e.target.value; store.save(); } }, [[0.6, t('profile.slow')], [0.85, t('profile.normal')], [1.05, t('profile.fast')]].map(([r, n]) => h('option', { value: r, selected: r === S.settings.rate }, n)))),
@@ -621,7 +734,7 @@
     const bankEl = h('div', { class: 'bank', dir: 'rtl' });
     const ansEl = h('div', { class: 'answer-line', dir: 'rtl', 'aria-label': t('build.aria') });
     let readyCb = null;
-    const tile = (t, inAnswer) => h('button', { class: 'word-tile he', lang: 'he', type: 'button', onclick: () => { if (player.state !== 'idle') return; if (inAnswer) answer.splice(answer.indexOf(t.key), 1); else answer.push(t.key); draw(); readyCb && readyCb(answer.length > 0); } }, S.settings.nikud ? t.text : E.stripNikud(t.text));
+    const tile = (t, inAnswer) => h('button', { class: 'word-tile he', lang: 'he', type: 'button', onclick: () => { if (player.state !== 'idle') return; if (inAnswer) answer.splice(answer.indexOf(t.key), 1); else answer.push(t.key); draw(); readyCb && readyCb(answer.length > 0); } }, S.settings.nikud ? t.text : t.plain);
     function draw() {
       ansEl.textContent = ''; bankEl.textContent = '';
       answer.forEach((k) => ansEl.append(tile(ex.bank.find((b) => b.key === k), true)));
@@ -747,7 +860,7 @@
 
   // Test hook (used by the browser tests, harmless in production).
   Speech.booted = true;
-  window.__ivrit = { store, E, I18N, go, toast, startStep, startPractice, setPlan, get plan() { return plan; }, get player() { return player; }, get t() { return t; }, Speech };
+  window.__ivrit = { store, E, I18N, Partners, go, toast, startStep, startPractice, setPlan, get plan() { return plan; }, get player() { return player; }, get t() { return t; }, Speech };
   document.addEventListener('visibilitychange', () => {});
   render();
 })();

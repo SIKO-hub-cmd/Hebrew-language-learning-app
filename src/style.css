@@ -13,8 +13,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 button:disabled { cursor: not-allowed; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: 8px 12px; z-index: 100; }
-.skip:focus { left: 8px; top: 8px; }
+.skip { position: absolute; left: 8px; top: -60px; background: var(--ink); color: #fff; padding: 8px 12px; z-index: 100; }
+.skip:focus { top: 8px; }
 
 .he { font-family: var(--he-font); unicode-bidi: isolate; }
 .tr { color: var(--muted); font-style: italic; }
@@ -238,3 +238,19 @@ main#view { outline: none; }
 .field { flex-wrap: wrap; }
 .field select, .field input[type=text] { max-width: 100%; }
 .stat span { overflow-wrap: anywhere; }
+
+/* speaking partners */
+.safety { margin: 8px 0 0; padding-inline-start: 20px; color: var(--muted); }
+.safety li { margin: 4px 0; }
+.partner-list { display: grid; gap: 10px; }
+.partner { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.partner > * { min-width: 0; }
+.partner-who { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.partner-who b { overflow-wrap: anywhere; }
+.partner-who small { color: var(--muted); }
+.call-ready { border-color: var(--blue); background: var(--blue-l); }
+.invite-in { border-color: #f0c36d; background: #fff8e6; }
+.partners-live > * + * { margin-top: 12px; }
+@media (max-width: 640px) {
+  .nav-btn { font-size: .78rem; padding: 8px 2px; flex-direction: column; gap: 2px; }
+}

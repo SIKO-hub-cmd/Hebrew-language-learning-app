@@ -85,5 +85,8 @@ test('translator falls back to English and fills variables', () => {
   assert.equal(en.code, 'en');
   assert.equal(en('top.today', { a: 3, b: 20 }), '3/20 XP today');
   assert.equal(I.detect(['ru-RU', 'en']), codes.includes('ru') ? 'ru' : 'en');
-  assert.equal(I.detect(['ja']), 'en');
+  assert.equal(I.detect(['ja']), codes.includes('ja') ? 'ja' : 'en');
+  assert.equal(I.detect(['sw-KE']), 'en');
+  assert.equal(I.detect(['nb-NO']), codes.includes('no') ? 'no' : 'en');
+  assert.equal(I.detect(['zh-CN']), codes.includes('zh') ? 'zh' : 'en');
 });

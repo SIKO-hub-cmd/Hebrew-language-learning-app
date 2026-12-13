@@ -108,7 +108,36 @@
     'result.out': 'Out of focus', 'result.outText': 'Too many slips this time — that’s normal! Have another go; the words will stick.',
     'result.stars': '{n} of 3 stars', 'result.practice': 'Practice complete', 'result.cp': 'Checkpoint passed!', 'result.lesson': 'Lesson complete!',
     'result.goal': '🔥 Daily goal reached! Day streak: {n}', 'result.acc': 'accuracy', 'result.mistakes': 'mistakes', 'result.time': 'time', 'result.min': '{n} min',
-    'result.learned': 'In this lesson', 'result.missed': 'Worth another look', 'result.again': 'Try again', 'result.next': 'Next: {x}', 'result.back': 'Back to path'
+"nav.partners": "Partners",
+    "partners.title": "Speaking partners",
+    "partners.intro": "Practise speaking Hebrew with other learners who have this app open right now. You see learners at your level ({level}) or higher.",
+    "partners.safe1": "Use your first name only, and never share your address, phone number or other personal details.",
+    "partners.safe2": "Calls open in Jitsi Meet, a free video-call service, in a new tab. Leave whenever you like.",
+    "partners.safe3": "Block hides someone and ignores their invites from then on.",
+    "partners.unavailable": "Speaking partners work in the version of this app hosted on claude.ai, once it has been shared with other learners.",
+    "partners.connecting": "Connecting to other learners… If nothing appears, live features aren’t available on this page.",
+    "partners.name": "Name others see",
+    "partners.available": "I’m free to talk now",
+    "partners.availableHint": "While this is on and the page is open, other learners can see your name, level and course language.",
+    "partners.offHint": "Turn on “I’m free to talk now” to see who is online and to receive invites.",
+    "partners.online": "Learners online at your level or higher",
+    "partners.nobody": "Nobody at your level or higher is free right now. Keep this page open — invites appear here.",
+    "partners.invite": "📞 Invite to a call",
+    "partners.waiting": "Waiting… (cancel)",
+    "partners.noAnswer": "No answer — the invite was cancelled.",
+    "partners.incoming": "{name} ({level}) invites you to practise speaking",
+    "partners.accept": "Accept",
+    "partners.decline": "Decline",
+    "partners.block": "Block",
+    "partners.ready": "Your call with {name} is ready",
+    "partners.readyText": "You both get the same link. It opens Jitsi Meet in a new tab — allow your microphone there. Try to speak only Hebrew!",
+    "partners.join": "Join the call",
+    "partners.done": "Done",
+    "partners.unblock": "Unblock everyone ({n})",
+    "partners.unblocked": "Unblocked.",
+    "partners.anon": "Learner",
+    "profile.machine": "This language was translated automatically by Google Translate and may contain mistakes.",
+        'result.learned': 'In this lesson', 'result.missed': 'Worth another look', 'result.again': 'Try again', 'result.next': 'Next: {x}', 'result.back': 'Back to path'
   };
 
   const PACKS = { en: { name: 'English', ui: EN } };
@@ -120,7 +149,8 @@
   // The first language the browser prefers that we have, else English.
   function detect(prefs) {
     for (const p of prefs || []) {
-      const code = String(p || '').toLowerCase().split('-')[0];
+      let code = String(p || '').toLowerCase().split('-')[0];
+      code = { nb: 'no', nn: 'no', fil: 'tl' }[code] || code; // browsers name these differently
       if (PACKS[code]) return code;
     }
     return 'en';

@@ -36,8 +36,8 @@
 
   // ── Items & units ────────────────────────────────────────────
   function parseItem(str, unitId, idx) {
-    const [he, tr, en, note, speak] = str.split('|');
-    return { id: unitId + ':' + idx, he, tr, en, note: note || '', speak: speak || he, unit: unitId };
+    const [he, tr, en, note, speak, plain] = str.split('|');
+    return { id: unitId + ':' + idx, he, tr, en, note: note || '', speak: speak || plain || he, plain: plain || stripNikud(he), unit: unitId };
   }
 
   const UNITS = D.UNITS.map((u) => ({
@@ -94,8 +94,8 @@
     if (!raw) return { ok: false };
     if (hasHebrew(raw)) {
       if (item.kind !== 'words') return { ok: false };
-      const a = stripPunct(stripNikud(raw)), b = stripPunct(stripNikud(item.he));
-      return { ok: a === b };
+      const a = stripPunct(stripNikud(raw));
+      return { ok: a === stripPunct(stripNikud(item.he)) || a === stripPunct(item.plain) };
     }
     const a = normTr(raw), b = normTr(item.tr);
     if (!a) return { ok: false };
@@ -148,12 +148,14 @@
     return { type: 'listen', item, options };
   }
   function build(item, rand) {
-    const tokens = item.he.trim().split(/\s+/);
+    const words = (it) => { const p = it.he.trim().split(/\s+/), q = it.plain.trim().split(/\s+/); return p.map((text, i) => ({ text, plain: q.length === p.length ? q[i] : stripNikud(text) })); };
+    const own = words(item), tokens = own.map((w) => w.text);
     // Add a couple of decoy words taken from other sentences in the unit.
-    const others = unitById(item.unit).items.filter((it) => it.id !== item.id && isSentence(it))
-      .flatMap((it) => it.he.trim().split(/\s+/)).filter((t) => !tokens.includes(t));
-    const decoys = sample([...new Set(others)], tokens.length > 3 ? 2 : 1, rand);
-    const bank = shuffle([...tokens, ...decoys].map((text, i) => ({ text, key: i })), rand);
+    const others = new Map();
+    unitById(item.unit).items.filter((it) => it.id !== item.id && isSentence(it)).flatMap(words)
+      .forEach((w) => { if (!tokens.includes(w.text)) others.set(w.text, w); });
+    const decoys = sample([...others.values()], tokens.length > 3 ? 2 : 1, rand);
+    const bank = shuffle([...own, ...decoys].map((w, i) => ({ text: w.text, plain: w.plain, key: i })), rand);
     return { type: 'build', item, tokens, bank };
   }
   const type = (item) => ({ type: 'type', item });

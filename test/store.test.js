@@ -103,3 +103,14 @@ test('normalize upgrades saves from before goals existed', () => {
   assert.equal(s.state.progress.lessons['a1:0'], 2); assert.equal(s.state.xp, 40);
   assert.equal(s.state.goal, 'general');
 });
+
+test('speaking-partner settings: name kept locally, block lists combine, junk is cleaned', () => {
+  const a = S.createStore(fake()); a.state.partner.name = 'Noa'; a.state.partner.blocked = ['u1'];
+  const b = S.createStore(fake()); b.state.partner.name = 'Other'; b.state.partner.blocked = ['u2', 'u1'];
+  a.mergeRemote(JSON.parse(b.exportJSON()));
+  assert.equal(a.state.partner.name, 'Noa');
+  assert.deepEqual([...a.state.partner.blocked].sort(), ['u1', 'u2']);
+  const c = S.createStore(fake());
+  assert.equal(c.mergeRemote({ ...JSON.parse(c.exportJSON()), partner: { name: 7, blocked: 'u3' } }), true);
+  assert.deepEqual(c.state.partner, { name: '7', blocked: [] });
+});

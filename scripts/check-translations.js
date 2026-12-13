@@ -6,6 +6,9 @@
  * wrong (Google misses gender notes, idioms and context, and unpointed Hebrew is ambiguous): each needs a human look.
  *
  *   GOOGLE_TRANSLATE_KEY=… node scripts/check-translations.js   # or let a proxy add the X-Goog-Api-Key header
+ * or, with no API key, from a Google Sheet that did the translating with =GOOGLETRANSLATE() (columns: id, he, then one
+ * per language code), exported as CSV:
+ *   node scripts/check-translations.js --csv sheet.csv        (node scripts/check-translations.js --sheet writes the sheet to fill)
  * Writes reports/translation-check.json and reports/translation-check.md.
  */
 const fs = require('fs');
@@ -48,13 +51,42 @@ function agrees(ours, google) {
   return ours.split(';').some((alt) => { const a = stems(alt); return !a.size || [...a].some((w) => g.has(w)); });
 }
 
+function parseCSV(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+const arg = (name) => { const i = process.argv.indexOf(name); return i < 0 ? null : process.argv[i + 1] || ''; };
+
 (async () => {
   const items = E.ALL_ITEMS.filter((it) => it.kind === 'words');
+  if (process.argv.includes('--sheet')) {
+    const q = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+    const rows = [['id', 'he', ...LANGS].join(',')];
+    items.forEach((it, k) => rows.push([it.id, q(it.he), ...LANGS.map((c) => q(`=GOOGLETRANSLATE(B${k + 2},"iw","${c}")`))].join(',')));
+    process.stdout.write(rows.join('\n') + '\n');
+    return;
+  }
+  let fromSheet = null;
+  if (arg('--csv')) {
+    const rows = parseCSV(fs.readFileSync(arg('--csv'), 'utf8'));
+    const head = rows.shift();
+    fromSheet = {};
+    for (const code of LANGS) { const col = head.indexOf(code); fromSheet[code] = Object.fromEntries(rows.map((r) => [r[0], r[col]])); }
+  }
   const hebrew = items.map((it) => E.stripNikud(it.speak || it.he));
   const report = { checked: items.length, languages: LANGS, flagged: [] };
   for (const code of LANGS) {
     E.setLanguage(code === 'en' ? null : I.PACKS[code]);
-    const google = await translate(hebrew, code);
+    const google = fromSheet ? items.map((it) => fromSheet[code][it.id] || '') : await translate(hebrew, code);
     items.forEach((it, k) => {
       if (!agrees(it.en, google[k])) report.flagged.push({ lang: code, id: it.id, he: E.stripNikud(it.he), ours: it.en, google: google[k] });
     });

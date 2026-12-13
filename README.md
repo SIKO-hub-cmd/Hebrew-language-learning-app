@@ -12,7 +12,8 @@ Short, structured Hebrew lessons from the **Alef-Bet to advanced (A1–C2)**, in
 
 | | |
 |---|---|
-| **Your language** | Learn Hebrew through **English, Español, Français, Русский, Português or Deutsch**. Meanings, notes, letter-sound explanations and the whole interface switch; the Hebrew, transliteration and your progress stay the same. The browser's language is picked automatically when it's one of these, and you can change it on the welcome screen or in Profile. |
+| **Your language** | Learn Hebrew through any of **30 languages**. English, Español, Français, Русский, Português and Deutsch are written by hand; Italiano, Nederlands, Polski, Українська, Türkçe, العربية, فارسی, हिन्दी, 中文, 日本語, 한국어, Bahasa Indonesia, Tiếng Việt, ไทย, Ελληνικά, Română, Magyar, Čeština, Svenska, አማርኛ, Filipino, Dansk, Norsk and Suomi are **machine-translated with Google Translate** and say so in the app. Meanings, notes, letter-sound explanations and the whole interface switch; the Hebrew, transliteration and your progress stay the same. Arabic and Persian get a right-to-left layout. The browser's language is picked automatically, and you can change it on the welcome screen or in Profile. |
+| **Speaking partners** | The Partners tab lists other learners who have the app open and are free to talk, **at your level or higher**. Invite one; when they accept, you both get the same **Jitsi Meet** voice/video link, which opens in a new tab. Only a first name, level and course language are shown; you can block anyone (their invites are ignored from then on). Works in the version hosted on claude.ai, between people it's shared with. |
 | **The alphabet** | 4 units before any vocabulary: the 22 letters (plus sin/shin and the five final forms) and the vowel signs (nikud). The Letters tab is a tap-to-hear reference chart. |
 | **Your goal** | First launch asks **what you want to achieve** — travel, work & career, family & friends, prayer/Bible/texts, living in Israel, films/music/news, or just curiosity — and shapes the course around it. The most relevant units move to the front of each level, units that matter less are marked *optional* (they never block your progress), and **two extra units written for that goal** appear (e.g. “Around town” and “When things go wrong” for travel; “Roots & the text” for Bible readers). The exercise mix tilts too: travel and family goals get more listening, prayer/Bible and culture goals more reading practice, work and living-in-Israel goals more typing and sentence building. Change it any time from the chip on the Learn page; everything you've completed is kept. |
 | **Your time** | It also asks **how much time you have each day** (5 / 10 / 20 / 30 min). That sets the **length of every lesson** — about 3, 6 or 10 minutes (≈12, 20 or 25+ exercises; checkpoints and practice scale the same way) — plus how much XP a lesson earns and your daily target, so a streak day is achievable in the time you chose. |
@@ -56,6 +57,12 @@ A goal in `src/data.js` (`GOALS`) lists `core` units (moved to the front of thei
 
 Copy `src/lang/es.js` to `src/lang/<code>.js`, change the code and name, translate, and add a `<script>` line for it in `index.html`. Hebrew quoted in an English note is written `{1}`, `{2}`… in the translation (in order of appearance) and filled back in, so the Hebrew is never retyped. `npm test` checks that every interface string, unit, item and note is translated, that placeholders like `{n}` survive, that every `{1}` is used, and that no unit ends up with two identical meanings. If you add or reorder items in `src/data.js`, the test tells you which language files need the same change.
 
+Machine-translated languages are made with `scripts/i18n-sheet.js`: `sheet <codes…>` prints a CSV of every English string with `=GOOGLETRANSLATE()` formulas; import it into Google Sheets, let it fill, export it as CSV and run `import <file.csv>` to write the language files. Hand fixes go in its `OVERRIDES` table so they survive a re-import.
+
+### Checking translations against Google Translate
+
+`scripts/check-translations.js` compares each Hebrew word with Google Translate's reading of it in every hand-written course language and lists the ones that disagree, in `reports/translation-check.md`. It runs with a Cloud Translation key (`GOOGLE_TRANSLATE_KEY`) or from a filled Google Sheet (`--sheet`, then `--csv`).
+
 ### Adding or editing lessons
 
 Each item in `src/data.js` is one string: `hebrew|transliteration|english|note|speak` (the last two optional). `npm test` checks that every unit has 8–10 items, nothing is duplicated, Hebrew fields contain only Hebrew, levels run in order, A1–A2 are pointed and B1+ unpointed, and that every lesson can be generated.
@@ -63,7 +70,9 @@ Each item in `src/data.js` is one string: `hebrew|transliteration|english|note|s
 ## Honest limits
 
 - **The content and its translations were written by Claude and haven't been reviewed by native speakers.** Vowel points and transliterations in particular may contain slips — please correct them in `src/data.js` when you spot one. The sentence examples lean modern/colloquial Israeli Hebrew; C2 includes Biblical and rabbinic phrases that are quoted for recognition, not taught as grammar.
-- Lessons build reading, vocabulary, listening and sentence-building. Real fluency also needs speaking with people; there is no speech recognition.
+- Lessons build reading, vocabulary, listening and sentence-building. Speaking practice happens with other learners through the Partners tab; there is no speech recognition.
+- **The 24 machine-translated course languages come straight from Google Translate** (with the navigation labels corrected by hand). Expect awkward or wrong phrases, especially in short labels and notes.
+- Speaking partners: the claude.ai page can't use your microphone, so calls happen on Jitsi Meet (a free third-party service, which may ask the first person in a call to sign in). Learners only see each other if the artifact is shared with them. There is no moderation beyond blocking.
 - There is no recorded native-speaker audio: sound comes from text-to-speech, which can mispronounce unpointed words.
 - Transliteration is a simple English-friendly scheme (`kh` = ח/כ, `ts` = צ, ’ = א/ע), not a formal standard.
 - Goal paths and lesson lengths are rules of thumb, not measured: the “about N minutes” figures are estimates, and the goal-to-unit choices are my judgement of what helps most for each aim.

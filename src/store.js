@@ -10,6 +10,7 @@
     goal: 'general', // what the learner wants to achieve — shapes the path and exercise mix
     pace: 'p10',     // time per day — shapes lesson length and the daily XP target
     settings: { nikud: true, translit: true, dailyGoal: 20, rate: 0.85, lang: null },
+    partner: { name: '', blocked: [] },
     progress: { lessons: {}, startLevel: 0 }, // units below startLevel are skipped (placement)
     xp: 0,
     days: {},      // 'YYYY-MM-DD' -> XP earned that day
@@ -60,6 +61,9 @@
     new Set([...Object.keys(a.days), ...Object.keys(b.days)]).forEach((d) => { out.days[d] = Math.max(a.days[d] || 0, b.days[d] || 0); });
     new Set([...Object.keys(a.weak), ...Object.keys(b.weak)]).forEach((id) => { out.weak[id] = Math.max(a.weak[id] || 0, b.weak[id] || 0); });
     out.seen = Object.assign({}, b.seen, a.seen);
+    const obj = (x) => (x && typeof x === 'object' ? x : {}), list = (x) => (Array.isArray(x) ? x.filter((v) => typeof v === 'string') : []);
+    const pa = obj(a.partner), pb = obj(b.partner);
+    out.partner = { name: String(pa.name || pb.name || ''), blocked: [...new Set([...list(pa.blocked), ...list(pb.blocked)])] };
     return out;
   }
 

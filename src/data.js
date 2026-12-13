@@ -1,8 +1,10 @@
 /* Hebrew course content.
  *
- * Every item is a string:  "hebrew|transliteration|english|note|speak"
+ * Every item is a string:  "hebrew|transliteration|english|note|speak|plain"
  *   - hebrew: pointed (with vowel signs) up to A2; unpointed from B1 on, as Hebrew is normally written
- *   - note and speak are optional. `speak` is the Hebrew that text-to-speech reads (defaults to `hebrew`).
+ *   - note, speak and plain are optional. `speak` is the Hebrew that text-to-speech reads (defaults to `plain`, then `hebrew`).
+ *   - plain: the everyday unpointed spelling, shown when vowel points are switched off. Only needed where it is not
+ *     simply `hebrew` without its points: unpointed Hebrew adds ו and י as vowel letters (בֹּקֶר → בוקר, not בקר).
  * kind: 'letters'   – the answer is the letter's name (transliteration field)
  *       'syllables' – the answer is the sound (transliteration field)
  *       'words'     – the answer is the English meaning
@@ -74,7 +76,7 @@
     /* ───────────── A1 ───────────── */
     { id: 'a1', level: 1, kind: 'words', emoji: '👋', title: 'First words', blurb: 'Greetings and good manners', raw: [
       'שָׁלוֹם|shalom|Hello; goodbye; peace|Used for both “hello” and “goodbye”.',
-      'בֹּקֶר טוֹב|boker tov|Good morning',
+      'בֹּקֶר טוֹב|boker tov|Good morning|||בוקר טוב',
       'עֶרֶב טוֹב|erev tov|Good evening',
       'תּוֹדָה|toda|Thank you|Add רַבָּה (raba) for “thank you very much”.',
       'בְּבַקָּשָׁה|bevakasha|Please; you’re welcome',
@@ -134,7 +136,7 @@
     ] },
     { id: 'a6', level: 1, kind: 'words', emoji: '⏰', title: 'Numbers & time', blurb: 'Count to five and talk about days', raw: [
       'אַחַת|akhat|one|These are the counting forms. Before a masculine noun: אֶחָד, שְׁנַיִם, שְׁלוֹשָׁה…',
-      'שְׁתַּיִם|shtayim|two',
+      'שְׁתַּיִם|shtayim|two|||שתיים',
       'שָׁלוֹשׁ|shalosh|three',
       'אַרְבַּע|arba|four',
       'חָמֵשׁ|khamesh|five',
@@ -152,23 +154,23 @@
       'זוֹל|zol|cheap',
       'שֶׁקֶל|shekel|shekel|The currency of Israel. Plural: שְׁקָלִים (shkalim).',
       'אֲנִי רוֹצֶה לִקְנוֹת חוּלְצָה.|ani rotse liknot khultsa.|I want to buy a shirt. (a man speaking)',
-      'מִדָּה|mida|size',
+      'מִדָּה|mida|size|||מידה',
       'אֶפְשָׁר לְשַׁלֵּם בְּכַרְטִיס?|efshar leshalem bekartis?|Can I pay by card?|אֶפְשָׁר (efshar) = “is it possible”. Very useful.',
-      'קֻפָּה|kupa|checkout; cash desk',
+      'קֻפָּה|kupa|checkout; cash desk|||קופה',
       'מִבְצָע|mivtsa|sale; special offer',
       'תּוֹדָה, אֲנִי רַק מִסְתַּכֵּל.|toda, ani rak mistakel.|Thanks, I’m just looking. (a man speaking)'
     ] },
     { id: 'b2', level: 2, kind: 'words', emoji: '🌅', title: 'Daily routine', blurb: 'Mornings, evenings and everything between', raw: [
       'אֲנִי מִתְעוֹרֵר בְּשֶׁבַע.|ani mit’orer besheva.|I wake up at seven. (a man speaking)',
-      'אֲרוּחַת בֹּקֶר|arukhat boker|breakfast',
+      'אֲרוּחַת בֹּקֶר|arukhat boker|breakfast|||ארוחת בוקר',
       'אֲנִי הוֹלֵךְ לָעֲבוֹדָה.|ani holekh la’avoda.|I’m going to work. (a man speaking)',
-      'אֲרוּחַת צָהֳרַיִם|arukhat tsohorayim|lunch',
+      'אֲרוּחַת צָהֳרַיִם|arukhat tsohorayim|lunch|||ארוחת צהריים',
       'אֲרוּחַת עֶרֶב|arukhat erev|dinner',
       'אֲנִי חוֹזֵר הַבַּיְתָה.|ani khozer habayta.|I’m going back home. (a man speaking)',
-      'אֲנִי רוֹאֶה טֶלֶוִיזְיָה.|ani ro’e televizya.|I’m watching TV. (a man speaking)',
-      'אֲנִי הוֹלֵךְ לִישֹׁן.|ani holekh lishon.|I’m going to sleep. (a man speaking)',
+      'אֲנִי רוֹאֶה טֶלֶוִיזְיָה.|ani ro’e televizya.|I’m watching TV. (a man speaking)|||אני רואה טלוויזיה.',
+      'אֲנִי הוֹלֵךְ לִישֹׁן.|ani holekh lishon.|I’m going to sleep. (a man speaking)|||אני הולך לישון.',
       'כָּל יוֹם|kol yom|every day',
-      'אֲנִי מִתְקַלֵּחַ בַּבֹּקֶר.|ani mitkale’akh baboker.|I shower in the morning. (a man speaking)'
+      'אֲנִי מִתְקַלֵּחַ בַּבֹּקֶר.|ani mitkale’akh baboker.|I shower in the morning. (a man speaking)|||אני מתקלח בבוקר.'
     ] },
     { id: 'b3', level: 2, kind: 'words', emoji: '🌦️', title: 'Weather & seasons', blurb: 'Talk about the weather and the year', raw: [
       'מֶזֶג אֲוִויר|mezeg avir|weather',
@@ -177,9 +179,9 @@
       'גֶּשֶׁם|geshem|rain',
       'שֶׁמֶשׁ|shemesh|sun',
       'קַיִץ|kayits|summer',
-      'חֹרֶף|khoref|winter|In Israel, winter is the rainy season.',
+      'חֹרֶף|khoref|winter|In Israel, winter is the rainy season.||חורף',
       'אָבִיב|aviv|spring',
-      'סְתָו|stav|autumn',
+      'סְתָו|stav|autumn|||סתיו',
       'הַיּוֹם חַם מְאוֹד.|hayom kham me’od.|It’s very hot today.'
     ] },
     { id: 'b4', level: 2, kind: 'words', emoji: '🩺', title: 'Body & health', blurb: 'Feeling unwell and getting help', raw: [
@@ -413,7 +415,7 @@
       'תַּחֲנַת אוֹטוֹבּוּס|takhanat otobus|bus stop|Two nouns side by side: the first changes slightly (תַּחֲנָה → תַּחֲנַת).',
       'מַפָּה|mapa|map',
       'אֲנִי אָבוּד.|ani avud.|I’m lost. (a man speaking)|A woman says אֲבוּדָה (avuda).',
-      'תַּעֲצֹר פֹּה, בְּבַקָּשָׁה.|ta’atsor po, bevakasha.|Stop here, please. (to a man)|To a woman: תַּעַצְרִי (ta’atsri).',
+      'תַּעֲצֹר פֹּה, בְּבַקָּשָׁה.|ta’atsor po, bevakasha.|Stop here, please. (to a man)|To a woman: תַּעַצְרִי (ta’atsri).||תעצור פה, בבקשה.',
       'כַּמָּה זְמַן זֶה לוֹקֵחַ?|kama zman ze lokeakh?|How long does it take?',
       'יֵשׁ מָקוֹם פָּנוּי?|yesh makom panuy?|Is there a free seat?',
       'אֶפְשָׁר לְצַלֵּם?|efshar letsalem?|May I take a photo?',
@@ -435,14 +437,14 @@
     { id: 'wk1', goal: 'work', level: 2, kind: 'words', emoji: '🧑‍💼', title: 'Introducing your job', blurb: 'Say what you do and manage your day', raw: [
       'אֲנִי מְהַנְדֵּס.|ani mehandes.|I’m an engineer. (a man speaking)|A woman says מְהַנְדֶּסֶת (mehandeset).',
       'אֲנִי עוֹבֵד בְּחֶבְרָה.|ani oved bekhevra.|I work for a company. (a man speaking)',
-      'צֶוֶת|tsevet|team',
+      'צֶוֶת|tsevet|team|||צוות',
       'מַחְשֵׁב|makhshev|computer',
       'אִימֵייל|imeil|email',
       'פְּגִישָׁה|pgisha|meeting',
       'שְׁעוֹת עֲבוֹדָה|sha’ot avoda|working hours',
       'יֵשׁ לִי יוֹם עָמוּס.|yesh li yom amus.|I have a busy day.',
       'אֶשְׁלַח לְךָ מָחָר.|eshlakh lekha makhar.|I’ll send it to you tomorrow. (to a man)',
-      'סְלִיחָה עַל הָאִחוּר.|slikha al ha’ikhur.|Sorry for being late.'
+      'סְלִיחָה עַל הָאִחוּר.|slikha al ha’ikhur.|Sorry for being late.|||סליחה על האיחור.'
     ] },
     { id: 'wk2', goal: 'work', level: 3, kind: 'words', emoji: '📝', title: 'Job hunting', blurb: 'Applications, interviews and offers', raw: [
       'ראיון עבודה|re’ayon avoda|job interview',
@@ -465,7 +467,7 @@
       'מָה שְׁלוֹם הַמִּשְׁפָּחָה?|ma shlom hamishpakha?|How is the family?',
       'אֲנִי אוֹהֵב אוֹתְךָ.|ani ohev otkha.|I love you. (a man to a man)|A woman says אוֹהֶבֶת (ohevet); to a woman, אוֹתָךְ (otakh).',
       'אֲנִי מִתְגַּעְגֵּעַ אֵלֶיךָ.|ani mitga’age’a elekha.|I miss you. (a man to a man)',
-      'יוֹם הֻלֶּדֶת שָׂמֵחַ!|yom huledet sameakh!|Happy birthday!',
+      'יוֹם הֻלֶּדֶת שָׂמֵחַ!|yom huledet sameakh!|Happy birthday!|||יום הולדת שמח!',
       'בּוֹא לְבַקֵּר.|bo levaker.|Come and visit. (to a man)'
     ] },
     { id: 'fm2', goal: 'family', level: 3, kind: 'words', emoji: '🎉', title: 'Celebrations & small talk', blurb: 'Weddings, Friday dinners and catching up', raw: [
@@ -484,13 +486,13 @@
       'שַׁבָּת שָׁלוֹם|shabbat shalom|Shabbat peace — the Shabbat greeting',
       'בָּרוּךְ|barukh|blessed',
       'אָמֵן|amen|amen',
-      'תְּפִלָּה|tfila|prayer',
+      'תְּפִלָּה|tfila|prayer|||תפילה',
       'בֵּית כְּנֶסֶת|beit knesset|synagogue|Literally “house of assembly”.',
       'סֵפֶר תּוֹרָה|sefer tora|Torah scroll',
       'נֵרוֹת שַׁבָּת|nerot shabbat|Shabbat candles',
       'יַיִן|yayin|wine',
       'חַלָּה|khala|challah',
-      'קִדּוּשׁ|kidush|kiddush; the blessing over wine'
+      'קִדּוּשׁ|kidush|kiddush; the blessing over wine|||קידוש'
     ] },
     { id: 'fa2', goal: 'faith', level: 3, kind: 'words', emoji: '📖', title: 'Roots & the text', blurb: 'How Hebrew words are built — the key to reading sources', raw: [
       'תורה|tora|Torah; teaching',
@@ -513,7 +515,7 @@
       'שְׂכַר דִּירָה|skhar dira|rent',
       'קוּפַּת חוֹלִים|kupat kholim|health fund|Israelis join a kupat kholim for their health care.',
       'תּוֹר|tor|queue; appointment',
-      'אֲנִי צָרִיךְ לְמַלֵּא טֹפֶס.|ani tsarikh lemale tofes.|I need to fill in a form. (a man speaking)',
+      'אֲנִי צָרִיךְ לְמַלֵּא טֹפֶס.|ani tsarikh lemale tofes.|I need to fill in a form. (a man speaking)|||אני צריך למלא טופס.',
       'חֶשְׁבּוֹן חַשְׁמַל|kheshbon khashmal|electricity bill'
     ] },
     { id: 'mv2', goal: 'move', level: 3, kind: 'words', emoji: '🗂️', title: 'Bureaucracy & ulpan', blurb: 'Offices, permits and the intensive Hebrew course', raw: [
