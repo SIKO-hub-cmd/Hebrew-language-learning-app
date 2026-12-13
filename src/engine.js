@@ -41,11 +41,13 @@
   }
 
   const UNITS = D.UNITS.map((u) => ({
-    id: u.id, level: u.level, kind: u.kind, emoji: u.emoji, title: u.title, blurb: u.blurb,
+    id: u.id, goal: u.goal || null, level: u.level, kind: u.kind, emoji: u.emoji, title: u.title, blurb: u.blurb,
     items: u.raw.map((s, i) => parseItem(s, u.id, i))
   }));
   UNITS.forEach((u, i) => { u.index = i; u.parts = [u.items.slice(0, Math.ceil(u.items.length / 2)), u.items.slice(Math.ceil(u.items.length / 2))]; });
-  const LEVELS = D.LEVELS;
+  const LEVELS = D.LEVELS, GOALS = D.GOALS, PACES = D.PACES;
+  const goalById = (id) => GOALS.find((g) => g.id === id) || GOALS.find((g) => g.id === 'general');
+  const paceById = (id) => PACES.find((p) => p.id === id) || PACES.find((p) => p.id === 'p10');
   const ALL_ITEMS = UNITS.flatMap((u) => u.items.map((it) => (it.kind = u.kind, it)));
   const ITEM_BY_ID = Object.fromEntries(ALL_ITEMS.map((it) => [it.id, it]));
   const unitById = (id) => UNITS.find((u) => u.id === id);
@@ -105,7 +107,7 @@
   }
 
   // ── Exercise generation ──────────────────────────────────────
-  // opts: { rand, canListen }
+  // opts: { rand, canListen, length: 'quick'|'standard'|'deep', mix: 'balanced'|'listen'|'read'|'write' }
   function mc(item, dir, rand) {
     // dir: 'show' (see Hebrew, pick label) or 'pick' (see label, pick Hebrew)
     const field = dir === 'show' ? label : (it) => it.he;
@@ -129,80 +131,143 @@
   const match = (items, rand) => ({ type: 'match', items, right: shuffle(items, rand) });
   const card = (item) => ({ type: 'card', item });
 
+  // Rough minutes per lesson, used for the "about N min" hints and to explain the plan.
+  const LESSON_MINUTES = { quick: 3, standard: 6, deep: 10 };
+  // XP per lesson by length; checkpoints are worth double; three stars add half again.
+  const BASE_XP = { quick: 5, standard: 10, deep: 15 };
+
+  // The "second pass" over the same items: recognise the Hebrew, or listen for it.
+  function secondPass(items, o, rand) {
+    return shuffle(items, rand).map((it, i) => {
+      const hear = o.speakable && canSpeak(it) && (o.mix === 'listen' || i % 2 === 0);
+      return hear ? listen(it, rand) : mc(it, 'pick', rand);
+    });
+  }
+  const optsOf = (opts) => ({
+    rand: opts.rand || Math.random, length: opts.length || 'standard', mix: opts.mix || 'balanced',
+    speakable: opts.canListen !== false
+  });
+
   function lessonExercises(unit, partIndex, opts = {}) {
-    const rand = opts.rand || Math.random;
+    const o = optsOf(opts), rand = o.rand;
     const items = unit.parts[partIndex];
-    const speakable = opts.canListen !== false;
-    const ex = [];
-    ex.push(...items.map(card));
+    const sentences = items.filter(isSentence);
+    const ex = items.map(card);
     ex.push(...shuffle(items, rand).map((it) => mc(it, 'show', rand)));
     if (items.length >= 3) ex.push(match(items.slice(0, 5), rand));
-    shuffle(items, rand).forEach((it, i) => {
-      if (speakable && canSpeak(it) && i % 2 === 0) ex.push(listen(it, rand));
-      else ex.push(mc(it, 'pick', rand));
-    });
-    sample(items.filter(isSentence), 2, rand).forEach((it) => ex.push(build(it, rand)));
-    sample(items, Math.min(2, items.length), rand).forEach((it) => ex.push(type(it)));
+    if (o.length === 'quick') {
+      ex.push(...sample(items, 1, rand).map(type));
+      return ex;
+    }
+    ex.push(...secondPass(items, o, rand));
+    // Reading goals get a second matching round over the script.
+    if (o.mix === 'read' && items.length >= 3) ex.push(match(shuffle(items, rand).slice(0, 5), rand));
+    const builds = o.length === 'deep' ? 4 : o.mix === 'write' ? 3 : 2;
+    const types = o.length === 'deep' ? items.length : o.mix === 'write' ? 3 : 2;
+    sample(sentences, builds, rand).forEach((it) => ex.push(build(it, rand)));
+    sample(items, Math.min(types, items.length), rand).forEach((it) => ex.push(type(it)));
     return ex;
   }
 
   function checkpointExercises(unit, opts = {}) {
-    const rand = opts.rand || Math.random;
+    const o = optsOf(opts), rand = o.rand;
     const items = unit.items;
-    const speakable = opts.canListen !== false;
     const ex = [];
+    if (o.length === 'quick') {
+      sample(items, Math.min(8, items.length), rand).forEach((it, i) => ex.push(mc(it, i % 2 ? 'pick' : 'show', rand)));
+      ex.push(...sample(items, 1, rand).map(type), match(sample(items, 5, rand), rand));
+      return shuffle(ex, rand);
+    }
     shuffle(items, rand).forEach((it, i) => {
-      if (speakable && canSpeak(it) && i % 3 === 2) ex.push(listen(it, rand));
+      if (o.speakable && canSpeak(it) && (o.mix === 'listen' ? i % 2 === 0 : i % 3 === 2)) ex.push(listen(it, rand));
       else ex.push(mc(it, i % 2 ? 'pick' : 'show', rand));
     });
-    sample(items.filter(isSentence), 3, rand).forEach((it) => ex.push(build(it, rand)));
-    sample(items, 3, rand).forEach((it) => ex.push(type(it)));
+    if (o.length === 'deep') shuffle(items, rand).forEach((it, i) => ex.push(mc(it, i % 2 ? 'show' : 'pick', rand)));
+    sample(items.filter(isSentence), o.length === 'deep' || o.mix === 'write' ? 4 : 3, rand).forEach((it) => ex.push(build(it, rand)));
+    sample(items, o.length === 'deep' ? 4 : o.mix === 'write' ? 4 : 3, rand).forEach((it) => ex.push(type(it)));
     ex.push(match(sample(items, 5, rand), rand));
     return shuffle(ex, rand);
   }
 
   // Practice: a mixed set from everything the learner has finished, favouring words they get wrong.
   function practiceExercises(unitIds, weak = {}, opts = {}) {
-    const rand = opts.rand || Math.random;
+    const o = optsOf(opts), rand = o.rand;
     const pool = ALL_ITEMS.filter((it) => unitIds.includes(it.unit));
     if (!pool.length) return [];
     const weighted = shuffle(pool, rand).sort((a, b) => (weak[b.id] || 0) - (weak[a.id] || 0) + (rand() - 0.5));
-    const picks = weighted.slice(0, Math.min(10, weighted.length));
-    const speakable = opts.canListen !== false;
+    const count = { quick: 6, standard: 10, deep: 16 }[o.length];
+    const picks = weighted.slice(0, Math.min(count, weighted.length));
     const ex = picks.map((it, i) => {
-      if (speakable && canSpeak(it) && i % 3 === 2) return listen(it, rand);
+      if (o.speakable && canSpeak(it) && (o.mix === 'listen' ? i % 2 === 0 : i % 3 === 2)) return listen(it, rand);
       return mc(it, i % 2 ? 'pick' : 'show', rand);
     });
-    picks.filter(isSentence).slice(0, 2).forEach((it) => ex.push(build(it, rand)));
-    picks.slice(0, 2).forEach((it) => ex.push(type(it)));
+    if (o.length !== 'quick') {
+      picks.filter(isSentence).slice(0, o.length === 'deep' ? 3 : 2).forEach((it) => ex.push(build(it, rand)));
+      picks.slice(0, o.length === 'deep' ? 4 : 2).forEach((it) => ex.push(type(it)));
+    }
     return shuffle(ex, rand);
   }
 
-  // ── Progress rules ───────────────────────────────────────────
-  // progress: { lessons: { 'a1:0': stars, 'a1:1': stars, 'a1:cp': stars }, startUnit: n }
+  // ── The learner's path ───────────────────────────────────────
+  // A plan orders the units for one goal. Rules:
+  //  • each level opens with its first required unit (greetings before anything else);
+  //  • the goal's own extra units come next, then the units the goal lists as core, then the rest;
+  //  • units a goal lists as optional never block the next unit.
+  // progress: { lessons: { 'a1:0': stars, 'a1:1': stars, 'a1:cp': stars }, startLevel: n }
   const keyOf = (unitId, step) => unitId + ':' + step; // step: 0, 1 or 'cp'
-  const stepsOf = (unitId) => [0, 1, 'cp'].map((s) => keyOf(unitId, s));
-  const unitDone = (progress, unit) => progress.lessons[keyOf(unit.id, 'cp')] > 0 || unit.index < (progress.startUnit || 0);
-  const unitUnlocked = (progress, unit) => unit.index === 0 || unit.index <= (progress.startUnit || 0) || unitDone(progress, UNITS[unit.index - 1]);
-  function stepState(progress, unit, step) {
-    const stars = progress.lessons[keyOf(unit.id, step)] || 0;
-    if (unit.index < (progress.startUnit || 0)) return { stars: Math.max(stars, 0), done: true, locked: false, skipped: !stars };
-    if (!unitUnlocked(progress, unit)) return { stars, done: stars > 0, locked: true };
-    const order = [0, 1, 'cp'];
-    const i = order.indexOf(step);
-    const prevDone = i === 0 || progress.lessons[keyOf(unit.id, order[i - 1])] > 0;
-    return { stars, done: stars > 0, locked: !prevDone };
-  }
-  // First unit that still needs work.
-  const currentUnit = (progress) => UNITS.find((u) => !unitDone(progress, u)) || null;
-  // The level the learner is working on, as { n, code, name }.
-  function currentLevel(progress) {
-    const u = currentUnit(progress);
-    return LEVELS[u ? u.level : LEVELS.length - 1];
-  }
-  // Stars from the number of mistakes: 3 = at most one, 2 = at most three, otherwise 1.
+  const STEPS = [0, 1, 'cp'];
+  const startLevelOf = (progress) => progress.startLevel || 0;
   const starsFor = (mistakes) => (mistakes <= 1 ? 3 : mistakes <= 3 ? 2 : 1);
-  const xpFor = (step, stars) => (step === 'cp' ? 20 : 10) + (stars === 3 ? 5 : 0);
+  const xpFor = (step, stars, length = 'standard') => {
+    const base = BASE_XP[length] || BASE_XP.standard;
+    const full = step === 'cp' ? base * 2 : base;
+    return full + (stars === 3 ? Math.round(full / 2) : 0);
+  };
+
+  function makePlan(goalId) {
+    const goal = goalById(goalId);
+    const core = new Set(goal.core), optional = new Set(goal.optional);
+    const base = UNITS.filter((u) => !u.goal), extra = UNITS.filter((u) => u.goal === goal.id);
+    const order = [];
+    for (const lv of LEVELS) {
+      const inLevel = base.filter((u) => u.level === lv.n);
+      const anchor = inLevel.find((u) => !optional.has(u.id)); // a level never opens on an optional unit
+      if (!anchor) continue;
+      const rest = inLevel.filter((u) => u !== anchor);
+      order.push(anchor, ...extra.filter((u) => u.level === lv.n), ...rest.filter((u) => core.has(u.id)), ...rest.filter((u) => !core.has(u.id)));
+    }
+    const path = order.map((u, index) => Object.create(u, {
+      index: { value: index }, optional: { value: optional.has(u.id) }, core: { value: !!u.goal || core.has(u.id) }
+    }));
+    const skipped = (p, u) => u.level < startLevelOf(p);
+    const done = (p, u) => (p.lessons[keyOf(u.id, 'cp')] || 0) > 0 || skipped(p, u);
+    // A unit opens once every required unit before it is finished; optional units never hold anything up.
+    const unlocked = (p, u) => path.slice(0, u.index).every((v) => v.optional || done(p, v));
+    const plan = {
+      goal, path,
+      unitDone: done, unitUnlocked: unlocked,
+      stepState(p, u, step) {
+        const stars = p.lessons[keyOf(u.id, step)] || 0;
+        if (skipped(p, u)) return { stars, done: true, locked: false, skipped: !stars };
+        if (!unlocked(p, u)) return { stars, done: stars > 0, locked: true };
+        const i = STEPS.indexOf(step);
+        const prevDone = i === 0 || (p.lessons[keyOf(u.id, STEPS[i - 1])] || 0) > 0;
+        return { stars, done: stars > 0, locked: !prevDone };
+      },
+      // What to do next: the first required unit not finished, else any optional one left.
+      currentUnit: (p) => path.find((u) => !u.optional && !done(p, u)) || path.find((u) => !done(p, u)) || null,
+      currentLevel(p) { const u = path.find((v) => !v.optional && !done(p, v)); return LEVELS[u ? u.level : LEVELS.length - 1]; },
+      // The step after (unit, step): the next lesson, the checkpoint, then the next unit worth doing.
+      nextStep(p, u, step) {
+        const i = STEPS.indexOf(step);
+        if (i < 2) return { unit: u, step: STEPS[i + 1] };
+        const nu = path.slice(u.index + 1).find((v) => !v.optional && !done(p, v)) || path[u.index + 1];
+        return nu ? { unit: nu, step: 0 } : null;
+      },
+      counts: () => ({ required: path.filter((u) => !u.optional).length, optional: path.filter((u) => u.optional).length, goalUnits: extra.length })
+    };
+    return plan;
+  }
 
   const api = {
     NIKUD, stripNikud, hasHebrew, stripPunct, normTr, distance,
@@ -210,7 +275,7 @@
     label, isSentence, canSpeak, checkTyped,
     rng, shuffle, distractors,
     lessonExercises, checkpointExercises, practiceExercises,
-    keyOf, stepsOf, unitDone, unitUnlocked, stepState, currentUnit, currentLevel, starsFor, xpFor
+    GOALS, PACES, goalById, paceById, LESSON_MINUTES, BASE_XP, makePlan, keyOf, startLevelOf, starsFor, xpFor
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HebEngine = api;

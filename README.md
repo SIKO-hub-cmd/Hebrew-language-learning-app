@@ -13,15 +13,17 @@ Short, structured Hebrew lessons from the **Alef-Bet to advanced (A1–C2)**, in
 | | |
 |---|---|
 | **The alphabet** | 4 units before any vocabulary: the 22 letters (plus sin/shin and the five final forms) and the vowel signs (nikud). The Letters tab is a tap-to-hear reference chart. |
-| **A1 → C2** | 31 units in all, 10 items each (letters/sounds first, then words and sentences): greetings, family, food, directions, numbers (A1) · shopping, routine, weather, health, past & future (A2) · work, travel, feelings, technology, plans, free time (B1) · society, arguing a case, office Hebrew, holidays (B2) · nuance, formal writing, conditionals (C1) · slang, biblical & literary phrases, ideas & rhetoric (C2). |
+| **Your goal** | First launch asks **what you want to achieve** — travel, work & career, family & friends, prayer/Bible/texts, living in Israel, films/music/news, or just curiosity — and shapes the course around it. The most relevant units move to the front of each level, units that matter less are marked *optional* (they never block your progress), and **two extra units written for that goal** appear (e.g. “Around town” and “When things go wrong” for travel; “Roots & the text” for Bible readers). The exercise mix tilts too: travel and family goals get more listening, prayer/Bible and culture goals more reading practice, work and living-in-Israel goals more typing and sentence building. Change it any time from the chip on the Learn page; everything you've completed is kept. |
+| **Your time** | It also asks **how much time you have each day** (5 / 10 / 20 / 30 min). That sets the **length of every lesson** — about 3, 6 or 10 minutes (≈12, 20 or 25+ exercises; checkpoints and practice scale the same way) — plus how much XP a lesson earns and your daily target, so a streak day is achievable in the time you chose. |
+| **A1 → C2** | 31 core units (plus 12 goal units), 10 items each (letters/sounds first, then words and sentences): greetings, family, food, directions, numbers (A1) · shopping, routine, weather, health, past & future (A2) · work, travel, feelings, technology, plans, free time (B1) · society, arguing a case, office Hebrew, holidays (B2) · nuance, formal writing, conditionals (C1) · slang, biblical & literary phrases, ideas & rhetoric (C2). |
 | **Vowel points** | A1–A2 are written with full vowel points; B1+ is unpointed, as Hebrew is normally written. A switch in Profile hides the points everywhere so you can practise reading without them. |
 | **Transliteration** | Under every Hebrew item, switchable. |
 | **Exercises** | New-item cards, multiple choice both ways, listening, building sentences from word tiles (right-to-left), typing (Hebrew letters *or* transliteration; points optional; one typo forgiven), pair matching. Mistakes come back later in the same lesson; 5 focus pips; 1–3 stars. |
 | **Hebrew keyboard** | An on-screen keyboard for typing exercises, for anyone without a Hebrew layout. |
 | **Gender notes** | Hebrew verbs and “you” change with gender, so sentences say who is speaking and notes give the other form (`רוֹצֶה` / `רוֹצָה`). |
-| **Placement** | On first launch pick where you're starting (brand new / read letters / A2 / B1); earlier units open for review. |
+| **Placement** | On first launch also pick where you're starting (brand new / read letters / A2 / B1); earlier units open for review. |
 | **Practice** | Mixed review from everything you've met, favouring words you got wrong. |
-| **Daily goal & streak** | Choose 10 / 20 / 40 XP a day; a streak day is a day you reach it. |
+| **Daily goal & streak** | Set by your time per day (10–45 XP); a streak day is a day you reach it. |
 | **Audio** | Uses the Hebrew voice on your device (text-to-speech). Where there isn't one, listening exercises switch off rather than breaking; a “Can't listen now?” link is always offered. |
 | **Hosted on claude.ai** | When published as a Claude artifact it also uses a Claude voice for Hebrew audio, and syncs progress to your account across devices. Both are optional and the page works without them. |
 
@@ -34,14 +36,18 @@ npm run build   # regenerate dist/ivrit.html (everything inlined)
 
 ```
 index.html        loads the four scripts below
-src/data.js      THE COURSE: every unit and item (edit this to change lessons)
-src/engine.js    pure lesson logic: answer checking, exercise generation, unlocking (unit-tested)
+src/data.js      THE COURSE: every unit and item, the goals and the time-per-day options (edit this to change lessons)
+src/engine.js    pure lesson logic: answer checking, goal paths, exercise generation by length, unlocking (unit-tested)
 src/store.js     saved progress, streaks, backup/import, merge of progress from another device
 src/app.js       the interface
 src/style.css
 scripts/build.js inlines everything into dist/ivrit.html
 test/            node:test suites (no dependencies)
 ```
+
+### Adding a goal or goal units
+
+A goal in `src/data.js` (`GOALS`) lists `core` units (moved to the front of their level), `optional` units (never block the next one), and a `mix` (`listen`, `read`, `write`, `balanced`). Goal-only units are ordinary units with `goal: '<goal id>'` and `level: 2` or `3`; `npm test` checks every reference and that each goal has two.
 
 ### Adding or editing lessons
 
@@ -53,4 +59,5 @@ Each item in `src/data.js` is one string: `hebrew|transliteration|english|note|s
 - Lessons build reading, vocabulary, listening and sentence-building. Real fluency also needs speaking with people; there is no speech recognition.
 - There is no recorded native-speaker audio: sound comes from text-to-speech, which can mispronounce unpointed words.
 - Transliteration is a simple English-friendly scheme (`kh` = ח/כ, `ts` = צ, ’ = א/ע), not a formal standard.
+- Goal paths and lesson lengths are rules of thumb, not measured: the “about N minutes” figures are estimates, and the goal-to-unit choices are my judgement of what helps most for each aim.
 - Progress lives in the browser (plus optional sync when hosted on claude.ai); clearing site data erases it, so use Backup.

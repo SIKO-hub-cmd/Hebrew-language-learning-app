@@ -63,7 +63,7 @@ test('reset and import keep the same state object, so views never go stale', () 
 
 test('merging progress from another device loses nothing', () => {
   const a = S.createStore(fake()); a.state.onboarded = true;
-  a.recordStep('a1:0', 2); a.recordStep('a1:1', 1); a.addXp(30); a.state.seen['a1:0'] = 1; a.state.progress.startUnit = 4;
+  a.recordStep('a1:0', 2); a.recordStep('a1:1', 1); a.addXp(30); a.state.seen['a1:0'] = 1; a.state.progress.startLevel = 2;
   const b = S.createStore(fake());
   b.recordStep('a1:0', 3); b.recordStep('a2:0', 1); b.addXp(50); b.state.seen['a2:0'] = 1; b.noteWrong('a1:3'); b.state.name = 'Dana';
   a.mergeRemote(JSON.parse(b.exportJSON()));
@@ -71,11 +71,35 @@ test('merging progress from another device loses nothing', () => {
   assert.equal(a.state.progress.lessons['a1:1'], 1);
   assert.equal(a.state.progress.lessons['a2:0'], 1);
   assert.equal(a.state.xp, 50);
-  assert.equal(a.state.progress.startUnit, 0);
+  assert.equal(a.state.progress.startLevel, 0);
   assert.equal(a.state.name, 'Dana');
   assert.deepEqual(Object.keys(a.state.seen).sort(), ['a1:0', 'a2:0']);
   assert.equal(a.state.weak['a1:3'], 1);
   assert.equal(a.state.onboarded, true);
   assert.equal(a.mergeRemote(null), false);
   assert.equal(a.mergeRemote({ nope: 1 }), false);
+});
+
+test('goal and pace default sensibly, survive a round trip, and merge from the side that has a plan', () => {
+  const d = S.createStore(fake());
+  assert.equal(d.state.goal, 'general'); assert.equal(d.state.pace, 'p10'); assert.equal(d.state.planned, false);
+  const a = S.createStore(fake()); a.state.onboarded = true;                   // never chose a plan
+  const b = S.createStore(fake()); b.state.goal = 'travel'; b.state.pace = 'p5'; b.state.planned = true;
+  a.mergeRemote(JSON.parse(b.exportJSON()));
+  assert.equal(a.state.goal, 'travel'); assert.equal(a.state.pace, 'p5'); assert.equal(a.state.planned, true);
+  const c = S.createStore(fake()); c.state.goal = 'work'; c.state.pace = 'p20'; c.state.planned = true;
+  c.mergeRemote(JSON.parse(b.exportJSON()));
+  assert.equal(c.state.goal, 'work', 'local plan wins when both chose one');
+  const e = S.createStore(fake()); e.importJSON(c.exportJSON());
+  assert.equal(e.state.goal, 'work'); assert.equal(e.state.pace, 'p20');
+});
+
+test('normalize upgrades saves from before goals existed', () => {
+  const ls = fake();
+  ls.setItem(S.KEY, JSON.stringify({ v: 1, onboarded: true, xp: 40, settings: { dailyGoal: 40, nikud: true, translit: true, rate: 0.85 }, progress: { lessons: { 'a1:0': 2 }, startUnit: 4 } }));
+  const norm = (st) => { const p = st.progress; if ('startUnit' in p) { p.startLevel = p.startUnit ? 1 : 0; delete p.startUnit; } return st; };
+  const s = S.createStore(ls, norm);
+  assert.equal(s.state.progress.startLevel, 1); assert.equal('startUnit' in s.state.progress, false);
+  assert.equal(s.state.progress.lessons['a1:0'], 2); assert.equal(s.state.xp, 40);
+  assert.equal(s.state.goal, 'general');
 });

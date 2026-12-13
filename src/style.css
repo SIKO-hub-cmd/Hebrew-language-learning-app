@@ -211,3 +211,17 @@ main#view { outline: none; }
   .chip.goal .bar { width: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* goal & plan */
+.plan-fields { display: grid; gap: 12px; }
+.plan-fields h2 { font-size: 1.15rem; margin-top: 6px; }
+.preview { background: var(--blue-l); border-radius: 12px; padding: 10px 14px; font-size: .92rem; color: var(--blue-d); }
+.dialog.scroll { max-height: 90vh; overflow: auto; }
+.plan-chip { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; width: 100%; text-align: start; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
+.plan-chip:hover { border-color: var(--blue); }
+.plan-g { font-weight: 700; } .plan-t { color: var(--muted); }
+.plan-c { margin-inline-start: auto; color: var(--blue); text-decoration: underline; font-size: .9rem; }
+.nudge { border-color: #cfdcf4; background: #f1f6ff; display: grid; gap: 8px; justify-items: start; }
+.tag { display: inline-block; margin-top: 4px; font-size: .72rem; font-weight: 600; border-radius: 999px; padding: 1px 8px; }
+.tag.goal { background: #fff1d6; color: #8a5a00; } .tag.core { background: var(--blue-l); color: var(--blue-d); } .tag.opt { background: #eee9dc; color: var(--muted); }
+.unit.optional { border-style: dashed; }

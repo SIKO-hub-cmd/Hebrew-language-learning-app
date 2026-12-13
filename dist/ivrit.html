@@ -223,6 +223,20 @@ main#view { outline: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
+/* goal & plan */
+.plan-fields { display: grid; gap: 12px; }
+.plan-fields h2 { font-size: 1.15rem; margin-top: 6px; }
+.preview { background: var(--blue-l); border-radius: 12px; padding: 10px 14px; font-size: .92rem; color: var(--blue-d); }
+.dialog.scroll { max-height: 90vh; overflow: auto; }
+.plan-chip { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; width: 100%; text-align: start; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
+.plan-chip:hover { border-color: var(--blue); }
+.plan-g { font-weight: 700; } .plan-t { color: var(--muted); }
+.plan-c { margin-inline-start: auto; color: var(--blue); text-decoration: underline; font-size: .9rem; }
+.nudge { border-color: #cfdcf4; background: #f1f6ff; display: grid; gap: 8px; justify-items: start; }
+.tag { display: inline-block; margin-top: 4px; font-size: .72rem; font-weight: 600; border-radius: 999px; padding: 1px 8px; }
+.tag.goal { background: #fff1d6; color: #8a5a00; } .tag.core { background: var(--blue-l); color: var(--blue-d); } .tag.opt { background: #eee9dc; color: var(--muted); }
+.unit.optional { border-style: dashed; }
+
 </style>
 </head>
 <body>
@@ -638,10 +652,188 @@ main#view { outline: none; }
       'השאלה היא לא רק מה אלא גם למה.|hash’ela hi lo rak ma ela gam lama.|The question is not only what, but also why.',
       'הפער בין התיאוריה למעשה|hapa’ar ben hateoriya lama’ase|the gap between theory and practice',
       'האדם הוא יצור חברתי.|ha’adam hu yetsur khevrati.|Man is a social creature.'
+    ] },
+
+    /* ───────────── Goal units: only on the path of learners who chose that goal ───────────── */
+    { id: 'tr1', goal: 'travel', level: 2, kind: 'words', emoji: '🚕', title: 'Around town', blurb: 'Taxis, buses, maps and getting unlost', raw: [
+      'מוֹנִית|monit|taxi',
+      'תַּחֲנַת אוֹטוֹבּוּס|takhanat otobus|bus stop|Two nouns side by side: the first changes slightly (תַּחֲנָה → תַּחֲנַת).',
+      'מַפָּה|mapa|map',
+      'אֲנִי אָבוּד.|ani avud.|I’m lost. (a man speaking)|A woman says אֲבוּדָה (avuda).',
+      'תַּעֲצֹר פֹּה, בְּבַקָּשָׁה.|ta’atsor po, bevakasha.|Stop here, please. (to a man)|To a woman: תַּעַצְרִי (ta’atsri).',
+      'כַּמָּה זְמַן זֶה לוֹקֵחַ?|kama zman ze lokeakh?|How long does it take?',
+      'יֵשׁ מָקוֹם פָּנוּי?|yesh makom panuy?|Is there a free seat?',
+      'אֶפְשָׁר לְצַלֵּם?|efshar letsalem?|May I take a photo?',
+      'חוֹף|khof|beach',
+      'שׁוּק|shuk|market'
+    ] },
+    { id: 'tr2', goal: 'travel', level: 3, kind: 'words', emoji: '🆘', title: 'When things go wrong', blurb: 'Lost, ill, robbed or delayed', raw: [
+      'אבד לי הדרכון.|avad li hadarkon.|I’ve lost my passport.',
+      'תקראו למשטרה.|tikre’u lamishtara.|Call the police. (to several people)',
+      'איפה בית המרקחת?|eifo beit hamirkakhat?|Where is the pharmacy?',
+      'אני צריך רופא דחוף.|ani tsarikh rofe dakhuf.|I urgently need a doctor. (a man speaking)',
+      'גנבו לי את התיק.|ganvu li et hataik.|My bag was stolen.',
+      'אני אלרגי לאגוזים.|ani alergi le’egozim.|I’m allergic to nuts. (a man speaking)',
+      'הכרטיס לא עובד.|hakartis lo oved.|The card isn’t working.',
+      'אפשר להחליף כסף?|efshar lehakhlif kesef?|Can I exchange money?',
+      'הרכבת האחרונה כבר יצאה.|harakevet ha’akharona kvar yatsa.|The last train has already left.',
+      'ההזמנה בוטלה.|hahazmana butla.|The booking was cancelled.'
+    ] },
+    { id: 'wk1', goal: 'work', level: 2, kind: 'words', emoji: '🧑‍💼', title: 'Introducing your job', blurb: 'Say what you do and manage your day', raw: [
+      'אֲנִי מְהַנְדֵּס.|ani mehandes.|I’m an engineer. (a man speaking)|A woman says מְהַנְדֶּסֶת (mehandeset).',
+      'אֲנִי עוֹבֵד בְּחֶבְרָה.|ani oved bekhevra.|I work for a company. (a man speaking)',
+      'צֶוֶת|tsevet|team',
+      'מַחְשֵׁב|makhshev|computer',
+      'אִימֵיְל|imeil|email',
+      'פְּגִישָׁה|pgisha|meeting',
+      'שְׁעוֹת עֲבוֹדָה|sha’ot avoda|working hours',
+      'יֵשׁ לִי יוֹם עָמוּס.|yesh li yom amus.|I have a busy day.',
+      'אֶשְׁלַח לְךָ מָחָר.|eshlakh lekha makhar.|I’ll send it to you tomorrow. (to a man)',
+      'סְלִיחָה עַל הָאִחוּר.|slikha al ha’ikhur.|Sorry for being late.'
+    ] },
+    { id: 'wk2', goal: 'work', level: 3, kind: 'words', emoji: '📝', title: 'Job hunting', blurb: 'Applications, interviews and offers', raw: [
+      'ראיון עבודה|re’ayon avoda|job interview',
+      'מכתב מקדים|mikhtav mekadem|cover letter',
+      'ניסיון|nisayon|experience',
+      'משרה|misra|position; post',
+      'אני מחפש עבודה.|ani mekhapes avoda.|I’m looking for a job. (a man speaking)',
+      'מה החוזקות שלך?|ma hakhozkot shelkha?|What are your strengths? (to a man)',
+      'מתי אפשר להתחיל?|matay efshar lehatkhil?|When can I start?',
+      'שכר|sakhar|pay; salary',
+      'המלצות|hamlatsot|references; recommendations',
+      'תודה על ההזדמנות.|toda al hahizdamnut.|Thank you for the opportunity.'
+    ] },
+    { id: 'fm1', goal: 'family', level: 2, kind: 'words', emoji: '👵', title: 'Talking with family', blurb: 'Grandparents, cousins and kind words', raw: [
+      'סַבָּא|saba|grandpa',
+      'סַבְתָּא|savta|grandma',
+      'דּוֹד|dod|uncle',
+      'דּוֹדָה|doda|aunt',
+      'בֶּן דּוֹד|ben dod|cousin (male)',
+      'מָה שְׁלוֹם הַמִּשְׁפָּחָה?|ma shlom hamishpakha?|How is the family?',
+      'אֲנִי אוֹהֵב אוֹתְךָ.|ani ohev otkha.|I love you. (a man to a man)|A woman says אוֹהֶבֶת (ohevet); to a woman, אוֹתָךְ (otakh).',
+      'אֲנִי מִתְגַּעְגֵּעַ אֵלֶיךָ.|ani mitga’age’a elekha.|I miss you. (a man to a man)',
+      'יוֹם הֻלֶּדֶת שָׂמֵחַ!|yom huledet sameakh!|Happy birthday!',
+      'בּוֹא לְבַקֵּר.|bo levaker.|Come and visit. (to a man)'
+    ] },
+    { id: 'fm2', goal: 'family', level: 3, kind: 'words', emoji: '🎉', title: 'Celebrations & small talk', blurb: 'Weddings, Friday dinners and catching up', raw: [
+      'מזל טוב!|mazal tov!|Congratulations!',
+      'חתונה|khatuna|wedding',
+      'תבוא לארוחת שישי.|tavo le’arukhat shishi.|Come to Friday dinner. (to a man)|Friday-night dinner is the big weekly family meal.',
+      'מה חדש?|ma khadash?|What’s new?',
+      'מה קורה?|ma kore?|How’s it going?',
+      'היה לי כיף איתך.|haya li kef itkha.|I had fun with you. (to a man)',
+      'תמסור דרישת שלום להורים.|timsor drishat shalom lahorim.|Give my regards to your parents. (to a man)',
+      'אנחנו משפחה גדולה.|anakhnu mishpakha gdola.|We’re a big family.',
+      'איזה כיף לראות אותך!|eize kef lir’ot otkha!|How nice to see you! (to a man)',
+      'נדבר בקרוב.|nedaber bekarov.|Talk soon.'
+    ] },
+    { id: 'fa1', goal: 'faith', level: 2, kind: 'words', emoji: '🕯️', title: 'Shabbat & prayer words', blurb: 'The vocabulary of the synagogue and the Friday table', raw: [
+      'שַׁבָּת שָׁלוֹם|shabbat shalom|Shabbat peace — the Shabbat greeting',
+      'בָּרוּךְ|barukh|blessed',
+      'אָמֵן|amen|amen',
+      'תְּפִלָּה|tfila|prayer',
+      'בֵּית כְּנֶסֶת|beit knesset|synagogue|Literally “house of assembly”.',
+      'סֵפֶר תּוֹרָה|sefer tora|Torah scroll',
+      'נֵרוֹת שַׁבָּת|nerot shabbat|Shabbat candles',
+      'יַיִן|yayin|wine',
+      'חַלָּה|khala|challah',
+      'קִדּוּשׁ|kidush|kiddush; the blessing over wine'
+    ] },
+    { id: 'fa2', goal: 'faith', level: 3, kind: 'words', emoji: '📖', title: 'Roots & the text', blurb: 'How Hebrew words are built — the key to reading sources', raw: [
+      'תורה|tora|Torah; teaching',
+      'נביאים|nevi’im|Prophets',
+      'תהילים|tehilim|Psalms',
+      'פרשה|parasha|weekly Torah portion',
+      'פסוק|pasuk|verse',
+      'שורש|shoresh|root|Almost every Hebrew word grows from a three-letter root. כ־ת־ב (k-t-v) gives כתב, כתבה, מכתב, כתובת — all about writing.',
+      'בניין|binyan|verb pattern|Seven patterns (בניינים) shape a root’s meaning: active, passive, intensive, causative…',
+      'עברית מקראית|ivrit mikra’it|Biblical Hebrew',
+      'פירוש|peirush|commentary; explanation',
+      'לימוד|limud|study'
+    ] },
+    { id: 'mv1', goal: 'move', level: 2, kind: 'words', emoji: '🏦', title: 'Everyday errands', blurb: 'Bank, post office, rent and the health fund', raw: [
+      'תְּעוּדַת זֶהוּת|te’udat zehut|ID card',
+      'בַּנְק|bank|bank',
+      'דּוֹאַר|do’ar|post office; mail',
+      'דִּירָה|dira|apartment',
+      'שָׁכֵן|shakhen|neighbour (male)',
+      'שְׂכַר דִּירָה|skhar dira|rent',
+      'קוּפַּת חוֹלִים|kupat kholim|health fund|Israelis join a kupat kholim for their health care.',
+      'תּוֹר|tor|queue; appointment',
+      'אֲנִי צָרִיךְ לְמַלֵּא טֹפֶס.|ani tsarikh lemale tofes.|I need to fill in a form. (a man speaking)',
+      'חֶשְׁבּוֹן חַשְׁמַל|kheshbon khashmal|electricity bill'
+    ] },
+    { id: 'mv2', goal: 'move', level: 3, kind: 'words', emoji: '🗂️', title: 'Bureaucracy & ulpan', blurb: 'Offices, permits and the intensive Hebrew course', raw: [
+      'אולפן|ulpan|intensive Hebrew course',
+      'עולה חדש|ole khadash|new immigrant (male)',
+      'משרד הפנים|misrad hapnim|Interior Ministry',
+      'אשרה|ashra|visa',
+      'ארנונה|arnona|municipal property tax',
+      'חוזה שכירות|khoze skhirut|rental contract',
+      'ביטוח לאומי|bituakh le’umi|National Insurance',
+      'אפשר לקבוע תור?|efshar likbo’a tor?|Can I book an appointment?',
+      'מה צריך להביא?|ma tsarikh lehavi?|What do I need to bring?',
+      'התעודה עדיין לא הגיעה.|hate’uda adayin lo higi’a.|The document hasn’t arrived yet.'
+    ] },
+    { id: 'cu1', goal: 'culture', level: 2, kind: 'words', emoji: '🎬', title: 'Films & music', blurb: 'Talk about what you watch and listen to', raw: [
+      'סֶרֶט|seret|film',
+      'שִׁיר|shir|song',
+      'זַמָּר|zamar|singer (male)',
+      'קוֹלְנוֹעַ|kolno’a|cinema',
+      'תֵּיאַטְרוֹן|te’atron|theatre',
+      'סִדְרָה|sidra|TV series',
+      'כְּתוּבִיּוֹת|ktuviyot|subtitles',
+      'אֲנִי אוֹהֵב לִרְאוֹת סְרָטִים.|ani ohev lir’ot sratim.|I love watching films. (a man speaking)',
+      'הוֹפָעָה|hofa’a|concert; performance',
+      'מָה כְּדַאי לִרְאוֹת?|ma kedai lir’ot?|What’s worth watching?'
+    ] },
+    { id: 'cu2', goal: 'culture', level: 3, kind: 'words', emoji: '🇮🇱', title: 'Inside Israeli culture', blurb: 'Food, attitude and the things everyone mentions', raw: [
+      'צבא|tsava|army|Most Israelis serve; it shapes talk about school, work and friends.',
+      'קיבוץ|kibuts|kibbutz',
+      'שוק|shuk|market',
+      'חומוס|khumus|hummus',
+      'סלט ישראלי|salat yisre’eli|Israeli salad',
+      'דוגרי|dugri|straight talk|Borrowed from Arabic: saying exactly what you think.',
+      'חוצפה|khutspa|chutzpah; audacity',
+      'יהיה בסדר.|yihye beseder.|It’ll be OK.|Something close to a national motto.',
+      'לא נורא.|lo nora.|No big deal.',
+      'תרבות|tarbut|culture'
     ] }
   ];
 
-  const api = { LEVELS, UNITS };
+  /* What the learner wants to achieve. Shapes the path (which units come first, which are optional, which extra
+   * units appear) and the exercise mix:  listen = more listening · read = more reading practice · write = more typing & building. */
+  const GOALS = [
+    { id: 'travel', emoji: '✈️', title: 'Travel in Israel', blurb: 'Get around, order food, handle problems', mix: 'listen',
+      core: ['a3', 'a5', 'b1', 'b4', 'c2', 'c5'],
+      optional: ['c1', 'd1', 'd2', 'd3', 'e2', 'e3', 'f2', 'f3'] },
+    { id: 'work', emoji: '💼', title: 'Work & career', blurb: 'Meetings, emails, interviews, office Hebrew', mix: 'write',
+      core: ['b1', 'c1', 'c4', 'c5', 'd2', 'd3', 'e2'],
+      optional: ['b3', 'c6', 'd4', 'f2'] },
+    { id: 'family', emoji: '👨‍👩‍👧', title: 'Family & friends', blurb: 'Talk with relatives and people you love', mix: 'listen',
+      core: ['a2', 'a3', 'a4', 'c3', 'c5', 'd4'],
+      optional: ['c1', 'd1', 'd3', 'e2', 'f3'] },
+    { id: 'faith', emoji: '🕎', title: 'Prayer, Bible & texts', blurb: 'Read Hebrew sources and understand how words are built', mix: 'read',
+      core: ['d4', 'f2', 'e1'],
+      optional: ['b1', 'c2', 'c4', 'd1', 'd3', 'e2'] },
+    { id: 'move', emoji: '🏡', title: 'Live in Israel', blurb: 'Everyday life, paperwork and ulpan', mix: 'write',
+      core: ['b1', 'b4', 'c1', 'd1', 'e2'],
+      optional: ['c6', 'f2', 'f3'] },
+    { id: 'culture', emoji: '🎬', title: 'Films, music & news', blurb: 'Understand media and Israeli culture', mix: 'read',
+      core: ['c3', 'c4', 'c6', 'd1', 'd4', 'f1'],
+      optional: ['c1', 'd3', 'e2'] },
+    { id: 'general', emoji: '🌱', title: 'Just curious', blurb: 'The full course, in order', mix: 'balanced', core: [], optional: [] }
+  ];
+
+  /* Time per day. `length` sets how long each lesson is; `goalXp` is the daily target that keeps a streak. */
+  const PACES = [
+    { id: 'p5',  minutes: 5,  length: 'quick',    goalXp: 10, name: 'Quick' },
+    { id: 'p10', minutes: 10, length: 'standard', goalXp: 20, name: 'Steady' },
+    { id: 'p20', minutes: 20, length: 'deep',     goalXp: 30, name: 'Focused' },
+    { id: 'p30', minutes: 30, length: 'deep',     goalXp: 45, name: 'Intensive' }
+  ];
+
+  const api = { LEVELS, UNITS, GOALS, PACES };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HEB_DATA = api;
 })(typeof self !== 'undefined' ? self : this);
@@ -691,11 +883,13 @@ main#view { outline: none; }
   }
 
   const UNITS = D.UNITS.map((u) => ({
-    id: u.id, level: u.level, kind: u.kind, emoji: u.emoji, title: u.title, blurb: u.blurb,
+    id: u.id, goal: u.goal || null, level: u.level, kind: u.kind, emoji: u.emoji, title: u.title, blurb: u.blurb,
     items: u.raw.map((s, i) => parseItem(s, u.id, i))
   }));
   UNITS.forEach((u, i) => { u.index = i; u.parts = [u.items.slice(0, Math.ceil(u.items.length / 2)), u.items.slice(Math.ceil(u.items.length / 2))]; });
-  const LEVELS = D.LEVELS;
+  const LEVELS = D.LEVELS, GOALS = D.GOALS, PACES = D.PACES;
+  const goalById = (id) => GOALS.find((g) => g.id === id) || GOALS.find((g) => g.id === 'general');
+  const paceById = (id) => PACES.find((p) => p.id === id) || PACES.find((p) => p.id === 'p10');
   const ALL_ITEMS = UNITS.flatMap((u) => u.items.map((it) => (it.kind = u.kind, it)));
   const ITEM_BY_ID = Object.fromEntries(ALL_ITEMS.map((it) => [it.id, it]));
   const unitById = (id) => UNITS.find((u) => u.id === id);
@@ -755,7 +949,7 @@ main#view { outline: none; }
   }
 
   // ── Exercise generation ──────────────────────────────────────
-  // opts: { rand, canListen }
+  // opts: { rand, canListen, length: 'quick'|'standard'|'deep', mix: 'balanced'|'listen'|'read'|'write' }
   function mc(item, dir, rand) {
     // dir: 'show' (see Hebrew, pick label) or 'pick' (see label, pick Hebrew)
     const field = dir === 'show' ? label : (it) => it.he;
@@ -779,80 +973,143 @@ main#view { outline: none; }
   const match = (items, rand) => ({ type: 'match', items, right: shuffle(items, rand) });
   const card = (item) => ({ type: 'card', item });
 
+  // Rough minutes per lesson, used for the "about N min" hints and to explain the plan.
+  const LESSON_MINUTES = { quick: 3, standard: 6, deep: 10 };
+  // XP per lesson by length; checkpoints are worth double; three stars add half again.
+  const BASE_XP = { quick: 5, standard: 10, deep: 15 };
+
+  // The "second pass" over the same items: recognise the Hebrew, or listen for it.
+  function secondPass(items, o, rand) {
+    return shuffle(items, rand).map((it, i) => {
+      const hear = o.speakable && canSpeak(it) && (o.mix === 'listen' || i % 2 === 0);
+      return hear ? listen(it, rand) : mc(it, 'pick', rand);
+    });
+  }
+  const optsOf = (opts) => ({
+    rand: opts.rand || Math.random, length: opts.length || 'standard', mix: opts.mix || 'balanced',
+    speakable: opts.canListen !== false
+  });
+
   function lessonExercises(unit, partIndex, opts = {}) {
-    const rand = opts.rand || Math.random;
+    const o = optsOf(opts), rand = o.rand;
     const items = unit.parts[partIndex];
-    const speakable = opts.canListen !== false;
-    const ex = [];
-    ex.push(...items.map(card));
+    const sentences = items.filter(isSentence);
+    const ex = items.map(card);
     ex.push(...shuffle(items, rand).map((it) => mc(it, 'show', rand)));
     if (items.length >= 3) ex.push(match(items.slice(0, 5), rand));
-    shuffle(items, rand).forEach((it, i) => {
-      if (speakable && canSpeak(it) && i % 2 === 0) ex.push(listen(it, rand));
-      else ex.push(mc(it, 'pick', rand));
-    });
-    sample(items.filter(isSentence), 2, rand).forEach((it) => ex.push(build(it, rand)));
-    sample(items, Math.min(2, items.length), rand).forEach((it) => ex.push(type(it)));
+    if (o.length === 'quick') {
+      ex.push(...sample(items, 1, rand).map(type));
+      return ex;
+    }
+    ex.push(...secondPass(items, o, rand));
+    // Reading goals get a second matching round over the script.
+    if (o.mix === 'read' && items.length >= 3) ex.push(match(shuffle(items, rand).slice(0, 5), rand));
+    const builds = o.length === 'deep' ? 4 : o.mix === 'write' ? 3 : 2;
+    const types = o.length === 'deep' ? items.length : o.mix === 'write' ? 3 : 2;
+    sample(sentences, builds, rand).forEach((it) => ex.push(build(it, rand)));
+    sample(items, Math.min(types, items.length), rand).forEach((it) => ex.push(type(it)));
     return ex;
   }
 
   function checkpointExercises(unit, opts = {}) {
-    const rand = opts.rand || Math.random;
+    const o = optsOf(opts), rand = o.rand;
     const items = unit.items;
-    const speakable = opts.canListen !== false;
     const ex = [];
+    if (o.length === 'quick') {
+      sample(items, Math.min(8, items.length), rand).forEach((it, i) => ex.push(mc(it, i % 2 ? 'pick' : 'show', rand)));
+      ex.push(...sample(items, 1, rand).map(type), match(sample(items, 5, rand), rand));
+      return shuffle(ex, rand);
+    }
     shuffle(items, rand).forEach((it, i) => {
-      if (speakable && canSpeak(it) && i % 3 === 2) ex.push(listen(it, rand));
+      if (o.speakable && canSpeak(it) && (o.mix === 'listen' ? i % 2 === 0 : i % 3 === 2)) ex.push(listen(it, rand));
       else ex.push(mc(it, i % 2 ? 'pick' : 'show', rand));
     });
-    sample(items.filter(isSentence), 3, rand).forEach((it) => ex.push(build(it, rand)));
-    sample(items, 3, rand).forEach((it) => ex.push(type(it)));
+    if (o.length === 'deep') shuffle(items, rand).forEach((it, i) => ex.push(mc(it, i % 2 ? 'show' : 'pick', rand)));
+    sample(items.filter(isSentence), o.length === 'deep' || o.mix === 'write' ? 4 : 3, rand).forEach((it) => ex.push(build(it, rand)));
+    sample(items, o.length === 'deep' ? 4 : o.mix === 'write' ? 4 : 3, rand).forEach((it) => ex.push(type(it)));
     ex.push(match(sample(items, 5, rand), rand));
     return shuffle(ex, rand);
   }
 
   // Practice: a mixed set from everything the learner has finished, favouring words they get wrong.
   function practiceExercises(unitIds, weak = {}, opts = {}) {
-    const rand = opts.rand || Math.random;
+    const o = optsOf(opts), rand = o.rand;
     const pool = ALL_ITEMS.filter((it) => unitIds.includes(it.unit));
     if (!pool.length) return [];
     const weighted = shuffle(pool, rand).sort((a, b) => (weak[b.id] || 0) - (weak[a.id] || 0) + (rand() - 0.5));
-    const picks = weighted.slice(0, Math.min(10, weighted.length));
-    const speakable = opts.canListen !== false;
+    const count = { quick: 6, standard: 10, deep: 16 }[o.length];
+    const picks = weighted.slice(0, Math.min(count, weighted.length));
     const ex = picks.map((it, i) => {
-      if (speakable && canSpeak(it) && i % 3 === 2) return listen(it, rand);
+      if (o.speakable && canSpeak(it) && (o.mix === 'listen' ? i % 2 === 0 : i % 3 === 2)) return listen(it, rand);
       return mc(it, i % 2 ? 'pick' : 'show', rand);
     });
-    picks.filter(isSentence).slice(0, 2).forEach((it) => ex.push(build(it, rand)));
-    picks.slice(0, 2).forEach((it) => ex.push(type(it)));
+    if (o.length !== 'quick') {
+      picks.filter(isSentence).slice(0, o.length === 'deep' ? 3 : 2).forEach((it) => ex.push(build(it, rand)));
+      picks.slice(0, o.length === 'deep' ? 4 : 2).forEach((it) => ex.push(type(it)));
+    }
     return shuffle(ex, rand);
   }
 
-  // ── Progress rules ───────────────────────────────────────────
-  // progress: { lessons: { 'a1:0': stars, 'a1:1': stars, 'a1:cp': stars }, startUnit: n }
+  // ── The learner's path ───────────────────────────────────────
+  // A plan orders the units for one goal. Rules:
+  //  • each level opens with its first required unit (greetings before anything else);
+  //  • the goal's own extra units come next, then the units the goal lists as core, then the rest;
+  //  • units a goal lists as optional never block the next unit.
+  // progress: { lessons: { 'a1:0': stars, 'a1:1': stars, 'a1:cp': stars }, startLevel: n }
   const keyOf = (unitId, step) => unitId + ':' + step; // step: 0, 1 or 'cp'
-  const stepsOf = (unitId) => [0, 1, 'cp'].map((s) => keyOf(unitId, s));
-  const unitDone = (progress, unit) => progress.lessons[keyOf(unit.id, 'cp')] > 0 || unit.index < (progress.startUnit || 0);
-  const unitUnlocked = (progress, unit) => unit.index === 0 || unit.index <= (progress.startUnit || 0) || unitDone(progress, UNITS[unit.index - 1]);
-  function stepState(progress, unit, step) {
-    const stars = progress.lessons[keyOf(unit.id, step)] || 0;
-    if (unit.index < (progress.startUnit || 0)) return { stars: Math.max(stars, 0), done: true, locked: false, skipped: !stars };
-    if (!unitUnlocked(progress, unit)) return { stars, done: stars > 0, locked: true };
-    const order = [0, 1, 'cp'];
-    const i = order.indexOf(step);
-    const prevDone = i === 0 || progress.lessons[keyOf(unit.id, order[i - 1])] > 0;
-    return { stars, done: stars > 0, locked: !prevDone };
-  }
-  // First unit that still needs work.
-  const currentUnit = (progress) => UNITS.find((u) => !unitDone(progress, u)) || null;
-  // The level the learner is working on, as { n, code, name }.
-  function currentLevel(progress) {
-    const u = currentUnit(progress);
-    return LEVELS[u ? u.level : LEVELS.length - 1];
-  }
-  // Stars from the number of mistakes: 3 = at most one, 2 = at most three, otherwise 1.
+  const STEPS = [0, 1, 'cp'];
+  const startLevelOf = (progress) => progress.startLevel || 0;
   const starsFor = (mistakes) => (mistakes <= 1 ? 3 : mistakes <= 3 ? 2 : 1);
-  const xpFor = (step, stars) => (step === 'cp' ? 20 : 10) + (stars === 3 ? 5 : 0);
+  const xpFor = (step, stars, length = 'standard') => {
+    const base = BASE_XP[length] || BASE_XP.standard;
+    const full = step === 'cp' ? base * 2 : base;
+    return full + (stars === 3 ? Math.round(full / 2) : 0);
+  };
+
+  function makePlan(goalId) {
+    const goal = goalById(goalId);
+    const core = new Set(goal.core), optional = new Set(goal.optional);
+    const base = UNITS.filter((u) => !u.goal), extra = UNITS.filter((u) => u.goal === goal.id);
+    const order = [];
+    for (const lv of LEVELS) {
+      const inLevel = base.filter((u) => u.level === lv.n);
+      const anchor = inLevel.find((u) => !optional.has(u.id)); // a level never opens on an optional unit
+      if (!anchor) continue;
+      const rest = inLevel.filter((u) => u !== anchor);
+      order.push(anchor, ...extra.filter((u) => u.level === lv.n), ...rest.filter((u) => core.has(u.id)), ...rest.filter((u) => !core.has(u.id)));
+    }
+    const path = order.map((u, index) => Object.create(u, {
+      index: { value: index }, optional: { value: optional.has(u.id) }, core: { value: !!u.goal || core.has(u.id) }
+    }));
+    const skipped = (p, u) => u.level < startLevelOf(p);
+    const done = (p, u) => (p.lessons[keyOf(u.id, 'cp')] || 0) > 0 || skipped(p, u);
+    // A unit opens once every required unit before it is finished; optional units never hold anything up.
+    const unlocked = (p, u) => path.slice(0, u.index).every((v) => v.optional || done(p, v));
+    const plan = {
+      goal, path,
+      unitDone: done, unitUnlocked: unlocked,
+      stepState(p, u, step) {
+        const stars = p.lessons[keyOf(u.id, step)] || 0;
+        if (skipped(p, u)) return { stars, done: true, locked: false, skipped: !stars };
+        if (!unlocked(p, u)) return { stars, done: stars > 0, locked: true };
+        const i = STEPS.indexOf(step);
+        const prevDone = i === 0 || (p.lessons[keyOf(u.id, STEPS[i - 1])] || 0) > 0;
+        return { stars, done: stars > 0, locked: !prevDone };
+      },
+      // What to do next: the first required unit not finished, else any optional one left.
+      currentUnit: (p) => path.find((u) => !u.optional && !done(p, u)) || path.find((u) => !done(p, u)) || null,
+      currentLevel(p) { const u = path.find((v) => !v.optional && !done(p, v)); return LEVELS[u ? u.level : LEVELS.length - 1]; },
+      // The step after (unit, step): the next lesson, the checkpoint, then the next unit worth doing.
+      nextStep(p, u, step) {
+        const i = STEPS.indexOf(step);
+        if (i < 2) return { unit: u, step: STEPS[i + 1] };
+        const nu = path.slice(u.index + 1).find((v) => !v.optional && !done(p, v)) || path[u.index + 1];
+        return nu ? { unit: nu, step: 0 } : null;
+      },
+      counts: () => ({ required: path.filter((u) => !u.optional).length, optional: path.filter((u) => u.optional).length, goalUnits: extra.length })
+    };
+    return plan;
+  }
 
   const api = {
     NIKUD, stripNikud, hasHebrew, stripPunct, normTr, distance,
@@ -860,7 +1117,7 @@ main#view { outline: none; }
     label, isSentence, canSpeak, checkTyped,
     rng, shuffle, distractors,
     lessonExercises, checkpointExercises, practiceExercises,
-    keyOf, stepsOf, unitDone, unitUnlocked, stepState, currentUnit, currentLevel, starsFor, xpFor
+    GOALS, PACES, goalById, paceById, LESSON_MINUTES, BASE_XP, makePlan, keyOf, startLevelOf, starsFor, xpFor
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HebEngine = api;
@@ -875,9 +1132,12 @@ main#view { outline: none; }
   const DEFAULTS = () => ({
     v: 1,
     onboarded: false,
+    planned: false, // has the learner chosen a goal and time per day (older saves haven't)
     name: '',
+    goal: 'general', // what the learner wants to achieve — shapes the path and exercise mix
+    pace: 'p10',     // time per day — shapes lesson length and the daily XP target
     settings: { nikud: true, translit: true, dailyGoal: 20, rate: 0.85 },
-    progress: { lessons: {}, startUnit: 0 },
+    progress: { lessons: {}, startLevel: 0 }, // units below startLevel are skipped (placement)
     xp: 0,
     days: {},      // 'YYYY-MM-DD' -> XP earned that day
     weak: {},      // item id -> times answered wrongly
@@ -914,11 +1174,15 @@ main#view { outline: none; }
   function combine(a, b) {
     const out = DEFAULTS();
     out.onboarded = !!(a.onboarded || b.onboarded);
+    out.planned = !!(a.planned || b.planned);
     out.name = a.name || b.name || '';
+    // Prefer the plan from the side that has one; local wins when both do.
+    const planSide = a.planned || !b.planned ? a : b;
+    out.goal = planSide.goal; out.pace = planSide.pace;
     out.settings = Object.assign({}, b.settings, a.settings);
     const keys = new Set([...Object.keys(a.progress.lessons), ...Object.keys(b.progress.lessons)]);
     keys.forEach((k) => { out.progress.lessons[k] = Math.max(a.progress.lessons[k] || 0, b.progress.lessons[k] || 0); });
-    out.progress.startUnit = Math.min(a.progress.startUnit || 0, b.progress.startUnit || 0);
+    out.progress.startLevel = Math.min(a.progress.startLevel || 0, b.progress.startLevel || 0);
     out.xp = Math.max(a.xp || 0, b.xp || 0);
     new Set([...Object.keys(a.days), ...Object.keys(b.days)]).forEach((d) => { out.days[d] = Math.max(a.days[d] || 0, b.days[d] || 0); });
     new Set([...Object.keys(a.weak), ...Object.keys(b.weak)]).forEach((id) => { out.weak[id] = Math.max(a.weak[id] || 0, b.weak[id] || 0); });
@@ -926,12 +1190,13 @@ main#view { outline: none; }
     return out;
   }
 
-  function createStore(storage) {
+  // `normalize` upgrades older saved shapes (supplied by the app, which knows the course).
+  function createStore(storage, normalize = (x) => x) {
     let mem = null;
     const read = () => { try { return storage ? storage.getItem(KEY) : mem; } catch { return mem; } };
     const write = (s) => { try { if (storage) storage.setItem(KEY, s); else mem = s; } catch { mem = s; } };
     let state;
-    try { state = merge(DEFAULTS(), JSON.parse(read() || 'null')); } catch { state = DEFAULTS(); }
+    try { state = normalize(merge(DEFAULTS(), JSON.parse(read() || 'null'))); } catch { state = DEFAULTS(); }
     const listeners = [];
     const save = () => { write(JSON.stringify(state)); listeners.forEach((f) => f(state)); };
     // Views keep a reference to `state`, so replace its contents instead of the object itself.
@@ -951,12 +1216,12 @@ main#view { outline: none; }
       importJSON(text) {
         const parsed = JSON.parse(text);
         if (!parsed || typeof parsed !== 'object' || !parsed.progress || typeof parsed.progress.lessons !== 'object') throw new Error('This file is not a saved Ivrit progress file.');
-        replace(merge(DEFAULTS(), parsed)); state.onboarded = true; save();
+        replace(normalize(merge(DEFAULTS(), parsed))); state.onboarded = true; save();
       },
       // Fold in progress saved elsewhere (another device) without losing anything either side has.
       mergeRemote(remote) {
         if (!remote || typeof remote !== 'object' || !remote.progress) return false;
-        replace(combine(state, merge(DEFAULTS(), remote))); save(); return true;
+        replace(combine(state, normalize(merge(DEFAULTS(), remote)))); save(); return true;
       },
       reset() { replace(DEFAULTS()); save(); }
     };
@@ -972,8 +1237,27 @@ main#view { outline: none; }
 /* Ivrit — the interface. Plain DOM, no framework, no build step needed to run. */
 (function () {
   const E = window.HebEngine;
-  const store = window.HebStore.createStore((() => { try { return window.localStorage; } catch { return null; } })());
+  // Upgrade older saves: placement used to be a unit index, and there was no goal or time-per-day.
+  const normalize = (st) => {
+    const p = st.progress;
+    if ('startUnit' in p) { p.startLevel = p.startUnit ? ((E.UNITS[p.startUnit] || {}).level || 0) : 0; delete p.startUnit; }
+    if (!st.planned) {
+      const near = E.PACES.reduce((best, x) => (Math.abs(x.goalXp - st.settings.dailyGoal) < Math.abs(best.goalXp - st.settings.dailyGoal) ? x : best));
+      st.pace = near.id;
+    }
+    return st;
+  };
+  const store = window.HebStore.createStore((() => { try { return window.localStorage; } catch { return null; } })(), normalize);
   const S = store.state;
+  let plan = E.makePlan(S.goal);
+  const pace = () => E.paceById(S.pace);
+  // The path for the learner's goal, and the lesson length for their time per day.
+  const lessonOpts = () => ({ canListen: Speech.available, length: pace().length, mix: plan.goal.mix });
+  const lessonMinutes = () => E.LESSON_MINUTES[pace().length];
+  function setPlan(goalId, paceId) {
+    S.goal = goalId; S.pace = paceId; S.planned = true; S.settings.dailyGoal = pace().goalXp;
+    plan = E.makePlan(S.goal); store.save();
+  }
   const $app = document.getElementById('app');
   const $sr = document.getElementById('sr');
 
@@ -1075,6 +1359,7 @@ main#view { outline: none; }
   function go(r) { route = r; render(); window.scrollTo(0, 0); }
 
   function render() {
+    if (plan.goal.id !== S.goal) plan = E.makePlan(S.goal); // progress was replaced (restore/sync)
     $app.textContent = '';
     if (player) { $app.append(playerView()); return; }
     if (!S.onboarded) { $app.append(welcomeView()); return; }
@@ -1085,7 +1370,7 @@ main#view { outline: none; }
   function topBar() {
     const goal = S.settings.dailyGoal, today = store.today();
     const pct = Math.min(100, Math.round((today / goal) * 100));
-    const lvl = E.currentLevel(S.progress);
+    const lvl = plan.currentLevel(S.progress);
     const nav = [['learn', 'Learn', '🧭'], ['letters', 'Letters', 'א'], ['practice', 'Practice', '🎯'], ['profile', 'Profile', '👤']];
     return h('header', { class: 'top' },
       h('div', { class: 'brand' }, h('span', { class: 'he brand-he', lang: 'he', dir: 'rtl' }, 'עברית'), h('span', { class: 'brand-en' }, 'Ivrit')),
@@ -1098,50 +1383,93 @@ main#view { outline: none; }
         h('span', { class: 'chip lvl' }, lvl.code)));
   }
 
+  // ── Goal & time-per-day picker ───────────────────────────────
+  // Returns { el, get() }. `onChange` fires whenever either choice changes.
+  function planFields(initial, onChange) {
+    let goal = initial.goal, paceId = initial.pace;
+    const preview = h('p', { class: 'preview', role: 'status', 'aria-live': 'polite' });
+    const show = () => {
+      const c = E.makePlan(goal).counts(), pc = E.paceById(paceId), g = E.goalById(goal);
+      const bits = [`${c.required} units on your path`];
+      if (c.optional) bits.push(`${c.optional} marked optional`);
+      if (c.goalUnits) bits.push(`${c.goalUnits} extra for “${g.title}”`);
+      preview.textContent = `Your plan: ${bits.join(', ')}. Lessons take about ${E.LESSON_MINUTES[pc.length]} minutes; daily target ${pc.goalXp} XP.`;
+      onChange && onChange({ goal, pace: paceId });
+    };
+    const radio = (name, value, checked, title, hint, onpick) => h('label', { class: 'choice' },
+      h('input', { type: 'radio', name, value, checked, onchange: () => { onpick(); show(); } }), h('span', h('b', title), h('small', hint)));
+    const el = h('div', { class: 'plan-fields' },
+      h('h2', 'What do you want to achieve with Hebrew?'),
+      h('div', { class: 'choices' }, E.GOALS.map((g) => radio('goal', g.id, g.id === goal, g.emoji + ' ' + g.title, g.blurb, () => { goal = g.id; }))),
+      h('h2', 'How much time can you give each day?'),
+      h('div', { class: 'choices' }, E.PACES.map((p) => radio('pace', p.id, p.id === paceId, `${p.name} · ${p.minutes} min a day`,
+        `${{ quick: 'Short, focused lessons', standard: 'Standard-length lessons', deep: 'Longer lessons with extra practice' }[p.length]} · ${p.goalXp} XP daily target`, () => { paceId = p.id; }))),
+      preview);
+    show();
+    return { el, get: () => ({ goal, pace: paceId }) };
+  }
+
+  function planDialog() {
+    const close = () => { dlg.remove(); document.removeEventListener('keydown', onKey); };
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    const fields = planFields({ goal: S.goal, pace: S.pace });
+    const dlg = h('div', { class: 'overlay', onclick: (e) => { if (e.target === dlg) close(); } },
+      h('div', { class: 'dialog card wide scroll', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Your goal and time' },
+        fields.el,
+        h('p', { class: 'note' }, 'Changing your plan keeps everything you’ve completed. Units are reordered and extra ones for your goal appear.'),
+        h('div', { class: 'row' }, h('button', { class: 'btn', onclick: close }, 'Cancel'),
+          h('button', { class: 'btn primary', onclick: () => { const v = fields.get(); setPlan(v.goal, v.pace); close(); toast('Plan updated.'); render(); } }, 'Save plan'))));
+    document.body.append(dlg); document.addEventListener('keydown', onKey);
+  }
+
   // ── Welcome / placement ──────────────────────────────────────
   function welcomeView() {
-    const first = (lv) => E.UNITS.findIndex((u) => u.level === lv);
-    let start = 0, goal = 20, name = '';
+    let start = 0, name = '', chosen = { goal: S.goal, pace: S.pace };
     const choices = [
       ['I’m brand new to Hebrew', 'Start with the alphabet and read your first words.', 0],
-      ['I can read the letters', 'Skip the Alef-Bet; start with greetings and basics (A1).', first(1)],
-      ['I know some everyday Hebrew', 'Start at A2 — shopping, routines, the past and future.', first(2)],
-      ['I can hold a simple conversation', 'Start at B1 — work, travel, opinions (no vowel points).', first(3)]
+      ['I can read the letters', 'Skip the Alef-Bet; start with greetings and basics (A1).', 1],
+      ['I know some everyday Hebrew', 'Start at A2 — shopping, routines, the past and future.', 2],
+      ['I can hold a simple conversation', 'Start at B1 — work, travel, opinions (no vowel points).', 3]
     ];
-    const opts = choices.map(([t, d, idx], i) => h('label', { class: 'choice' }, h('input', { type: 'radio', name: 'start', value: idx, checked: i === 0, onchange: () => { start = idx; } }), h('span', h('b', t), h('small', d))));
-    const goals = [[10, 'Light', '10 XP · about one lesson'], [20, 'Steady', '20 XP · about two lessons'], [40, 'Serious', '40 XP · about three lessons']];
-    const gopts = goals.map(([g, t, d]) => h('label', { class: 'choice' }, h('input', { type: 'radio', name: 'goal', value: g, checked: g === 20, onchange: () => { goal = g; } }), h('span', h('b', t), h('small', d))));
+    const opts = choices.map(([t, d, lvl], i) => h('label', { class: 'choice' }, h('input', { type: 'radio', name: 'start', value: lvl, checked: i === 0, onchange: () => { start = lvl; } }), h('span', h('b', t), h('small', d))));
+    const fields = planFields(chosen, (v) => { chosen = v; });
     return h('main', { class: 'welcome', id: 'view' },
-      h('div', { class: 'hero' }, h('div', { class: 'he hero-he', lang: 'he', dir: 'rtl' }, 'שלום!'), h('h1', 'Learn Hebrew'), h('p', 'Short lessons from the alphabet to advanced Hebrew — with vowel points, transliteration and audio from your device. Free, private, and it works offline.')),
+      h('div', { class: 'hero' }, h('div', { class: 'he hero-he', lang: 'he', dir: 'rtl' }, 'שלום!'), h('h1', 'Learn Hebrew'), h('p', 'Lessons built around what you want to do with Hebrew — from the alphabet to advanced — with vowel points, transliteration and audio. Free, private, and it works offline.')),
       h('form', { class: 'card form', onsubmit: (e) => {
         e.preventDefault();
-        S.name = name.trim().slice(0, 30); S.settings.dailyGoal = goal; S.progress.startUnit = start; S.onboarded = true; store.save(); render(); window.scrollTo(0, 0);
+        S.name = name.trim().slice(0, 30); S.progress.startLevel = start; S.onboarded = true;
+        setPlan(chosen.goal, chosen.pace); render(); window.scrollTo(0, 0);
       } },
+        fields.el,
         h('h2', 'Where are you starting?'), h('div', { class: 'choices' }, opts),
-        h('h2', 'Daily goal'), h('div', { class: 'choices' }, gopts),
         h('label', { class: 'field' }, h('span', 'What should we call you? (optional)'), h('input', { type: 'text', maxlength: '30', autocomplete: 'given-name', oninput: (e) => { name = e.target.value; } })),
-        h('button', { class: 'btn primary big', type: 'submit' }, 'Start learning'),
-        h('p', { class: 'fine' }, 'You can change all of this later. Progress is saved only in this browser.')));
+        h('button', { class: 'btn primary big', type: 'submit' }, 'Build my plan'),
+        h('p', { class: 'fine' }, 'You can change your goal and time any time. Progress is saved only in this browser.')));
   }
 
   // ── Learn path ───────────────────────────────────────────────
   function learnView() {
-    const cur = E.currentUnit(S.progress);
+    const cur = plan.currentUnit(S.progress);
     const wrap = h('div', { class: 'page' });
     if (cur) {
-      const step = [0, 1, 'cp'].find((s) => !E.stepState(S.progress, cur, s).done);
+      const step = [0, 1, 'cp'].find((s) => !plan.stepState(S.progress, cur, s).done);
       const stepName = step === 'cp' ? 'Checkpoint' : 'Lesson ' + (step + 1);
       wrap.append(h('section', { class: 'next card' },
         h('div', { class: 'next-ic', 'aria-hidden': 'true', lang: 'he' }, cur.emoji),
-        h('div', { class: 'next-txt' }, h('small', (S.name ? S.name + ', up' : 'Up') + ' next'), h('h2', cur.title), h('p', `${stepName} · ${cur.blurb}`)),
+        h('div', { class: 'next-txt' }, h('small', (S.name ? S.name + ', up' : 'Up') + ' next'), h('h2', cur.title), h('p', `${stepName} · about ${lessonMinutes() * (step === 'cp' ? 1.5 : 1)} min · ${cur.blurb}`)),
         h('button', { class: 'btn primary', onclick: () => startStep(cur, step) }, 'Continue')));
     } else {
       wrap.append(h('section', { class: 'next card' }, h('div', { class: 'next-txt' }, h('h2', 'You finished the whole course! 🎉'), h('p', 'Keep it fresh with Practice, or replay any lesson below.'))));
     }
+    wrap.append(h('button', { class: 'plan-chip', type: 'button', onclick: planDialog, title: 'Change your goal and time per day' },
+      h('span', { class: 'plan-g' }, plan.goal.emoji + ' ' + plan.goal.title), h('span', { class: 'plan-t' }, pace().minutes + ' min a day'), h('span', { class: 'plan-c' }, 'Change')));
+    if (!S.planned) wrap.append(h('section', { class: 'card nudge' }, h('h2', 'Make this course yours'), h('p', 'Tell us what you want to achieve with Hebrew and how long you can study each day. We’ll reorder the units, add some just for your goal, and set the lesson length.'),
+      h('button', { class: 'btn primary', onclick: planDialog }, 'Choose my goal')));
     if (!Speech.available) wrap.append(h('p', { class: 'note-bar' }, 'ℹ️ No Hebrew voice was found on this device, so listening exercises are switched off. Everything else works. (Chrome, Edge and Safari on most phones and computers have one.)'));
     for (const lv of E.LEVELS) {
-      const units = E.UNITS.filter((u) => u.level === lv.n);
-      const done = units.filter((u) => E.unitDone(S.progress, u)).length;
+      const units = plan.path.filter((u) => u.level === lv.n);
+      if (!units.length) continue;
+      const done = units.filter((u) => plan.unitDone(S.progress, u)).length;
       wrap.append(h('section', { class: 'level' },
         h('h2', { class: 'level-h' }, h('span', { class: 'lv-code' }, lv.code), lv.name, h('small', `${done}/${units.length} units`)),
         h('div', { class: 'units' }, units.map(unitCard))));
@@ -1150,9 +1478,9 @@ main#view { outline: none; }
   }
 
   function unitCard(unit) {
-    const locked = !E.unitUnlocked(S.progress, unit);
+    const locked = !plan.unitUnlocked(S.progress, unit);
     const tiles = [0, 1, 'cp'].map((s) => {
-      const st = E.stepState(S.progress, unit, s);
+      const st = plan.stepState(S.progress, unit, s);
       const name = s === 'cp' ? 'Checkpoint' : 'Lesson ' + (s + 1);
       const stars = st.locked ? '' : '★'.repeat(st.stars) + '☆'.repeat(3 - st.stars);
       return h('button', { class: 'tile' + (st.done ? ' done' : '') + (s === 'cp' ? ' cp' : ''), disabled: st.locked, 'aria-label': `${unit.title}, ${name}${st.locked ? ', locked' : st.done ? ', ' + st.stars + ' stars' : ''}`, onclick: () => startStep(unit, s) },
@@ -1160,8 +1488,9 @@ main#view { outline: none; }
         h('span', { class: 'tile-l' }, name),
         h('span', { class: 'tile-s', 'aria-hidden': 'true' }, st.skipped ? 'skipped' : stars));
     });
-    return h('article', { class: 'unit' + (locked ? ' locked' : '') },
-      h('div', { class: 'unit-h' }, h('span', { class: 'unit-ic', 'aria-hidden': 'true', lang: 'he' }, unit.emoji), h('div', h('h3', unit.title), h('p', unit.blurb))),
+    const tag = unit.goal ? h('span', { class: 'tag goal' }, '🎯 Made for your goal') : unit.core && plan.goal.id !== 'general' ? h('span', { class: 'tag core' }, '★ Key for your goal') : unit.optional ? h('span', { class: 'tag opt' }, 'Optional — won’t hold you up') : null;
+    return h('article', { class: 'unit' + (locked ? ' locked' : '') + (unit.optional ? ' optional' : '') },
+      h('div', { class: 'unit-h' }, h('span', { class: 'unit-ic', 'aria-hidden': 'true', lang: 'he' }, unit.emoji), h('div', h('h3', unit.title), h('p', unit.blurb), tag)),
       h('div', { class: 'tiles' }, tiles));
   }
 
@@ -1211,11 +1540,14 @@ main#view { outline: none; }
     const toggle = (label, hint, key) => h('label', { class: 'switch' }, h('input', { type: 'checkbox', checked: S.settings[key], onchange: (e) => { S.settings[key] = e.target.checked; store.save(); } }), h('span', h('b', label), h('small', hint)));
     return h('div', { class: 'page' },
       h('section', { class: 'card' }, h('h2', S.name ? S.name + '’s progress' : 'Your progress'),
-        h('div', { class: 'stats-grid' }, stat(E.currentLevel(S.progress).code, 'current level'), stat(S.xp, 'total XP'), stat(store.streak(), 'day streak'), stat(lessons, 'lessons & checkpoints'), stat(words, 'words & letters met'))),
+        h('div', { class: 'stats-grid' }, stat(plan.currentLevel(S.progress).code, 'current level'), stat(S.xp, 'total XP'), stat(store.streak(), 'day streak'), stat(lessons, 'lessons & checkpoints'), stat(words, 'words & letters met'))),
+      h('section', { class: 'card' }, h('h2', 'Your plan'),
+        h('p', plan.goal.emoji + ' ', h('b', plan.goal.title), ' · ' + pace().minutes + ' minutes a day'),
+        h('p', { class: 'note' }, `Lessons take about ${lessonMinutes()} minutes. Daily target: ${pace().goalXp} XP. ${{ listen: 'Your exercises lean towards listening.', read: 'Your exercises lean towards reading Hebrew script.', write: 'Your exercises lean towards building and typing Hebrew.', balanced: 'You get an even mix of exercises.' }[plan.goal.mix]}`),
+        h('button', { class: 'btn', onclick: planDialog }, 'Change goal or time')),
       h('section', { class: 'card' }, h('h2', 'Settings'),
         toggle('Vowel points (nikud)', 'The dots and dashes under letters. Turn off to read Hebrew as it appears in newspapers.', 'nikud'),
         toggle('Transliteration', 'Show the sound in English letters under Hebrew.', 'translit'),
-        h('label', { class: 'field' }, h('span', 'Daily goal'), h('select', { onchange: (e) => { S.settings.dailyGoal = +e.target.value; store.save(); render(); } }, [10, 20, 40, 60].map((g) => h('option', { value: g, selected: g === S.settings.dailyGoal }, g + ' XP')))),
         h('label', { class: 'field' }, h('span', 'Speech speed'), h('select', { onchange: (e) => { S.settings.rate = +e.target.value; store.save(); } }, [[0.6, 'Slow'], [0.85, 'Normal'], [1.05, 'Fast']].map(([r, n]) => h('option', { value: r, selected: r === S.settings.rate }, n)))),
         h('label', { class: 'field' }, h('span', 'Your name'), h('input', { type: 'text', value: S.name, maxlength: '30', onchange: (e) => { S.name = e.target.value.trim().slice(0, 30); store.save(); render(); } })),
         h('p', { class: 'note' }, Speech.available ? '🔊 Audio: ' + Speech.name + '.' : 'No Hebrew voice found on this device, so listening exercises are off.')),
@@ -1248,13 +1580,13 @@ main#view { outline: none; }
 
   // ── Starting a session ───────────────────────────────────────
   function startStep(unit, step) {
-    const opts = { canListen: Speech.available };
+    const opts = lessonOpts();
     const exercises = step === 'cp' ? E.checkpointExercises(unit, opts) : E.lessonExercises(unit, step, opts);
     player = newPlayer(exercises, { title: unit.title, unit, step, key: E.keyOf(unit.id, step) });
     render();
   }
   function startPractice(unitIds) {
-    const exercises = E.practiceExercises(unitIds, S.weak, { canListen: Speech.available });
+    const exercises = E.practiceExercises(unitIds, S.weak, lessonOpts());
     player = newPlayer(exercises, { title: 'Practice', practice: true });
     render();
   }
@@ -1501,9 +1833,9 @@ main#view { outline: none; }
     const stars = failed ? 0 : E.starsFor(p.mistakes);
     let xp = 0;
     if (!failed) {
-      if (m.practice) xp = 5 + (stars === 3 ? 3 : 0);
+      if (m.practice) xp = Math.round(E.BASE_XP[pace().length] / 2) + (stars === 3 ? 2 : 0);
       else {
-        xp = E.xpFor(m.step, stars);
+        xp = E.xpFor(m.step, stars, pace().length);
         store.recordStep(m.key, stars);
         store.markSeen(m.unit.items.filter((it) => m.step === 'cp' || m.unit.parts[m.step].includes(it)).map((it) => it.id));
       }
@@ -1537,14 +1869,13 @@ main#view { outline: none; }
   }
   function restart(m) { player = null; if (m.practice) { const ids = E.UNITS.filter((u) => u.items.some((it) => S.seen[it.id])).map((u) => u.id); startPractice(ids); } else startStep(m.unit, m.step); }
   function nextStepAfter(unit, step) {
-    const order = [0, 1, 'cp'], i = order.indexOf(step);
-    if (i < 2) return { unit, step: order[i + 1], label: order[i + 1] === 'cp' ? 'Checkpoint' : 'Lesson ' + (order[i + 1] + 1) };
-    const nu = E.UNITS[unit.index + 1];
-    return nu ? { unit: nu, step: 0, label: nu.title } : null;
+    const n = plan.nextStep(S.progress, unit, step);
+    if (!n) return null;
+    return Object.assign(n, { label: n.step === 0 && n.unit !== unit ? n.unit.title : n.step === 'cp' ? 'Checkpoint' : 'Lesson ' + (n.step + 1) });
   }
 
   // Test hook (used by the browser tests, harmless in production).
-  window.__ivrit = { store, E, go, startStep, startPractice, get player() { return player; }, Speech };
+  window.__ivrit = { store, E, go, startStep, startPractice, setPlan, get plan() { return plan; }, get player() { return player; }, Speech };
   document.addEventListener('visibilitychange', () => {});
   render();
 })();

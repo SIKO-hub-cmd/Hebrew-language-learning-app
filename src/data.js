@@ -405,10 +405,188 @@
       'השאלה היא לא רק מה אלא גם למה.|hash’ela hi lo rak ma ela gam lama.|The question is not only what, but also why.',
       'הפער בין התיאוריה למעשה|hapa’ar ben hateoriya lama’ase|the gap between theory and practice',
       'האדם הוא יצור חברתי.|ha’adam hu yetsur khevrati.|Man is a social creature.'
+    ] },
+
+    /* ───────────── Goal units: only on the path of learners who chose that goal ───────────── */
+    { id: 'tr1', goal: 'travel', level: 2, kind: 'words', emoji: '🚕', title: 'Around town', blurb: 'Taxis, buses, maps and getting unlost', raw: [
+      'מוֹנִית|monit|taxi',
+      'תַּחֲנַת אוֹטוֹבּוּס|takhanat otobus|bus stop|Two nouns side by side: the first changes slightly (תַּחֲנָה → תַּחֲנַת).',
+      'מַפָּה|mapa|map',
+      'אֲנִי אָבוּד.|ani avud.|I’m lost. (a man speaking)|A woman says אֲבוּדָה (avuda).',
+      'תַּעֲצֹר פֹּה, בְּבַקָּשָׁה.|ta’atsor po, bevakasha.|Stop here, please. (to a man)|To a woman: תַּעַצְרִי (ta’atsri).',
+      'כַּמָּה זְמַן זֶה לוֹקֵחַ?|kama zman ze lokeakh?|How long does it take?',
+      'יֵשׁ מָקוֹם פָּנוּי?|yesh makom panuy?|Is there a free seat?',
+      'אֶפְשָׁר לְצַלֵּם?|efshar letsalem?|May I take a photo?',
+      'חוֹף|khof|beach',
+      'שׁוּק|shuk|market'
+    ] },
+    { id: 'tr2', goal: 'travel', level: 3, kind: 'words', emoji: '🆘', title: 'When things go wrong', blurb: 'Lost, ill, robbed or delayed', raw: [
+      'אבד לי הדרכון.|avad li hadarkon.|I’ve lost my passport.',
+      'תקראו למשטרה.|tikre’u lamishtara.|Call the police. (to several people)',
+      'איפה בית המרקחת?|eifo beit hamirkakhat?|Where is the pharmacy?',
+      'אני צריך רופא דחוף.|ani tsarikh rofe dakhuf.|I urgently need a doctor. (a man speaking)',
+      'גנבו לי את התיק.|ganvu li et hataik.|My bag was stolen.',
+      'אני אלרגי לאגוזים.|ani alergi le’egozim.|I’m allergic to nuts. (a man speaking)',
+      'הכרטיס לא עובד.|hakartis lo oved.|The card isn’t working.',
+      'אפשר להחליף כסף?|efshar lehakhlif kesef?|Can I exchange money?',
+      'הרכבת האחרונה כבר יצאה.|harakevet ha’akharona kvar yatsa.|The last train has already left.',
+      'ההזמנה בוטלה.|hahazmana butla.|The booking was cancelled.'
+    ] },
+    { id: 'wk1', goal: 'work', level: 2, kind: 'words', emoji: '🧑‍💼', title: 'Introducing your job', blurb: 'Say what you do and manage your day', raw: [
+      'אֲנִי מְהַנְדֵּס.|ani mehandes.|I’m an engineer. (a man speaking)|A woman says מְהַנְדֶּסֶת (mehandeset).',
+      'אֲנִי עוֹבֵד בְּחֶבְרָה.|ani oved bekhevra.|I work for a company. (a man speaking)',
+      'צֶוֶת|tsevet|team',
+      'מַחְשֵׁב|makhshev|computer',
+      'אִימֵיְל|imeil|email',
+      'פְּגִישָׁה|pgisha|meeting',
+      'שְׁעוֹת עֲבוֹדָה|sha’ot avoda|working hours',
+      'יֵשׁ לִי יוֹם עָמוּס.|yesh li yom amus.|I have a busy day.',
+      'אֶשְׁלַח לְךָ מָחָר.|eshlakh lekha makhar.|I’ll send it to you tomorrow. (to a man)',
+      'סְלִיחָה עַל הָאִחוּר.|slikha al ha’ikhur.|Sorry for being late.'
+    ] },
+    { id: 'wk2', goal: 'work', level: 3, kind: 'words', emoji: '📝', title: 'Job hunting', blurb: 'Applications, interviews and offers', raw: [
+      'ראיון עבודה|re’ayon avoda|job interview',
+      'מכתב מקדים|mikhtav mekadem|cover letter',
+      'ניסיון|nisayon|experience',
+      'משרה|misra|position; post',
+      'אני מחפש עבודה.|ani mekhapes avoda.|I’m looking for a job. (a man speaking)',
+      'מה החוזקות שלך?|ma hakhozkot shelkha?|What are your strengths? (to a man)',
+      'מתי אפשר להתחיל?|matay efshar lehatkhil?|When can I start?',
+      'שכר|sakhar|pay; salary',
+      'המלצות|hamlatsot|references; recommendations',
+      'תודה על ההזדמנות.|toda al hahizdamnut.|Thank you for the opportunity.'
+    ] },
+    { id: 'fm1', goal: 'family', level: 2, kind: 'words', emoji: '👵', title: 'Talking with family', blurb: 'Grandparents, cousins and kind words', raw: [
+      'סַבָּא|saba|grandpa',
+      'סַבְתָּא|savta|grandma',
+      'דּוֹד|dod|uncle',
+      'דּוֹדָה|doda|aunt',
+      'בֶּן דּוֹד|ben dod|cousin (male)',
+      'מָה שְׁלוֹם הַמִּשְׁפָּחָה?|ma shlom hamishpakha?|How is the family?',
+      'אֲנִי אוֹהֵב אוֹתְךָ.|ani ohev otkha.|I love you. (a man to a man)|A woman says אוֹהֶבֶת (ohevet); to a woman, אוֹתָךְ (otakh).',
+      'אֲנִי מִתְגַּעְגֵּעַ אֵלֶיךָ.|ani mitga’age’a elekha.|I miss you. (a man to a man)',
+      'יוֹם הֻלֶּדֶת שָׂמֵחַ!|yom huledet sameakh!|Happy birthday!',
+      'בּוֹא לְבַקֵּר.|bo levaker.|Come and visit. (to a man)'
+    ] },
+    { id: 'fm2', goal: 'family', level: 3, kind: 'words', emoji: '🎉', title: 'Celebrations & small talk', blurb: 'Weddings, Friday dinners and catching up', raw: [
+      'מזל טוב!|mazal tov!|Congratulations!',
+      'חתונה|khatuna|wedding',
+      'תבוא לארוחת שישי.|tavo le’arukhat shishi.|Come to Friday dinner. (to a man)|Friday-night dinner is the big weekly family meal.',
+      'מה חדש?|ma khadash?|What’s new?',
+      'מה קורה?|ma kore?|How’s it going?',
+      'היה לי כיף איתך.|haya li kef itkha.|I had fun with you. (to a man)',
+      'תמסור דרישת שלום להורים.|timsor drishat shalom lahorim.|Give my regards to your parents. (to a man)',
+      'אנחנו משפחה גדולה.|anakhnu mishpakha gdola.|We’re a big family.',
+      'איזה כיף לראות אותך!|eize kef lir’ot otkha!|How nice to see you! (to a man)',
+      'נדבר בקרוב.|nedaber bekarov.|Talk soon.'
+    ] },
+    { id: 'fa1', goal: 'faith', level: 2, kind: 'words', emoji: '🕯️', title: 'Shabbat & prayer words', blurb: 'The vocabulary of the synagogue and the Friday table', raw: [
+      'שַׁבָּת שָׁלוֹם|shabbat shalom|Shabbat peace — the Shabbat greeting',
+      'בָּרוּךְ|barukh|blessed',
+      'אָמֵן|amen|amen',
+      'תְּפִלָּה|tfila|prayer',
+      'בֵּית כְּנֶסֶת|beit knesset|synagogue|Literally “house of assembly”.',
+      'סֵפֶר תּוֹרָה|sefer tora|Torah scroll',
+      'נֵרוֹת שַׁבָּת|nerot shabbat|Shabbat candles',
+      'יַיִן|yayin|wine',
+      'חַלָּה|khala|challah',
+      'קִדּוּשׁ|kidush|kiddush; the blessing over wine'
+    ] },
+    { id: 'fa2', goal: 'faith', level: 3, kind: 'words', emoji: '📖', title: 'Roots & the text', blurb: 'How Hebrew words are built — the key to reading sources', raw: [
+      'תורה|tora|Torah; teaching',
+      'נביאים|nevi’im|Prophets',
+      'תהילים|tehilim|Psalms',
+      'פרשה|parasha|weekly Torah portion',
+      'פסוק|pasuk|verse',
+      'שורש|shoresh|root|Almost every Hebrew word grows from a three-letter root. כ־ת־ב (k-t-v) gives כתב, כתבה, מכתב, כתובת — all about writing.',
+      'בניין|binyan|verb pattern|Seven patterns (בניינים) shape a root’s meaning: active, passive, intensive, causative…',
+      'עברית מקראית|ivrit mikra’it|Biblical Hebrew',
+      'פירוש|peirush|commentary; explanation',
+      'לימוד|limud|study'
+    ] },
+    { id: 'mv1', goal: 'move', level: 2, kind: 'words', emoji: '🏦', title: 'Everyday errands', blurb: 'Bank, post office, rent and the health fund', raw: [
+      'תְּעוּדַת זֶהוּת|te’udat zehut|ID card',
+      'בַּנְק|bank|bank',
+      'דּוֹאַר|do’ar|post office; mail',
+      'דִּירָה|dira|apartment',
+      'שָׁכֵן|shakhen|neighbour (male)',
+      'שְׂכַר דִּירָה|skhar dira|rent',
+      'קוּפַּת חוֹלִים|kupat kholim|health fund|Israelis join a kupat kholim for their health care.',
+      'תּוֹר|tor|queue; appointment',
+      'אֲנִי צָרִיךְ לְמַלֵּא טֹפֶס.|ani tsarikh lemale tofes.|I need to fill in a form. (a man speaking)',
+      'חֶשְׁבּוֹן חַשְׁמַל|kheshbon khashmal|electricity bill'
+    ] },
+    { id: 'mv2', goal: 'move', level: 3, kind: 'words', emoji: '🗂️', title: 'Bureaucracy & ulpan', blurb: 'Offices, permits and the intensive Hebrew course', raw: [
+      'אולפן|ulpan|intensive Hebrew course',
+      'עולה חדש|ole khadash|new immigrant (male)',
+      'משרד הפנים|misrad hapnim|Interior Ministry',
+      'אשרה|ashra|visa',
+      'ארנונה|arnona|municipal property tax',
+      'חוזה שכירות|khoze skhirut|rental contract',
+      'ביטוח לאומי|bituakh le’umi|National Insurance',
+      'אפשר לקבוע תור?|efshar likbo’a tor?|Can I book an appointment?',
+      'מה צריך להביא?|ma tsarikh lehavi?|What do I need to bring?',
+      'התעודה עדיין לא הגיעה.|hate’uda adayin lo higi’a.|The document hasn’t arrived yet.'
+    ] },
+    { id: 'cu1', goal: 'culture', level: 2, kind: 'words', emoji: '🎬', title: 'Films & music', blurb: 'Talk about what you watch and listen to', raw: [
+      'סֶרֶט|seret|film',
+      'שִׁיר|shir|song',
+      'זַמָּר|zamar|singer (male)',
+      'קוֹלְנוֹעַ|kolno’a|cinema',
+      'תֵּיאַטְרוֹן|te’atron|theatre',
+      'סִדְרָה|sidra|TV series',
+      'כְּתוּבִיּוֹת|ktuviyot|subtitles',
+      'אֲנִי אוֹהֵב לִרְאוֹת סְרָטִים.|ani ohev lir’ot sratim.|I love watching films. (a man speaking)',
+      'הוֹפָעָה|hofa’a|concert; performance',
+      'מָה כְּדַאי לִרְאוֹת?|ma kedai lir’ot?|What’s worth watching?'
+    ] },
+    { id: 'cu2', goal: 'culture', level: 3, kind: 'words', emoji: '🇮🇱', title: 'Inside Israeli culture', blurb: 'Food, attitude and the things everyone mentions', raw: [
+      'צבא|tsava|army|Most Israelis serve; it shapes talk about school, work and friends.',
+      'קיבוץ|kibuts|kibbutz',
+      'שוק|shuk|market',
+      'חומוס|khumus|hummus',
+      'סלט ישראלי|salat yisre’eli|Israeli salad',
+      'דוגרי|dugri|straight talk|Borrowed from Arabic: saying exactly what you think.',
+      'חוצפה|khutspa|chutzpah; audacity',
+      'יהיה בסדר.|yihye beseder.|It’ll be OK.|Something close to a national motto.',
+      'לא נורא.|lo nora.|No big deal.',
+      'תרבות|tarbut|culture'
     ] }
   ];
 
-  const api = { LEVELS, UNITS };
+  /* What the learner wants to achieve. Shapes the path (which units come first, which are optional, which extra
+   * units appear) and the exercise mix:  listen = more listening · read = more reading practice · write = more typing & building. */
+  const GOALS = [
+    { id: 'travel', emoji: '✈️', title: 'Travel in Israel', blurb: 'Get around, order food, handle problems', mix: 'listen',
+      core: ['a3', 'a5', 'b1', 'b4', 'c2', 'c5'],
+      optional: ['c1', 'd1', 'd2', 'd3', 'e2', 'e3', 'f2', 'f3'] },
+    { id: 'work', emoji: '💼', title: 'Work & career', blurb: 'Meetings, emails, interviews, office Hebrew', mix: 'write',
+      core: ['b1', 'c1', 'c4', 'c5', 'd2', 'd3', 'e2'],
+      optional: ['b3', 'c6', 'd4', 'f2'] },
+    { id: 'family', emoji: '👨‍👩‍👧', title: 'Family & friends', blurb: 'Talk with relatives and people you love', mix: 'listen',
+      core: ['a2', 'a3', 'a4', 'c3', 'c5', 'd4'],
+      optional: ['c1', 'd1', 'd3', 'e2', 'f3'] },
+    { id: 'faith', emoji: '🕎', title: 'Prayer, Bible & texts', blurb: 'Read Hebrew sources and understand how words are built', mix: 'read',
+      core: ['d4', 'f2', 'e1'],
+      optional: ['b1', 'c2', 'c4', 'd1', 'd3', 'e2'] },
+    { id: 'move', emoji: '🏡', title: 'Live in Israel', blurb: 'Everyday life, paperwork and ulpan', mix: 'write',
+      core: ['b1', 'b4', 'c1', 'd1', 'e2'],
+      optional: ['c6', 'f2', 'f3'] },
+    { id: 'culture', emoji: '🎬', title: 'Films, music & news', blurb: 'Understand media and Israeli culture', mix: 'read',
+      core: ['c3', 'c4', 'c6', 'd1', 'd4', 'f1'],
+      optional: ['c1', 'd3', 'e2'] },
+    { id: 'general', emoji: '🌱', title: 'Just curious', blurb: 'The full course, in order', mix: 'balanced', core: [], optional: [] }
+  ];
+
+  /* Time per day. `length` sets how long each lesson is; `goalXp` is the daily target that keeps a streak. */
+  const PACES = [
+    { id: 'p5',  minutes: 5,  length: 'quick',    goalXp: 10, name: 'Quick' },
+    { id: 'p10', minutes: 10, length: 'standard', goalXp: 20, name: 'Steady' },
+    { id: 'p20', minutes: 20, length: 'deep',     goalXp: 30, name: 'Focused' },
+    { id: 'p30', minutes: 30, length: 'deep',     goalXp: 45, name: 'Intensive' }
+  ];
+
+  const api = { LEVELS, UNITS, GOALS, PACES };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HEB_DATA = api;
 })(typeof self !== 'undefined' ? self : this);

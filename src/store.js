@@ -5,9 +5,12 @@
   const DEFAULTS = () => ({
     v: 1,
     onboarded: false,
+    planned: false, // has the learner chosen a goal and time per day (older saves haven't)
     name: '',
+    goal: 'general', // what the learner wants to achieve — shapes the path and exercise mix
+    pace: 'p10',     // time per day — shapes lesson length and the daily XP target
     settings: { nikud: true, translit: true, dailyGoal: 20, rate: 0.85 },
-    progress: { lessons: {}, startUnit: 0 },
+    progress: { lessons: {}, startLevel: 0 }, // units below startLevel are skipped (placement)
     xp: 0,
     days: {},      // 'YYYY-MM-DD' -> XP earned that day
     weak: {},      // item id -> times answered wrongly
@@ -44,11 +47,15 @@
   function combine(a, b) {
     const out = DEFAULTS();
     out.onboarded = !!(a.onboarded || b.onboarded);
+    out.planned = !!(a.planned || b.planned);
     out.name = a.name || b.name || '';
+    // Prefer the plan from the side that has one; local wins when both do.
+    const planSide = a.planned || !b.planned ? a : b;
+    out.goal = planSide.goal; out.pace = planSide.pace;
     out.settings = Object.assign({}, b.settings, a.settings);
     const keys = new Set([...Object.keys(a.progress.lessons), ...Object.keys(b.progress.lessons)]);
     keys.forEach((k) => { out.progress.lessons[k] = Math.max(a.progress.lessons[k] || 0, b.progress.lessons[k] || 0); });
-    out.progress.startUnit = Math.min(a.progress.startUnit || 0, b.progress.startUnit || 0);
+    out.progress.startLevel = Math.min(a.progress.startLevel || 0, b.progress.startLevel || 0);
     out.xp = Math.max(a.xp || 0, b.xp || 0);
     new Set([...Object.keys(a.days), ...Object.keys(b.days)]).forEach((d) => { out.days[d] = Math.max(a.days[d] || 0, b.days[d] || 0); });
     new Set([...Object.keys(a.weak), ...Object.keys(b.weak)]).forEach((id) => { out.weak[id] = Math.max(a.weak[id] || 0, b.weak[id] || 0); });
@@ -56,12 +63,13 @@
     return out;
   }
 
-  function createStore(storage) {
+  // `normalize` upgrades older saved shapes (supplied by the app, which knows the course).
+  function createStore(storage, normalize = (x) => x) {
     let mem = null;
     const read = () => { try { return storage ? storage.getItem(KEY) : mem; } catch { return mem; } };
     const write = (s) => { try { if (storage) storage.setItem(KEY, s); else mem = s; } catch { mem = s; } };
     let state;
-    try { state = merge(DEFAULTS(), JSON.parse(read() || 'null')); } catch { state = DEFAULTS(); }
+    try { state = normalize(merge(DEFAULTS(), JSON.parse(read() || 'null'))); } catch { state = DEFAULTS(); }
     const listeners = [];
     const save = () => { write(JSON.stringify(state)); listeners.forEach((f) => f(state)); };
     // Views keep a reference to `state`, so replace its contents instead of the object itself.
@@ -81,12 +89,12 @@
       importJSON(text) {
         const parsed = JSON.parse(text);
         if (!parsed || typeof parsed !== 'object' || !parsed.progress || typeof parsed.progress.lessons !== 'object') throw new Error('This file is not a saved Ivrit progress file.');
-        replace(merge(DEFAULTS(), parsed)); state.onboarded = true; save();
+        replace(normalize(merge(DEFAULTS(), parsed))); state.onboarded = true; save();
       },
       // Fold in progress saved elsewhere (another device) without losing anything either side has.
       mergeRemote(remote) {
         if (!remote || typeof remote !== 'object' || !remote.progress) return false;
-        replace(combine(state, merge(DEFAULTS(), remote))); save(); return true;
+        replace(combine(state, normalize(merge(DEFAULTS(), remote)))); save(); return true;
       },
       reset() { replace(DEFAULTS()); save(); }
     };
